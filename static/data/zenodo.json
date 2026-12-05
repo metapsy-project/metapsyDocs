@@ -1,5 +1,423 @@
 [
   {
+    "created": "2026-12-05T16:20:52.287952+00:00",
+    "modified": "2026-12-05T16:20:52.533245+00:00",
+    "id": 24867520,
+    "conceptrecid": "15714852",
+    "doi": "10.5281/zenodo.24867520",
+    "conceptdoi": "10.5281/zenodo.15714852",
+    "doi_url": "https://doi.org/10.5281/zenodo.24867520",
+    "metadata": {
+      "title": "metapsy-project/data-depression-psiloctr: Version 26.1.0",
+      "doi": "10.5281/zenodo.24867520",
+      "publication_date": "2026-12-05",
+      "description": "<h2><strong>The <code>data-depression-psiloctr</code> dataset</strong> 📊</h2>\n<p>The <code>data-depression-psiloctr</code> dataset is a meta-analytic research domain (<a href=\"https://docs.metapsy.org/uploads/ebmental-2022-300509.pdf\">MARD</a>) on psilocybin-assisted therapies for adults with depressive symptoms. This MARD is part of the  <a href=\"https://www.metapsy.org/\">Metapsy project</a>. The date of the last search update is provided <a href=\"https://github.com/metapsy-project/data-depression-psiloctr/blob/master/metadata/last_search.txt\">here</a>. This dataset includes <strong>psilocybin-assisted therapy vs. control ('psy vs ctr')</strong> comparisons. Effect sizes are provided for outcomes at post-test and long-term follow-ups, if available.</p>\n<p>This living database has been developed by the <a href=\"https://sypres.io/\"><strong>Sypres</strong></a> (Synthesis of Psychedelic Research Studies) Collaboration. Further information on Sypres and its underlying methodology can be found in this  <a href=\"https://sypres.io/assets/pdfs/natmh2025.pdf\">published article</a>.</p>\n<p>The dataset follows the <a href=\"https://docs.metapsy.org/data-preparation/format/\">Metapsy data standard</a>. All included information has been independently extracted two researchers. Risk of bias ratings were conducted using the Cochrane Collaboration Risk of Bias Tool (Version 2).</p>",
+      "access_right": "open",
+      "creators": [
+        {
+          "name": "Parker Singleton",
+          "affiliation": "University of Pennsylvania"
+        },
+        {
+          "name": "Mathias Harrer",
+          "affiliation": "VU Amsterdam & Technical University Munich"
+        },
+        {
+          "name": "Brooke Sevchik",
+          "affiliation": "University of Pennsylvania"
+        }
+      ],
+      "related_identifiers": [
+        {
+          "identifier": "https://github.com/metapsy-project/data-depression-psiloctr/tree/26.1.0",
+          "relation": "isSupplementTo",
+          "resource_type": "software",
+          "scheme": "url"
+        }
+      ],
+      "version": "26.1.0",
+      "custom": {
+        "code:codeRepository": "https://github.com/metapsy-project/data-depression-psiloctr"
+      },
+      "license": "cc-by-4.0",
+      "imprint_publisher": "Zenodo",
+      "communities": [
+        {
+          "identifier": "metapsy"
+        }
+      ],
+      "upload_type": "software",
+      "prereserve_doi": {
+        "doi": "10.5281/zenodo.24867520",
+        "recid": 24867520
+      }
+    },
+    "title": "metapsy-project/data-depression-psiloctr: Version 26.1.0",
+    "links": {
+      "self": "https://zenodo.org/api/records/24867520",
+      "html": "https://zenodo.org/records/24867520",
+      "doi": "https://doi.org/10.5281/zenodo.24867520",
+      "parent_doi": "https://doi.org/10.5281/zenodo.15714852",
+      "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24867520.svg",
+      "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.15714852.svg",
+      "files": "https://zenodo.org/api/records/24867520/files",
+      "latest_draft": "https://zenodo.org/api/deposit/depositions/24867520",
+      "latest_draft_html": "https://zenodo.org/deposit/24867520",
+      "publish": "https://zenodo.org/api/deposit/depositions/24867520/actions/publish",
+      "edit": "https://zenodo.org/api/deposit/depositions/24867520/actions/edit",
+      "discard": "https://zenodo.org/api/deposit/depositions/24867520/actions/discard",
+      "newversion": "https://zenodo.org/api/deposit/depositions/24867520/actions/newversion",
+      "record": "https://zenodo.org/api/records/24867520",
+      "record_html": "https://zenodo.org/record/24867520",
+      "latest": "https://zenodo.org/api/records/24867520/versions/latest",
+      "latest_html": "https://zenodo.org/records/24867520/latest"
+    },
+    "record_id": 24867520,
+    "owner": 59765,
+    "files": [
+      {
+        "id": "a3aa5693-ed1a-4339-9c52-f8054a658a18",
+        "filename": "metapsy-project/data-depression-psiloctr-26.1.0.zip",
+        "filesize": 56260,
+        "checksum": "118b279b7d8789b7f961526a043419e7",
+        "links": {
+          "self": "https://zenodo.org/api/records/24867520/files/a3aa5693-ed1a-4339-9c52-f8054a658a18",
+          "download": "https://zenodo.org/api/records/24867520/draft/files/metapsy-project/data-depression-psiloctr-26.1.0.zip/content"
+        }
+      }
+    ],
+    "state": "done",
+    "submitted": true,
+    "extracted_metadata": {
+      "metadata/authors.json": [
+        {
+          "name": "S. Parker Singleton",
+          "orcid": "0000-0002-7102-7820"
+        },
+        {
+          "name": "Brooke L. Sevchik",
+          "orcid": "0009-0005-2187-2275"
+        },
+        {
+          "name": "Analiese Lahey",
+          "orcid": "0009-0003-6892-9748"
+        },
+        {
+          "name": "Megan Jones",
+          "orcid": "0000-0001-7999-7031"
+        },
+        {
+          "name": "Sandeep M. Nayak",
+          "orcid": "0000-0002-6832-0639"
+        },
+        {
+          "name": "Eric C. Strain",
+          "orcid": "000-0001-8482-5461"
+        },
+        {
+          "name": "Simon N. Vandekar",
+          "orcid": "0000-0002-7457-9073"
+        },
+        {
+          "name": "Robert H. Dworkin",
+          "orcid": "0000-0002-9464-5488"
+        },
+        {
+          "name": "J. Cobb Scott",
+          "orcid": "0000-0001-6538-9043"
+        },
+        {
+          "name": "Theodore D. Satterthwaite",
+          "orcid": "0000-0001-7072-9399"
+        }
+      ],
+      "metadata/shorthand.txt": "depression-psiloctr",
+      "metadata/number_studies.txt": "19",
+      "metadata/last_search.txt": "2026-11-06",
+      "metadata/search_string.txt": "**PubMed**\n---\n#1\n(\"depress*\"[Title/Abstract] OR \"mood*\"[Title/Abstract] OR \"depression\"[MeSH Terms] OR \"mood disorders\"[MeSH Terms] OR \"depressive disorder\"[MeSH Terms] OR \"antidepress*\"[Title/Abstract])\n#2\n(\"psychedelic*\"[Title/Abstract] OR \"psilo*\"[Title/Abstract] OR \"Psilocybin\"[MeSH Terms] OR \"Psilocybe\"[MeSH Terms] OR \"magic mushroom*\"[Title/Abstract] OR \"teonanacatl\"[Title/Abstract])\n#3\n(\"Randomized Controlled Trial\"[Publication Type] OR \"Controlled Clinical Trial\"[Publication Type] OR \"Pragmatic Clinical Trial\"[Publication Type] OR \"Equivalence Trial\"[Publication Type] OR \"clinical trial, phase iii\"[Publication Type] OR \"Randomized Controlled Trials as Topic\"[MeSH Terms] OR \"Controlled Clinical Trials as Topic\"[MeSH Terms] OR \"Random Allocation\"[MeSH Terms] OR \"Double-Blind Method\"[MeSH Terms] OR \"Single-Blind Method\"[MeSH Terms] OR \"placebos\"[MeSH Terms:noexp] OR \"Control Groups\"[MeSH Terms] OR (\"random*\"[Title/Abstract] OR \"sham\"[Title/Abstract] OR \"placebo*\"[Title/Abstract]) OR ((\"singl*\"[Title/Abstract] OR \"doubl*\"[Title/Abstract]) AND (\"blind*\"[Title/Abstract] OR \"dumm*\"[Title/Abstract] OR \"mask*\"[Title/Abstract])) OR ((\"tripl*\"[Title/Abstract] OR \"trebl*\"[Title/Abstract]) AND (\"blind*\"[Title/Abstract] OR \"dumm*\"[Title/Abstract] OR \"mask*\"[Title/Abstract])) OR (\"control*\"[Title/Abstract] AND (\"study\"[Title/Abstract] OR \"studies\"[Title/Abstract] OR \"trial*\"[Title/Abstract] OR \"group*\"[Title/Abstract])))\n#4\n#1 AND #2 AND #3\n\n**Embase**\n---\n#1\n('depress*':ti,ab OR 'mood*':ti,ab OR 'depression'/exp OR 'mood disorders'/exp OR 'antidepress*':ti,ab)\n\n#2\n('psychedelic*':ti,ab OR 'psilo*':ti,ab OR 'psilocybine'/exp OR 'psilocybe'/exp OR 'magic mushroom*':ti,ab OR 'teonanacatl':ti,ab)\n#3\n('randomized controlled trial':it OR 'controlled clinical trial':it OR 'pragmatic clinical trial':it OR 'equivalence trial':it OR 'clinical trial, phase iii':it OR 'randomized controlled trial (topic)'/exp OR 'controlled clinical trial (topic)'/exp OR 'randomization'/exp OR 'double blind procedure'/exp OR 'single blind procedure'/exp OR 'placebo'/de OR 'control group'/exp OR ('random*':ti,ab OR 'sham':ti,ab OR 'placebo*':ti,ab) OR (('singl*':ti,ab OR 'doubl*':ti,ab) AND ('blind*':ti,ab OR 'dumm*':ti,ab OR 'mask*':ti,ab)) OR (('tripl*':ti,ab OR 'trebl*':ti,ab) AND ('blind*':ti,ab OR 'dumm*':ti,ab OR 'mask*':ti,ab)) OR ('control*':ti,ab AND ('study':ti,ab OR 'studies':ti,ab OR 'trial*':ti,ab OR 'group*':ti,ab)))\n#4\n#1 AND #2 AND #3\n\n\n**Web of Science**\n---\n#1\n(TI=depress* OR AB=depress*) OR (TI=mood* OR AB=mood*) OR TS=depression OR TS=\"mood disorders\" OR TS=\"depressive disorder\" OR (TI=antidepress* OR AB=antidepress*)\n#2\n(TI=psychedelic* OR AB=psychedelic*) OR (TI=psilo* OR AB=psilo*) OR TS=Psilocybin OR TS=Psilocybe OR (TI=\"magic mushroom*\" OR AB=\"magic mushroom*\") OR (TI=teonanacatl OR AB=teonanacatl)\n#3\nTS=\"Randomized Controlled Trial\" OR TS=\"Controlled Clinical Trial\" OR TS=\"Pragmatic Clinical Trial\" OR TS=\"Equivalence Trial\" OR TS=\"clinical trial, phase iii\" OR TS=\"Randomized Controlled Trials as Topic\" OR TS=\"Controlled Clinical Trials as Topic\" OR TS=\"Random Allocation\" OR TS=\"Double-Blind Method\" OR TS=\"Single-Blind Method\" OR TS=placebos OR TS=\"Control Groups\" OR ((TI=random* OR AB=random*) OR (TI=sham OR AB=sham) OR (TI=placebo* OR AB=placebo*)) OR (((TI=singl* OR AB=singl*) OR (TI=doubl* OR AB=doubl*)) AND ((TI=blind* OR AB=blind*) OR (TI=dumm* OR AB=dumm*) OR (TI=mask* OR AB=mask*))) OR (((TI=tripl* OR AB=tripl*) OR (TI=trebl* OR AB=trebl*)) AND ((TI=blind* OR AB=blind*) OR (TI=dumm* OR AB=dumm*) OR (TI=mask* OR AB=mask*))) OR ((TI=control* OR AB=control*) AND ((TI=study OR AB=study) OR (TI=studies OR AB=studies) OR (TI=trial* OR AB=trial*) OR (TI=group* OR AB=group*)))\n#4\n#1 AND #2 AND #3\n\n\n**Scopus**\n---\n#1\nTITLE-ABS(depress*) OR TITLE-ABS(mood*) OR INDEXTERMS(depression) OR INDEXTERMS(\"mood disorders\") OR INDEXTERMS(\"depressive disorder\") OR TITLE-ABS(antidepress*)\n#2\nTITLE-ABS(psychedelic*) OR TITLE-ABS(psilo*) OR INDEXTERMS(Psilocybin) OR INDEXTERMS(Psilocybe) OR TITLE-ABS(\"magic mushroom*\") OR TITLE-ABS(teonanacatl)\n#3\nINDEXTERMS(\"Randomized Controlled Trials as Topic\") OR INDEXTERMS(\"Controlled Clinical Trials as Topic\") OR INDEXTERMS(\"Random Allocation\") OR INDEXTERMS(\"Double-Blind Method\") OR INDEXTERMS(\"Single-Blind Method\") OR INDEXTERMS(placebos) OR INDEXTERMS(\"Control Groups\") OR (TITLE-ABS(random*) OR TITLE-ABS(sham) OR TITLE-ABS(placebo*)) OR ((TITLE-ABS(singl*) OR TITLE-ABS(doubl*)) AND (TITLE-ABS(blind*) OR TITLE-ABS(dumm*) OR TITLE-ABS(mask*))) OR ((TITLE-ABS(tripl*) OR TITLE-ABS(trebl*)) AND (TITLE-ABS(blind*) OR TITLE-ABS(dumm*) OR TITLE-ABS(mask*))) OR (TITLE-ABS(control*) AND (TITLE-ABS(study) OR TITLE-ABS(studies) OR TITLE-ABS(trial*) OR TITLE-ABS(group*)))\n#4\n#1 AND #2 AND #3\n\n",
+      "metadata/search_flow.json": {
+        "database.hits": 14367,
+        "database.hits.duplicates.removed": 10839,
+        "records.screened": 1330,
+        "full.text.assessed.for.eligibility": 148,
+        "full.text.excluded.reasons": {
+          "Re-analysis/Secondary report": "54",
+          "Not an RCT": "29",
+          "Wrong outcomes/no mood outcomes": "13",
+          "Conference abstract - full text already included": "11",
+          "Preprint/conference poster": "7",
+          "Protocol/incomplete study": "6",
+          "Wrong patient population": "4",
+          "Wrong intervention/drug": "3",
+          "non-English language": "1",
+          "Insufficient reporting": "1"
+        },
+        "included": 19
+      },
+      "metadata/variable_description.json": {
+        "study": "Author of the study and year of publication",
+        "condition_arm1": "condition in the first arm (psil = psilocybin, psil-mbsr = psilocybin with mindfulness-based stress reduction)",
+        "condition_arm2": "condition in the second arm (psil = psilocybin, wl = waitlist control, ncn = niacin, pcb = placebo, mbsr = mindfulness-based stress reduction, nicotinamide = nicotinamide)",
+        "multi_arm1": "distinguishes arms in multi-arm studies (e.g. dose of psilocybin)",
+        "multi_arm2": "distinguishes arms in multi-arm studies (e.g. dose of psilocybin)",
+        "outcome_type": "how the outcome is reported (change = change from baseline score, msd = endpoint mean and standard deviation, response = response (dichotomous outcome), remission = remission (dichotomous outcome), imsd = imputed endpoint mean and standard deviation (calculated for studies initially reported only as change from baseline) ",
+        "instrument": "depression instrument used to measure outcome",
+        "rating": "describes who administers or completes the depression instrument (clinician = clinician-rated scale, self-report = self-report scale)",
+        "raters": "describes the independence of the raters. independent = blinded/centralized raters who did not oversee patients. non-independent = raters who likely had other contact with the patients before/during/after dosing. NA for self-report.",
+        "instrument_symptom": "describes the symptom the instrument surveys (depression)",
+        "primary_instrument": "describes if the instrument listed was reported as or chosen as the primary outcome instrument (1 = yes, 0 = no)",
+        "cov_time_point": "timepoint at which the outcome measure was taken according to Covidence data extraction template timepoint",
+        "time": "timepoint at which the outcome measure was taken as reported in the paper and listed in Covidence",
+        "time_days": "timepoint at which the outcome measure was taken in days, relative to baseline",
+        "time_weeks": "timepoint at which the outcome measure was taken in weeks, relative to baseline",
+        "primary_timepoint": "describes if the timepoint listed was reported as or chosen as the primary timepoint (1 = yes, 0 = no)",
+        "post_crossover": "describes if the timepoint listed corresponds to a time before crossover or after crossover (0 = before crossover, 1 = after crossover, NA = does not correspond to a crossover study design",
+        "n_arm1": "number of participants in arm 1 (for endpoint studies)",
+        "mean_arm1": "mean value in arm 1 (for endpoint studies)",
+        "sd_arm1": "standard deviation of mean value in arm 1 (for endpoint studies)",
+        "n_arm2": "number of participants in arm 2 (for endpoint studies)",
+        "mean_arm2": "mean value in arm 2 (for endpoint studies)",
+        "sd_arm2": "standard deviation of mean value in arm 2 (for endpoint studies)",
+        "n_change_arm1": "number of participants in arm 1 (for change from baseline studies)",
+        "mean_change_arm1": "mean value in arm 1 (for change from baseline studies)",
+        "sd_change_arm1": "standard deviation of mean value in arm 1 (for change from baseline studies)",
+        "n_change_arm2": "number of participants in arm 2 (for change from baseline studies)",
+        "mean_change_arm2": "mean value in arm 2 (for change from baseline studies)",
+        "sd_change_arm2": "standard deviation of mean value in arm 2 (for change from baseline studies)",
+        "event_arm1": "number of events in arm 1 (for dichotomous outcomes)",
+        "totaln_arm1": "total number of participants in arm 1 (for dichotomous outcomes)",
+        "event_arm2": "number of events in arm 2 (for dichotomous outcomes)",
+        "totaln_arm2": "total number of participants in arm 2 (for dichotomous outcomes)",
+        "baseline_m_arm1": "mean value at baseline timepoint for arm 1",
+        "baseline_sd_arm1": "standard deviation of mean value at baseline timepoint for arm 1",
+        "baseline_n_arm1": "number of participants in arm 1 at baseline timepoint",
+        "baseline_m_arm2": "mean value at baseline timepoint for arm 2",
+        "baseline_sd_arm2": "standard deviation of mean value at baseline timepoint for arm 2",
+        "baseline_n_arm2": "number of participants in arm 2 at baseline timempoint",
+        "d1": "risk of bias rating for domain 1 (randomization process)",
+        "d2": "risk of bias rating for domain 2 (deviations from intended interventions)",
+        "d3": "risk of bias rating for domain 3 (missing outcome data)",
+        "d4": "risk of bias rating for domain 4 (outcome measurement)",
+        "d5": "risk of bias rating for domain 5 (selection of the reported result)",
+        "rob": "overall risk of bias rating",
+        "year": "year of study publication",
+        "drug_arm1": "drug used in the first arm (see condition_arm1)",
+        "drug_arm2": "drug or placebo used in the second arm (see condition_arm2)",
+        "dose_arm1": "dose of the drug used in the first arm",
+        "dose_arm2": "dose of the drug used in the second arm",
+        "name_arm1": "name of the first arm as written in paper and specified in Covidence",
+        "name_arm2": "name of the second arm as written in paper and specified in Covidence",
+        "n_dosing_sessions": "number of doses participants received",
+        "cumulative_dose_arm1": "cumulative dose of drug used in the first arm (taking into account mg from prior dosing session). Does not include dosing sessions after crossover for post-crossover timepoints.",
+        "cumulative_dose_arm2": "cumulative dose of drug used in the second arm (taking into account mg from prior dosing session). Does not include dosing sessions after crossover for post-crossover timepoints.",
+        "dose_days": "amount of time since the most recent dose, in days",
+        "dose_weeks": "amount of time since the most recent dose, in weeks",
+        "mean_age": "mean age of study participants at baseline",
+        "percent_women": "percentage of female study participants",
+        "diagnosis": "primary diagnosis of study participants (trd = treatment-resistatnt major depressive disorder, mdd = major depressive disorder, dep = depression symptoms without a diagnosis, cancer = cancer, aud = alcohol-use disorder",
+        "target_group": "target group for intervention",
+        "design": "methodological design of the study (crossover = crossover study, paralell = parallel-group study)",
+        "blinding": "specifies whether the study was double-blind or not (open-label = open-label study, double-blind = double-blind study)",
+        "doi": "DOI of the paper",
+        "registration_number": "registration number of study in clinical trial registry",
+        ".id": "row identification, comprised of study author and year of publication, outcome type, instrument, time, rating, condition_arm1, condition_arm2, multi_arm1, and multi_arm2, separated by underscores",
+        ".g": "calculated Hedges' g score (for continuous outcomes)",
+        ".ge_se": "calculated standard error of Hedges' g score (for continuous outcomes)",
+        ".log_rr": "calculated log risk ratio (for dichotomous outcomes)",
+        ".log_rr_se": "calculated standard error of log risk ratio (for dichotomous outcomes)",
+        ".event_arm1": "calculated number of events in arm 1 (see event_arm1)",
+        ".event_arm2": "calculated number of events in arm 2 (see event_arm2)",
+        ".totaln_arm1": "calculated total number of participants in arm 1 (see totaln_arm1)",
+        ".totaln_arm2": "calculated total number of participants in arm 2 (see totaln_arm2)"
+      },
+      "metadata/references.json": {
+        "Grob, 2011": "Grob, C., Danforth, A., Chopra, G., Hagerty, M., McKay, C., Halberstadt, A., & Greer, G. (2011). Pilot Study of Psilocybin Treatment for Anxiety in Patients With Advanced-Stage Cancer. ARCHIVES OF GENERAL PSYCHIATRY, 68(1), 71–78. https://doi.org/10.1001/archgenpsychiatry.2010.116",
+        "Griffiths, 2016": "Griffiths, R. R., Johnson, M. W., Carducci, M. A., Umbricht, A., Richards, W. A., Richards, B. D., Cosimano, M. P., & Klinedinst, M. A. (2016). Psilocybin produces substantial and sustained decreases in depression and anxiety in patients with life-threatening cancer: A randomized double-blind trial. Journal of Psychopharmacology, 30(12), 1181–1197. https://doi.org/10.1177/0269881116675513",
+        "Ross, 2016": "Ross, S., Bossis, A., Guss, J., Agin-Liebes, G., Malone, T., Cohen, B., Mennenga, S. E., Belser, A., Kalliontzi, K., Babb, J., Su, Z., Corby, P., & Schmidt, B. L. (2016). Rapid and sustained symptom reduction following psilocybin treatment for anxiety and depression in patients with life-threatening cancer: A randomized controlled trial. Journal of Psychopharmacology, 30(12), 1165–1180. https://doi.org/10.1177/0269881116675512",
+        "Carhart-Harris, 2021": "Carhart-Harris, R., Giribaldi, B., Watts, R., Baker-Jones, M., Murphy-Beiner, A., Murphy, R., Martell, J., Blemings, A., Erritzoe, D., & Nutt, D. J. (2021). Trial of Psilocybin versus Escitalopram for Depression. New England Journal of Medicine, 384(15), 1402–1411. https://doi.org/10.1056/NEJMoa2032994",
+        "Davis, 2021": "Davis, A. K., Barrett, F. S., May, D. G., Cosimano, M. P., Sepeda, N. D., Johnson, M. W., Finan, P. H., & Griffiths, R. R. (2021). Effects of Psilocybin-Assisted Therapy on Major Depressive Disorder: A Randomized Clinical Trial. JAMA Psychiatry, 78(5), 481–489. https://doi.org/10.1001/jamapsychiatry.2020.3285",
+        "Goodwin, 2022": "Goodwin Guy M., Aaronson Scott T., Alvarez Oscar, Arden Peter C., Baker Annie, Bennett James C., Bird Catherine, Blom Renske E., Brennan Christine, Brusch Donna, Burke Lisa, Campbell-Coker Kete, Carhart-Harris Robin, Cattell Joseph, Daniel Aster, DeBattista Charles, Dunlop Boadie W., Eisen Katherine, Feifel David, … Malievskaia Ekaterina. (2022). Single-Dose Psilocybin for a Treatment-Resistant Episode of Major Depression. New England Journal of Medicine, 387(18), 1637–1648. https://doi.org/10.1056/NEJMoa2206443",
+        "Krempien, 2023": "Krempien, S., Inamdar, A., Shenouda, M., Johnson, K., Maass-Robinsin, S., Johnson, M., Kelman, A., Nathan, P., Belser, A., Pathare, P., House-Gecewicz, A., Sorie, A., Bartlone, A., Varty, G., Morgan, M., Avery, K., Muhammad, A., Nivorozhkin, A., & Palfreyman, M. (2023). Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Safety and Efficacy of CYB003, a Deuterated Psilocybin Analog in Patients With Major Depressive Disorder. NEUROPSYCHOPHARMACOLOGY, 48, 195–196.",
+        "von Rotz, 2023": "von Rotz, R., Schindowski, E. M., Jungwirth, J., Schuldt, A., Rieser, N. M., Zahoranszky, K., Seifritz, E., Nowak, A., Nowak, P., Jäncke, L., Preller, K. H., & Vollenweider, F. X. (2023). Single-dose psilocybin-assisted therapy in major depressive disorder: A placebo-controlled, double-blind, randomised clinical trial. eClinicalMedicine, 56. https://doi.org/10.1016/j.eclinm.2022.101809",
+        "Raison, 2023": "Raison, C. L., Sanacora, G., Woolley, J., Heinzerling, K., Dunlop, B. W., Brown, R. T., Kakar, R., Hassman, M., Trivedi, R. P., Robison, R., Gukasyan, N., Nayak, S. M., Hu, X., O’Donnell, K. C., Kelmendi, B., Sloshower, J., Penn, A. D., Bradley, E., Kelly, D. F., … Griffiths, R. R. (2023). Single-Dose Psilocybin Treatment for Major Depressive Disorder: A Randomized Clinical Trial. JAMA, 330(9), 843–853. https://doi.org/10.1001/jama.2023.14530",
+        "Back, 2024": "Back, A. L., Freeman-Young, T. K., Morgan, L., Sethi, T., Baker, K. K., Myers, S., McGregor, B. A., Harvey, K., Tai, M., Kollefrath, A., Thomas, B. J., Sorta, D., Kaelen, M., Kelmendi, B., & Gooley, T. A. (2024). Psilocybin Therapy for Clinicians With Symptoms of Depression From Frontline Care During the COVID-19 Pandemic: A Randomized Clinical Trial. JAMA Network Open, 7(12), e2449026. https://doi.org/10.1001/jamanetworkopen.2024.49026",
+        "Rosenblat, 2024": "Rosenblat, J. D., Meshkat, S., Doyle, Z., Kaczmarek, E., Brudner, R. M., Kratiuk, K., Mansur, R. B., Schulz-Quach, C., Sethi, R., Abate, A., Ali, S., Bawks, J., Blainey, M. G., Brietzke, E., Cronin, V., Danilewitz, J., Dhawan, S., Di Fonzo, A., Di Fonzo, M., … McIntyre, R. S. (2024). Psilocybin-assisted psychotherapy for treatment resistant depression: A randomized clinical trial evaluating repeated doses of psilocybin. Med, 5(3), 190-200.e5. https://doi.org/10.1016/j.medj.2024.01.005",
+        "Lewis, 2025": "Lewis BR, Hendrick J, Byrne K, Odette M, Wu C, Garland EL. Psilocybin-Assisted Group Psychotherapy + Mindfulness Based Stress Reduction (MBSR) for Frontline Healthcare Provider COVID-19 Related Depression and Burnout: A Randomized Clinical Trial. medRxiv. Preprint posted online January 1, 2025:2024.12.31.24319806. doi:10.1101/2024.12.31.24319806",
+        "Luquiens, 2025": "Luquiens A, Belahda D, Graux C, et al. Psilocybin in alcohol use disorder and comorbid depressive symptoms: Results from a feasibility randomized clinical trial. Addict Abingdon Engl. Published online July 24, 2025. doi:10.1111/add.70152",
+        "Rieser, 2025": "Rieser, N. M., Bitar, R., Halm, S., Rossgoderer, C., Gubser, L. P., Thévenaz, M., Kreis, Y., Rotz, R. von, Nordt, C., Visentini, M., Moujaes, F., Engeli, E. J. E., Ort, A., Seifritz, E., Vollenweider, F. X., Herdener, M., & Preller, K. H. (2025). Psilocybin-assisted therapy for relapse prevention in alcohol use disorder: A phase 2 randomized clinical trial. eClinicalMedicine, 82. https://doi.org/10.1016/j.eclinm.2025.103149",
+        "Ross, 2025": "Ross ML, Iyer R, Williams ML, et al. Psilocybin-assisted psychotherapy for depression and anxiety associated with life threatening illness: A phase 2b randomized controlled trial. Gen Hosp Psychiatry. 2025;96:322-331. doi:10.1016/j.genhosppsych.2025.08.001",
+        "Mertens 2026": "Mertens, L. J., Koslowski, M., Betzler, F., Brand, M., Evens, R., Kärtner, L., Jungaberle, A., Jungaberle, H., Majić, T., Schmitz, C. N., Ströhle, A., Scharf, D., Spangemacher, M., Wolff, M., Assadi, Z., Bahri, S., Becher, L., Färber, L. V., Kirchen, N., … Gründer, G. (2026). Efficacy and Safety of Psilocybin in Treatment-Resistant Major Depression: The EPISODE Randomized Clinical Trial. JAMA Psychiatry, 83(5), 448. https://doi.org/10.1001/jamapsychiatry.2026.0132",
+        "Novick 2026": "Novick, A. M., Love, T. M., Johnson, R. L., Page, C. E., Effinger, D. P., Sukenik, D., Bishop, K., Calderone, J., Scott, J., Haller, H., Turow, L., Soffer, H., Vonesh, L., Allen, M. H., Fischer, S. M., Sammel, M. D., Epperson, C. N., & Thompson, S. M. (2027). Effects of psilocybin with psychological support on anhedonia in treatment-resistant depression: A randomized controlled pilot trial. Journal of Affective Disorders, 417, 122676. https://doi.org/10.1016/j.jad.2026.122676",
+        "Rucker 2026": "Rucker, J. J., Mantingh, T., Kerr-Gaffney, J., Bird, C., Chu, P., Modlin, N. L., Campbell-Coker, K., Hambleton, S., Seath, P., Hignett, R., Fennema, D., Hampsey, E., Tsapekos, D., Thomas, R. J., Cattell, J., Jafari, H., Day, C., Borissova, A., Lloyd, M., … Young, A. H. (2026). Psilocybin-assisted therapy for treatment-resistant major depressive disorder in a public healthcare setting: A randomized controlled trial. Nature Medicine, 32(9), 3430–3437. https://doi.org/10.1038/s41591-026-04541-0",
+        "Yngwe 2026": "Yngwe, H., Plavén-Sigray, P., Ekman, C. J., Henje, E., Berglund, A., Tiger, M., Beckman, M., & Lundberg, J. (2026). Short-Term and Late-Term Effects of Psilocybin on Symptoms in Major Depression: A Randomized Clinical Trial. JAMA Network Open, 9(5), e2612589. https://doi.org/10.1001/jamanetworkopen.2026.12589"
+      },
+      "metadata/registration.txt": "https://www.crd.york.ac.uk/PROSPERO/view/CRD42024584938",
+      "metadata/inclusion_criteria.json": null
+    }
+  },
+  {
+    "created": "2026-11-22T17:38:27.773797+00:00",
+    "modified": "2026-11-22T17:38:28.130009+00:00",
+    "id": 24446137,
+    "conceptrecid": "24444615",
+    "doi": "10.5281/zenodo.24446137",
+    "conceptdoi": "10.5281/zenodo.24444615",
+    "doi_url": "https://doi.org/10.5281/zenodo.24446137",
+    "metadata": {
+      "title": "What We Know About Psychotherapies",
+      "doi": "10.5281/zenodo.24446137",
+      "publication_date": "2026-11-22",
+      "description": "<p><strong>What We Know About Psychotherapies</strong> is a plain-language booklet with evidence summaries for mental health professionals, patients, and policymakers.</p>\n<p>How well does therapy work, and for whom? What makes therapies work, and what makes a good therapist? In short essays, Pim Cuijpers answers questions that patients and clinicians often ask, based on what meta-analytic research tells us about psychological treatments. The knowledge draws mainly on the collective work of the <a href=\"https://www.metapsy.org\">Metapsy</a> collaboration over at least 15 years.</p>\n<p>The texts were first published as evidence summaries on the Metapsy patient portal and are collected here as a printable first edition (2026).</p>\n<p><strong>What&rsquo;s inside</strong></p>\n<ul>\n<li><strong>Fundamentals</strong> &mdash; Does psychotherapy work? Placebo effects, alliance, digital tools, AI, and whether benefits are exaggerated</li>\n<li><strong>What to expect</strong> &mdash; Negative effects, when evidence-based care still fails, and broader life outcomes</li>\n<li><strong>Choosing a treatment</strong> &mdash; Medication vs psychotherapy, CBT, brief vs long-term care, finding a good therapist, severe depression, and more</li>\n<li><strong>Special populations</strong> &mdash; Older adults, adolescents, and partners who do not want treatment</li>\n<li><strong>Next steps</strong> &mdash; When therapy does not seem to work, and &ldquo;treatment-resistant&rdquo; depression</li>\n</ul>\n<p>In total, the booklet brings together <strong>32 evidence summaries</strong>.</p>\n<p><strong>Authors</strong><br>Pim Cuijpers (Vrije Universiteit Amsterdam; scientific director of Metapsy) with Mathias Harrer (Vrije Universiteit Amsterdam; Metapsy infrastructure).</p>\n<p><strong>How to cite</strong><br>Cuijpers P, Harrer M (2026). <em>What We Know About Psychotherapies: Plain-Language Evidence Summaries for Mental Health Professionals, Patients and Policymakers</em>. Metapsy. <a href=\"https://doi.org/10.5281/zenodo.24444615\">https://doi.org/10.5281/zenodo.24444615</a></p>\n<p><strong>Also available at</strong> <a href=\"https://www.metapsy.org/patients\">https://www.metapsy.org/patients</a></p>\n<p><em>This booklet summarises research findings. It does not replace advice from a clinician about your own situation.</em></p>",
+      "access_right": "open",
+      "creators": [
+        {
+          "name": "Cuijpers, Pim",
+          "affiliation": "Vrije Universiteit Amsterdam",
+          "orcid": "0000-0001-5497-2743"
+        },
+        {
+          "name": "Harrer, Mathias",
+          "affiliation": "Vrije Universiteit Amsterdam",
+          "orcid": "0000-0001-7016-2687"
+        }
+      ],
+      "license": "cc-by-4.0",
+      "imprint_publisher": "Zenodo",
+      "communities": [
+        {
+          "identifier": "metapsy"
+        }
+      ],
+      "upload_type": "publication",
+      "publication_type": "book",
+      "prereserve_doi": {
+        "doi": "10.5281/zenodo.24446137",
+        "recid": 24446137
+      }
+    },
+    "title": "What We Know About Psychotherapies",
+    "links": {
+      "self": "https://zenodo.org/api/records/24446137",
+      "html": "https://zenodo.org/records/24446137",
+      "doi": "https://doi.org/10.5281/zenodo.24446137",
+      "parent_doi": "https://doi.org/10.5281/zenodo.24444615",
+      "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24446137.svg",
+      "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24444615.svg",
+      "files": "https://zenodo.org/api/records/24446137/files",
+      "thumb250": "https://zenodo.org/record/24446137/thumb250",
+      "thumbs": {
+        "10": "https://zenodo.org/record/24446137/thumb10",
+        "50": "https://zenodo.org/record/24446137/thumb50",
+        "100": "https://zenodo.org/record/24446137/thumb100",
+        "250": "https://zenodo.org/record/24446137/thumb250",
+        "750": "https://zenodo.org/record/24446137/thumb750",
+        "1200": "https://zenodo.org/record/24446137/thumb1200"
+      },
+      "latest_draft": "https://zenodo.org/api/deposit/depositions/24446137",
+      "latest_draft_html": "https://zenodo.org/deposit/24446137",
+      "publish": "https://zenodo.org/api/deposit/depositions/24446137/actions/publish",
+      "edit": "https://zenodo.org/api/deposit/depositions/24446137/actions/edit",
+      "discard": "https://zenodo.org/api/deposit/depositions/24446137/actions/discard",
+      "newversion": "https://zenodo.org/api/deposit/depositions/24446137/actions/newversion",
+      "record": "https://zenodo.org/api/records/24446137",
+      "record_html": "https://zenodo.org/record/24446137",
+      "latest": "https://zenodo.org/api/records/24446137/versions/latest",
+      "latest_html": "https://zenodo.org/records/24446137/latest"
+    },
+    "record_id": 24446137,
+    "owner": 1412864,
+    "files": [
+      {
+        "id": "195b332a-0266-4ad1-ae6c-366d4e24d69a",
+        "filename": "what-we-know-about-psychotherapies.pdf",
+        "filesize": 3306192,
+        "checksum": "30c99ed6c53a7a51ca24cf7948abf6dc",
+        "links": {
+          "self": "https://zenodo.org/api/records/24446137/files/195b332a-0266-4ad1-ae6c-366d4e24d69a",
+          "download": "https://zenodo.org/api/records/24446137/draft/files/what-we-know-about-psychotherapies.pdf/content"
+        }
+      }
+    ],
+    "state": "done",
+    "submitted": true
+  },
+  {
+    "created": "2026-11-22T16:06:37.970274+00:00",
+    "modified": "2026-11-22T16:06:38.138159+00:00",
+    "id": 24444616,
+    "conceptrecid": "24444615",
+    "doi": "10.5281/zenodo.24444616",
+    "conceptdoi": "10.5281/zenodo.24444615",
+    "doi_url": "https://doi.org/10.5281/zenodo.24444616",
+    "metadata": {
+      "title": "What We Know About Psychotherapies",
+      "doi": "10.5281/zenodo.24444616",
+      "publication_date": "2026-11-22",
+      "access_right": "open",
+      "creators": [
+        {
+          "name": "Cuijpers, Pim",
+          "affiliation": "Vrije Universiteit Amsterdam",
+          "orcid": "0000-0001-5497-2743"
+        },
+        {
+          "name": "Harrer, Mathias",
+          "affiliation": "Vrije Universiteit Amsterdam",
+          "orcid": "0000-0001-7016-2687"
+        }
+      ],
+      "license": "cc-by-4.0",
+      "imprint_publisher": "Zenodo",
+      "communities": [
+        {
+          "identifier": "metapsy"
+        }
+      ],
+      "upload_type": "publication",
+      "publication_type": "book",
+      "prereserve_doi": {
+        "doi": "10.5281/zenodo.24444616",
+        "recid": 24444616
+      }
+    },
+    "title": "What We Know About Psychotherapies",
+    "links": {
+      "self": "https://zenodo.org/api/records/24444616",
+      "html": "https://zenodo.org/records/24444616",
+      "doi": "https://doi.org/10.5281/zenodo.24444616",
+      "parent_doi": "https://doi.org/10.5281/zenodo.24444615",
+      "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24444616.svg",
+      "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24444615.svg",
+      "files": "https://zenodo.org/api/records/24444616/files",
+      "latest_draft": "https://zenodo.org/api/deposit/depositions/24444616",
+      "latest_draft_html": "https://zenodo.org/deposit/24444616",
+      "publish": "https://zenodo.org/api/deposit/depositions/24444616/actions/publish",
+      "edit": "https://zenodo.org/api/deposit/depositions/24444616/actions/edit",
+      "discard": "https://zenodo.org/api/deposit/depositions/24444616/actions/discard",
+      "newversion": "https://zenodo.org/api/deposit/depositions/24444616/actions/newversion",
+      "record": "https://zenodo.org/api/records/24444616",
+      "record_html": "https://zenodo.org/record/24444616",
+      "latest": "https://zenodo.org/api/records/24444616/versions/latest",
+      "latest_html": "https://zenodo.org/records/24444616/latest"
+    },
+    "record_id": 24444616,
+    "owner": 1412864,
+    "files": [
+      {
+        "id": "c2a8bf0f-25ec-4258-b200-41bf7a4a7d9e",
+        "filename": "note.txt",
+        "filesize": 21,
+        "checksum": "1a7724100497a9dff84d20b508d07a21",
+        "links": {
+          "self": "https://zenodo.org/api/records/24444616/files/c2a8bf0f-25ec-4258-b200-41bf7a4a7d9e",
+          "download": "https://zenodo.org/api/records/24444616/draft/files/note.txt/content"
+        }
+      }
+    ],
+    "state": "done",
+    "submitted": true
+  },
+  {
     "created": "2026-11-17T08:29:59.963268+00:00",
     "modified": "2026-11-17T08:30:00.093034+00:00",
     "id": 24302403,
