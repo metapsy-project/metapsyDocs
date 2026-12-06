@@ -219,23 +219,30 @@ if (document.readyState === 'loading') {
     initImmersiveReader();
 }
 
-// Mobile TOC: open/close left sidebar on small screens
+// Mobile TOC: upward popover from the bottom-left FAB
 function initMobileToc() {
     var btn = document.getElementById('mobile-toc-btn');
     var overlay = document.getElementById('mobile-toc-overlay');
+    var panel = document.getElementById('toc-column');
     if (!btn || !overlay) return;
     var icon = btn.querySelector('i');
+    btn.setAttribute('aria-expanded', 'false');
+    if (panel) btn.setAttribute('aria-controls', 'toc-column');
     function closeToc() {
         document.body.classList.remove('mobile-toc-open');
         overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
         if (icon) icon.className = 'bi bi-list';
         btn.setAttribute('aria-label', 'Open table of contents');
+        btn.setAttribute('aria-expanded', 'false');
     }
     function openToc() {
         document.body.classList.add('mobile-toc-open');
         overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
         if (icon) icon.className = 'bi bi-x';
         btn.setAttribute('aria-label', 'Close table of contents');
+        btn.setAttribute('aria-expanded', 'true');
     }
     btn.addEventListener('click', function() {
         if (document.body.classList.contains('mobile-toc-open')) {

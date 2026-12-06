@@ -589,7 +589,7 @@ footer p.footer-copyright {
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    border-radius: 0;
+    border-radius: 0.75rem;
     border: 1px solid var(--hr-color, rgba(0,0,0,.1));
     background: var(--body-color);
     color: var(--text-color);
@@ -1189,10 +1189,7 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
     #on-this-page-column {
         display: none !important;
     }
-    /* Mobile: hide left ToC by default, content full width */
-    #single-section #toc-column {
-        display: none !important;
-    }
+    /* Mobile: content full width; ToC is a FAB popover (not in flow) */
     #single-section #content-column {
         flex: 0 0 100%;
         max-width: 100%;
@@ -1209,17 +1206,17 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
     #single-section #content #title {
         margin-bottom: 0 !important;
     }
-    /* Mobile TOC button: bottom-left (don't overlap immersive reader) */
+    /* Mobile TOC button: bottom-left — original primary (charcoal / blue) */
     .mobile-toc-btn {
         display: none;
         position: fixed;
         bottom: 1.5rem;
         left: 1.5rem;
-        z-index: 9998;
+        z-index: 9999;
         width: 2.75rem;
         height: 2.75rem;
         padding: 0;
-        border-radius: 0;
+        border-radius: 0.75rem;
         border: 1px solid var(--primary-color);
         background: var(--primary-color);
         color: var(--white-color);
@@ -1228,6 +1225,7 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
         justify-content: center;
         box-shadow: none;
         font-size: 1.25rem;
+        transition: background 0.2s, color 0.2s, opacity 0.2s;
     }
     body:has(#single-section.has-subtopics) .mobile-toc-btn {
         display: inline-flex;
@@ -1237,63 +1235,98 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
         color: var(--white-color);
     }
     .mobile-toc-overlay {
-        display: none;
+        display: block;
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.4);
+        inset: 0;
+        background: rgba(20, 27, 30, 0.22);
         z-index: 9997;
         touch-action: none;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.22s ease, visibility 0s linear 0.22s;
     }
     .mobile-toc-overlay.active {
-        display: block;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.22s ease, visibility 0s;
     }
-    body.mobile-toc-open #single-section #toc-column {
+    /* Anchored popover above the FAB — beat desktop sticky height !importants */
+    #single-section #toc-column,
+    #single-section.has-on-this-page #toc-column,
+    body.toc-header-past #single-section.has-on-this-page #toc-column {
         display: flex !important;
         flex-direction: column;
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        max-width: 100%;
-        height: 100%;
-        min-height: 100vh;
-        min-height: 100dvh;
+        position: fixed !important;
+        left: 1.5rem;
+        bottom: calc(1.5rem + 2.75rem + 0.5rem);
+        top: auto !important;
+        right: auto;
+        width: min(19rem, calc(100vw - 3rem));
+        max-width: min(19rem, calc(100vw - 3rem));
+        flex: none !important;
+        align-self: auto !important;
+        height: auto !important;
+        max-height: min(70vh, 28rem) !important;
+        min-height: 0 !important;
         z-index: 9998;
         background: var(--body-color);
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        box-shadow: none;
+        border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.1));
+        border-radius: 0.75rem;
+        overflow: hidden;
         margin: 0;
         padding: 0;
+        box-shadow: none;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(0.5rem) scale(0.96);
+        transform-origin: bottom left;
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
     }
-    body.mobile-toc-open #single-section #toc-column .sidebar,
-    body.mobile-toc-open #single-section #toc-column .toc-sidebar {
+    body.mobile-toc-open #single-section #toc-column,
+    body.mobile-toc-open #single-section.has-on-this-page #toc-column {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s;
+    }
+    #single-section #toc-column .toc-search-wrap {
+        padding: 0.65rem 0.75rem 0.35rem;
+        flex: none;
+    }
+    #single-section #toc-column .sidebar,
+    #single-section #toc-column .toc-sidebar {
         flex: 1 1 auto;
         min-height: 0;
         max-height: none;
-        padding-top: 3rem;
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
-        padding-bottom: 2rem;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.5rem 0.65rem 0.75rem;
         width: 100%;
         box-sizing: border-box;
     }
-    body.mobile-toc-open #single-section #toc-column .list-styled li a,
-    body.mobile-toc-open #single-section #toc-column .sidelist li a,
-    body.mobile-toc-open #single-section #toc-column li.sidelist > a {
-        font-size: 1.35rem !important;
+    #single-section #toc-column .back-btn {
+        display: none;
     }
-    body.mobile-toc-open #single-section #toc-column .list-styled > li:first-child a {
-        font-size: 1.5rem !important;
+    /* popover is just the page links — drop section title + divider */
+    #single-section #toc-column .list-styled > li:first-child,
+    #single-section #toc-column .list-styled > li.toc-hr-wrap {
+        display: none !important;
     }
-    body.mobile-toc-open #single-section #toc-column .toc-search-input {
-        font-size: 1.15rem !important;
-        padding: 0.6rem 0.6rem;
+    #single-section #toc-column .list-styled li a,
+    #single-section #toc-column .sidelist li a,
+    #single-section #toc-column li.sidelist > a {
+        font-size: 0.875rem !important;
+        line-height: 1.35;
+        padding-top: 0.28rem;
+        padding-bottom: 0.28rem;
+    }
+    #single-section #toc-column .toc-search-input {
+        font-size: 0.85rem !important;
+        padding: 0.4rem 0.5rem;
     }
     body.mobile-toc-open {
         overflow: hidden;

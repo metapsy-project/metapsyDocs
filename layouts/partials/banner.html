@@ -12,8 +12,8 @@
       <p class="dhero-lead">{{ .Site.Params.banner.subtitle | markdownify }}</p>
     </div>
     <script>
-      // size the docs sticker: as tall as title + subtitle on wider screens,
-      // as the title alone (one or two rows) on phones
+      // size the docs sticker: as tall as title + subtitle on wider screens.
+      // On phones the hex is stacked above the title at a fixed CSS size.
       (function () {
         var head = document.currentScript.previousElementSibling;
         var title = head && head.querySelector(".dhero-title");
@@ -21,8 +21,12 @@
         if (!title || !lead || !("ResizeObserver" in window)) return;
         var phone = window.matchMedia("(max-width: 767.98px)");
         function size() {
+          if (phone.matches) {
+            head.style.removeProperty("--dhero-tile");
+            return;
+          }
           var top = title.getBoundingClientRect().top;
-          var bottom = (phone.matches ? title : lead).getBoundingClientRect().bottom;
+          var bottom = lead.getBoundingClientRect().bottom;
           head.style.setProperty("--dhero-tile", Math.round(bottom - top) + "px");
         }
         var ro = new ResizeObserver(size);

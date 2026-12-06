@@ -1214,6 +1214,17 @@ html.theme-dark .dnav-feature-icon .r-logo {
     overscroll-behavior: contain;
   }
 
+  /* dark mode: no drop shadow on the floating island / its controls */
+  html.theme-dark .dnav,
+  html.theme-dark .dnav-header.is-scrolled .dnav {
+    box-shadow: none;
+  }
+
+  /* open: don't let overflow+radius clip the action row in the corners */
+  .dnav.is-menu-open {
+    overflow: visible;
+  }
+
   .dnav-header.is-scrolled .dnav {
     /* Solid fill avoids backdrop-filter scroll jank on mobile */
     background: rgba(34, 45, 50, 0.94);
@@ -1225,6 +1236,11 @@ html.theme-dark .dnav-feature-icon .r-logo {
     min-height: 3.25rem;
     padding: 0 0.4rem 0 0.9rem;
     gap: 0;
+  }
+
+  .dnav.is-menu-open .dnav-bar {
+    /* inset from the 1rem radius so actions aren't cropped in the corners */
+    padding: 0 0.75rem 0.85rem 0.9rem;
   }
 
   /* the top row is the full bar height, so logo and burger sit in its middle */
@@ -1250,11 +1266,16 @@ html.theme-dark .dnav-feature-icon .r-logo {
 
   .dnav-collapse > * {
     min-height: 0;
-    overflow: hidden;
+    overflow: hidden; /* needed for the 0fr→1fr open/close animation */
   }
 
   .dnav.is-menu-open .dnav-collapse {
     grid-template-rows: 1fr;
+  }
+
+  /* once open, don't clip the action row under the island's rounded corners */
+  .dnav.is-menu-open .dnav-collapse > * {
+    overflow: visible;
   }
 
   /* closed panels are hidden from keyboard and screen readers too */
@@ -1283,6 +1304,11 @@ html.theme-dark .dnav-feature-icon .r-logo {
     display: block;
   }
 
+  /* mobile menu is the topic list — no need for a "Topics" parent toggle */
+  .dnav-drop-toggle {
+    display: none !important;
+  }
+
   .dnav .dnav-link,
   .dnav .dnav-link:hover,
   .dnav .dnav-link:focus {
@@ -1293,16 +1319,13 @@ html.theme-dark .dnav-feature-icon .r-logo {
     color: rgba(255, 255, 255, 0.85) !important;
   }
 
-  .dnav-drop-toggle .dnav-chev {
-    margin-left: auto;
-  }
-
   .dnav-menu,
+  .dnav.is-menu-open .dnav-menu,
   .dnav-item.is-open > .dnav-menu {
     position: static;
     min-width: 0;
     display: grid;
-    grid-template-rows: 0fr;
+    grid-template-rows: 1fr; /* always expanded; toggle is hidden */
     background: transparent;
     border: 0;
     box-shadow: none;
@@ -1310,7 +1333,7 @@ html.theme-dark .dnav-feature-icon .r-logo {
     visibility: visible;
     pointer-events: auto;
     transform: none;
-    transition: grid-template-rows 0.3s var(--dn-ease);
+    transition: none;
   }
 
   .dnav-menu > * {
@@ -1318,8 +1341,10 @@ html.theme-dark .dnav-feature-icon .r-logo {
     overflow: hidden;
   }
 
-  .dnav-item.is-open > .dnav-menu {
-    grid-template-rows: 1fr;
+  .dnav.is-menu-open .dnav-menu > *,
+  .dnav-item.is-open > .dnav-menu > * {
+    visibility: visible;
+    transition: none;
   }
 
   .dnav-menu-inner,
@@ -1366,17 +1391,23 @@ html.theme-dark .dnav-feature-icon .r-logo {
 
   .dnav-actions {
     flex-wrap: wrap;
+    justify-content: flex-start; /* desktop packs end — that pins into the radius */
     margin: 0;
-    padding: 0.35rem 0 0.6rem;
+    padding: 0.5rem 0 0.15rem;
     border-left: 0;
     border-top: 1px solid var(--dn-line);
-    gap: 0.35rem;
+    gap: 0.35rem 0.5rem;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
-  /* on mobile: tip becomes an inline label (no floating tooltip) */
+  /* on mobile: tip becomes an inline label (no floating tooltip).
+     Include #mode-switch-inner so the ID rule's fixed 2.25rem width
+     doesn't win and clip "Light mode" / the island edge. */
   .dnav .dnav-action,
   .dnav .dnav-action:hover,
-  .dnav .dnav-action:focus {
+  .dnav .dnav-action:focus,
+  .dnav #mode-switch-inner.dnav-action {
     position: static;
     width: auto;
     height: auto;
@@ -1385,6 +1416,14 @@ html.theme-dark .dnav-feature-icon .r-logo {
     z-index: auto;
     gap: 0.15rem;
     padding-right: 0.45rem !important;
+    box-shadow: none;
+  }
+
+  html.theme-dark .dnav .dnav-action,
+  html.theme-dark .dnav .dnav-action:hover,
+  html.theme-dark .dnav .dnav-action:focus,
+  html.theme-dark .dnav #mode-switch-inner.dnav-action {
+    box-shadow: none;
   }
 
   .dnav-action-ico {
@@ -1414,6 +1453,15 @@ html.theme-dark .dnav-feature-icon .r-logo {
   .dnav-action-tip::after {
     content: none;
   }
+
+  /* theme: icon only — aria-label already names light/dark */
+  .dnav #mode-switch-inner .dnav-action-tip {
+    display: none;
+  }
+
+  .dnav #mode-switch-inner.dnav-action {
+    padding-right: 0 !important;
+  }
 }
 
 @media (max-width: 400px) {
@@ -1430,9 +1478,9 @@ html.theme-dark .dnav-feature-icon .r-logo {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 30rem;
-  /* room for the overlay navbar (beam + bar) plus title breathing space */
-  padding: calc(var(--dn-bar-h) + 10px) 0 0;
+  min-height: 20rem;
+  /* room for the overlay navbar (beam + bar) plus a little title air */
+  padding: calc(var(--dn-bar-h) + 6px) 0 0;
   margin-bottom: calc(var(--dhero-search-h) / 2); /* room for the bar's lower half */
   /* fill comes from body.page-home so the overhang gap stays seamless */
   background: transparent;
@@ -1489,16 +1537,16 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
     to bottom,
     transparent 0,
     transparent 3.5rem,
-    #000 calc(var(--dn-bar-h) + 10px + 1.5rem),
-    #000 calc(100% - 5rem),
+    #000 calc(var(--dn-bar-h) + 6px + 1.25rem),
+    #000 calc(100% - 3.5rem),
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
     transparent 3.5rem,
-    #000 calc(var(--dn-bar-h) + 10px + 1.5rem),
-    #000 calc(100% - 5rem),
+    #000 calc(var(--dn-bar-h) + 6px + 1.25rem),
+    #000 calc(100% - 3.5rem),
     transparent 100%
   );
 }
@@ -1513,7 +1561,8 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   align-items: center;
   text-align: center;
   width: 100%;
-  gap: 2.25rem;
+  gap: 1.25rem;
+  padding: 0.5rem 0 0.75rem;
 }
 
 
@@ -1523,7 +1572,7 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.5px;
-  color: #0372b7 !important; /* metapsy blue (white in dark mode) */
+  color: #111 !important; /* black on the light start page (white in dark mode) */
   user-select: none;
   justify-content: center;
 }
@@ -1532,9 +1581,9 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   .dhero .dhero-title { font-size: 2.4rem; }
 }
 
-/* desktop: subtitle tucked under the title; search sits at the bottom of the 30rem hero */
+/* desktop: subtitle tucked under the title; search near the bottom of the hero */
 @media (min-width: 768px) {
-  .dhero { padding-top: calc(var(--dn-bar-h) + 10px); }
+  .dhero { padding-top: calc(var(--dn-bar-h) + 6px); }
   .dhero .dhero-title { margin-bottom: 0.35rem; }
 }
 
@@ -1553,32 +1602,65 @@ html.theme-dark .dhero .dhero-title {
 }
 
 /* Documentation sticker beside the title (partials/docs-hexagon.html).
-   Wider screens: it spans title and subtitle; phones: the title's one or two
-   rows, with the subtitle full width below. Its height (--dhero-tile) is set
-   by the script in partials/banner.html. Drawn like the R package stickers
-   on metapsy.org/r-package; only transform and opacity animate. */
+   Columns shrink to content so the hex sits tight against the title.
+   Wider screens: hex spans title + subtitle. Height (--dhero-tile) is set
+   by the script in partials/banner.html. */
 .dhero-head {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto auto;
   grid-template-areas:
     "hex title"
     "hex lead";
-  column-gap: 1.1rem;
+  column-gap: 0.65rem;
   align-items: start;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .dhero-head .dhero-title-icon { grid-area: hex; align-self: center; }
-.dhero-head .dhero-title { grid-area: title; }
-.dhero-head .dhero-lead { grid-area: lead; }
+.dhero-head .dhero-title {
+  grid-area: title;
+  text-align: left;
+  justify-content: flex-start;
+}
+.dhero-head .dhero-lead {
+  grid-area: lead;
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
 
 @media (max-width: 767.98px) {
+  /* stacked: icon → title → subtitle, all centered */
   .dhero-head {
-    grid-template-areas:
-      "hex title"
-      "lead lead";
-    column-gap: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    gap: 0.7rem;
   }
-  .dhero-head .dhero-title-icon { align-self: start; }
+  .dhero-head .dhero-title-icon {
+    order: 1;
+    height: 4.75rem; /* fixed; don't match the title block */
+  }
+  .dhero-head .dhero-title {
+    order: 2;
+    margin: 0;
+    max-width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .dhero-head .dhero-lead {
+    order: 3;
+    flex: none;
+    width: 100%;
+    text-align: center;
+    margin: 0;
+  }
 }
 
 .dhero-title-icon {
@@ -1836,8 +1918,17 @@ body.page-home .ui-menu-item a.ui-state-active {
 
 @media (max-width: 767.98px) {
   .dhero {
-    min-height: 30rem;
-    padding: 4.25rem 0 0;
+    min-height: 0;
+    /* clear the floating island, then comfortable air around the stack */
+    padding: 5rem 0 0.35rem;
+  }
+  .dhero-inner {
+    justify-content: flex-start;
+    gap: 1.2rem;
+    padding: 0.85rem 0 1.1rem;
+  }
+  .dhero .dhero-title {
+    margin-bottom: 0;
   }
   .dhero .dhero-lead {
     font-size: 0.95rem !important;
@@ -1878,7 +1969,7 @@ html.theme-dark .dhome-band {
 /* glow--2 was at top:110% of the short hero; on the tall band that
    drops it below the fold. Pin it to the hero→topics join instead. */
 .dhome-band > .hero-fx .hero-fx__glow--2 {
-  top: 22rem; /* ~ hero min-height region */
+  top: 16rem; /* ~ hero region after the tighter start-page height */
 }
 
 .dhome-band .dhero,
