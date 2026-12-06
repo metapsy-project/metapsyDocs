@@ -15,15 +15,13 @@
   </script>
 
   <!-- Preconnect to external origins (faster DNS/TLS) -->
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  {{ if not .IsHome }}
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://d3js.org" crossorigin />
+  {{ end }}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
-  {{ if .IsHome }}{{ with .Site.Params.banner.bg_image }}{{ $banner := . | absURL }}
-  <link rel="preload" as="image" href="{{ $banner }}" />
-  {{ end }}{{ end }}
 
   <!--Costum Plugins-->
   <link rel="stylesheet" href="/costum.css" />
@@ -32,6 +30,7 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css"
   />
 
+  {{ if not .IsHome }}
   <!--Zenodo: must load before inline shortcode scripts that use makeid() -->
   <script src="/zenodo.min.js"></script>
   <script src="/zenodo-zip-utils.js"></script>
@@ -39,6 +38,7 @@
   <!-- D3 + Flowcharty: must load before inline shortcode scripts that use Flowcharty -->
   <script src="https://d3js.org/d3.v5.min.js"></script>
   <script src="/flowcharty.min.js"></script>
+  {{ end }}
 
   <!-- ** CSS Plugins Needed for the Project ** -->
   <!-- Bootstrap -->
@@ -53,6 +53,7 @@
     href="{{ `plugins/themify-icons/themify-icons.css` | absURL }}"
   />
 
+  {{ if not .IsHome }}
   <!-- mathjax (defer to not block first paint) -->
   <script type="text/x-mathjax-config">
     MathJax.Hub.Config({
@@ -69,6 +70,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"
     defer
   ></script>
+  {{ end }}
 
   <!--Favicon-->
   <link
@@ -85,13 +87,6 @@
     rel="stylesheet"
   />
   {{ end }}
-
-  <!-- fontawesome icons (async to reduce blocking) -->
-  <script
-    src="https://kit.fontawesome.com/51da9bb012.js"
-    crossorigin="anonymous"
-    async
-  ></script>
 
   {{ if eq .Params.downloadBtn "true" }}
   <!-- PDF / JSZip only on pages with "Get Pdf" button -->
@@ -116,7 +111,20 @@
   {{ $css := resources.Get "css/style.css" | minify }}
   <link href="{{ $css.Permalink }}" rel="stylesheet" media="screen" />
 
+  <!-- metapsy.org look: navbar, homepage hero (loaded last so it wins over theme + costum.css) -->
+  {{- /* ?v= file modification time, so browsers pick up edits */ -}}
+  {{ if .IsHome }}<link rel="stylesheet" href="/css/hero-fx.css?v={{ (os.Stat "static/css/hero-fx.css").ModTime.Unix }}" />{{ end }}
+  <link rel="stylesheet" href="/css/docs-modern.css?v={{ (os.Stat "static/css/docs-modern.css").ModTime.Unix }}" />
+  <script src="/js/docs-nav.js?v={{ (os.Stat "static/js/docs-nav.js").ModTime.Unix }}" defer></script>
+
   <!-- ** JS Plugins Needed for the Project ** -->
+  {{- /* On home: defer jQuery stack so it does not block first paint; skip match-height (CSS equal heights). */ -}}
+  {{ if .IsHome }}
+  <script src="{{ `plugins/jquery/jquery-1.12.4.js` | absURL }}" defer></script>
+  <script src="{{ `plugins/jquery/jquery-ui.js`| absURL }}" defer></script>
+  <script src="{{ `plugins/bootstrap/bootstrap.min.js` | absURL }}" defer></script>
+  <script src="/js/site-search.js?v={{ (os.Stat "static/js/site-search.js").ModTime.Unix }}" defer></script>
+  {{ else }}
   <!-- jquery -->
   <script src="{{ `plugins/jquery/jquery-1.12.4.js` | absURL }}"></script>
 
@@ -128,6 +136,8 @@
 
   <!-- match-height JS -->
   <script src="{{ `plugins/match-height/jquery.matchHeight-min.js` | absURL }}"></script>
+  <script src="/js/site-search.js?v={{ (os.Stat "static/js/site-search.js").ModTime.Unix }}" defer></script>
+  {{ end }}
 
   {{ template "_internal/google_analytics.html" . }} {{ if templates.Exists (
   printf "partials/overrides/header.html" ) }} {{ partial

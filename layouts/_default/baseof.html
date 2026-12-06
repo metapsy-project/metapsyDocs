@@ -3,25 +3,12 @@
   {{ partial "head.html" . }}
 
   <body class="layout-loading{{ if .IsHome }} page-home{{ end }}">
-    {{ if .IsHome }}
     <!-- header -->
-    <header
-      class="banner {{if .Site.Params.banner.bg_image}}overlay bg-cover{{else}}bg-primary{{end}}"
-      data-background="{{ .Site.Params.banner.bg_image | absURL }}"
-    >
-      <div id="strip"></div>
-      {{ partialCached "navigation.html" . (printf "nav-%s-home" .Site.Language.Lang) }}
-      {{ partialCached "banner.html" . }}
+    <header class="dnav-header">
+      {{ partialCached "navigation.html" . (printf "nav-%s" .Site.Language.Lang) }}
     </header>
     <!-- /header -->
-    {{ else }}
-    <!-- header -->
-    <header class="shadow-bottom sticky-top bg-white">
-      <div id="strip"></div>
-      {{ partialCached "navigation.html" . (printf "nav-%s-inner" .Site.Language.Lang) }}
-    </header>
-    <!-- /header -->
-    {{ end }}
+    {{ if .IsHome }}{{ partialCached "banner.html" . }}{{ end }}
     {{ if not .IsHome }}
     {{ partial "breadcrumb.html" . }}
     {{ end }}

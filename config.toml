@@ -82,7 +82,7 @@ copyright = "&copy; <script>document.write(new Date().getFullYear())</script> Me
 # banner
 [Languages.en.params.banner]
 title = "The Metapsy Documentation"
-subtitle = "Use this website to search the technical documentation of the project"
+subtitle = "Use this website to search the technical documentation of the project."
 bg_image = "images/banner.jpg"
 placeholder = "Search for topics..."
 

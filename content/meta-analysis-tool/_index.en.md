@@ -57,7 +57,7 @@ The "Download" button in the top-left corner of the table can be used to downloa
 <img src="/uploads/app-3.webp" width="200" style="box-shadow: 0px 0px 10px gray;">
 <br>
 
-Once all filters have been applied as desired, the <i class="fa-solid fa-chart-line"></i> **Run Meta-Analysis** button can be clicked to perform a meta-analysis of the selected data. 
+Once all filters have been applied as desired, the <i class="bi-graph-up"></i> **Run Meta-Analysis** button can be clicked to perform a meta-analysis of the selected data. 
 
 <br>
 
@@ -138,7 +138,7 @@ This section displays a summary plot of the **risk of bias judgments** for all i
 
 This section gives the results of **moderator and subgroup analyses** conducted as part of the meta-analysis. The **"meta-regression"** table displays the results of continuous moderators (e.g., publication year), while the **"subgroup analysis"** table is reserved for categorical moderators. In each table, _P_ values are given on the right for the overall test of moderation. For the subgroup analyses, an additional _P_ value is provided for the subgroup-specific effect estimate. **Significant effects** are shaded in **light green**. The "k" column shows the number of effect sizes in each subgroup, and teal-colored bars indicate the size of each subgroup. The "g" column shows the subgroup-conditional effect estimate, expressed as Hedges' _g_. Here, blue bars indicate the size of the pooled effect. The size of this bar is determined with reference to all estimates within the table. 
 
-By default, meta-regressions and subgroup analyses are presented for all variables included in the **"Analyzed Moderators"** field on top of the pane. Additional variables can be added by adjusting the selector, and then clicking on <i class="fa-solid fa-chart-line"></i> **Re-run Meta-Analysis**.
+By default, meta-regressions and subgroup analyses are presented for all variables included in the **"Analyzed Moderators"** field on top of the pane. Additional variables can be added by adjusting the selector, and then clicking on <i class="bi-graph-up"></i> **Re-run Meta-Analysis**.
 
 <br>
 
@@ -148,13 +148,13 @@ In this section on top of the results pane, it is possible to change the **setti
 
 In most applications, the **restricted maximum likelihood (REML)** estimator is used by default. This is also the default estimator used in common meta-analysis packages, such as `metafor` or `meta`. For some applications, this default setting is changed to another estimator (e.g., the Paule-Mandel estimator) to reflect the specific type of data included in a database. It is also possible to run a common/fixed-effect model instead, in which τ<sup>2</sup> is fixed to zero.
 
-By default, the **Knapp-Hartung adjustment** is applied for random-effects meta-analyses (see e.g. Hartung & Knapp, [2001](https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.1009)). This correction does not apply to common/fixed-effect models. There can be **rare cases** when this correction leads to **anticonservative results** (Jackson et al., [2017](https://onlinelibrary.wiley.com/doi/full/10.1002/sim.7411)), so it can be helpful to re-run the model without the correction to check for this. To do this, one has to uncheck the "Use Knapp-Hartung-Adjustments" checkbox, and then click on <i class="fa-solid fa-chart-line"></i> **Re-run Meta-Analysis**. The re-run button also has to be clicked first when another τ<sup>2</sup> is to be used.
+By default, the **Knapp-Hartung adjustment** is applied for random-effects meta-analyses (see e.g. Hartung & Knapp, [2001](https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.1009)). This correction does not apply to common/fixed-effect models. There can be **rare cases** when this correction leads to **anticonservative results** (Jackson et al., [2017](https://onlinelibrary.wiley.com/doi/full/10.1002/sim.7411)), so it can be helpful to re-run the model without the correction to check for this. To do this, one has to uncheck the "Use Knapp-Hartung-Adjustments" checkbox, and then click on <i class="bi-graph-up"></i> **Re-run Meta-Analysis**. The re-run button also has to be clicked first when another τ<sup>2</sup> is to be used.
 
 <br>
 
 ##### Report Generator
 
-Most applications provide a reproducible report generator. The generator can be started by clicking on the **<i class="fas fa-file-invoice"></i> Create Report** button. The current state of the application is then compiled as a $\LaTeX$ file, and a PDF is downloaded.
+Most applications provide a reproducible report generator. The generator can be started by clicking on the **<i class="bi-file-earmark-text"></i> Create Report** button. The current state of the application is then compiled as a $\LaTeX$ file, and a PDF is downloaded.
 
 Each generated report is provided with a distinct **tracking ID**, and the **data** used for the analyses is **attached** to it. All **utilized filters** are **documented**, enabling others to verify and reproduce the analyses. The appendix of the report shows the **references** from all the used studies, along with a detailed overview of the R and package versions employed for the meta-analysis.
 

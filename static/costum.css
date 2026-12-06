@@ -96,16 +96,7 @@ body.page-home header.banner .navbar-brand .navbar-brand-name {
     display: none;
 }
 
-/* Home page topic boxes: no shadow, border instead */
-.section a.bg-white.shadow.match-height {
-    box-shadow: none !important;
-    border: 1px solid var(--hr-color, rgba(0,0,0,.15)) !important;
-}
-.section a.bg-white.shadow.match-height:hover,
-.section a.bg-white.shadow.match-height:focus {
-    box-shadow: none !important;
-    border-color: var(--primary-color) !important;
-}
+/* Home page topic boxes: styles live in docs-modern.css (.topic-card) */
 
 p {
     font-size: 18px !important;

@@ -1,109 +1,81 @@
-<!-- banner -->
-<div class="container section">
-  <div class="row">
-    <div class="col-lg-8 text-center mx-auto">
-      <h1 class="text-white mb-3">
-        {{ .Site.Params.banner.title | markdownify }}
-      </h1>
-      <p class="text-white mb-4">
-        {{ .Site.Params.banner.subtitle | markdownify }}
-      </p>
-      <div class="position-relative">
-        <input
-          id="search"
-          class="form-control"
-          type="search"
-          placeholder="{{ .Site.Params.banner.placeholder }}"
-          aria-label="{{ .Site.Params.banner.placeholder }}"
-          autocomplete="off"
-        />
-        <i class="ti-search search-icon" aria-hidden="true"></i>
-        <!-- Search data: doc pages + section indexes, exclude topic list, limit for performance -->
-        {{ $byKind := where .Site.Pages "Kind" "page" }}
-        {{ $sections := where .Site.Pages "Kind" "section" }}
-        {{ $searchPages := $byKind | union $sections }}
-        {{ $searchPages = where $searchPages "Params.exclude_topic" "ne" true }}
-        {{ $searchPages = where $searchPages "Section" "!=" "" | first 80 }}
-        {{ $searchList := slice }}
-        {{ range $searchPages }}
-          {{ $desc := default (truncate 120 .Plain) .Summary }}
-          {{ with .Params.Keywords }}{{ $desc = print $desc " " (delimit . " ") }}{{ end }}
-          {{ $entry := dict "value" .Title "label" (truncate 150 $desc) "url" .Permalink "isPage" true }}
-          {{ $searchList = $searchList | append $entry }}
-        {{ end }}
-        <script>
-          $(function() {
-            var projects = {{ $searchList | jsonify | safeJS }};
-            var $search = $("#search");
-            function scoreItem(item, term) {
-              if (!item.value) return 0;
-              var v = item.value.toLowerCase();
-              var l = (item.label || "").toLowerCase();
-              if (v.indexOf(term) < 0 && l.indexOf(term) < 0) return 0;
-              if (v === term) return 100;
-              var vStarts = v.indexOf(term) === 0;
-              var vWord = new RegExp("\\b" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(v);
-              if (vStarts) return 50 + (item.isPage ? 10 : 0);
-              if (vWord || v.indexOf(term) >= 0) return 30 + (item.isPage ? 5 : 0);
-              if (l.indexOf(term) >= 0) return 10;
-              return 5;
-            }
-            $search.autocomplete({
-              source: function(request, response) {
-                var term = (request.term || "").toLowerCase().trim();
-                if (term.length < 2) {
-                  response([]);
-                  return;
-                }
-                var filtered = [];
-                $.each(projects, function(_, item) {
-                  if (item.noResult) return;
-                  var s = scoreItem(item, term);
-                  if (s > 0) filtered.push({ item: item, score: s });
-                });
-                filtered.sort(function(a, b) { return b.score - a.score; });
-                var results = filtered.slice(0, 18).map(function(x) { return x.item; });
-                if (results.length === 0) {
-                  results = [{ value: "No results found", label: "", url: "#", noResult: true }];
-                }
-                response(results);
-              },
-              minLength: 2,
-              delay: 150,
-              select: function(event, ui) {
-                if (ui.item.noResult) return false;
-                if (ui.item.url && ui.item.url !== "#") {
-                  window.location.href = ui.item.url;
-                }
-                return false;
-              },
-              focus: function(event, ui) {
-                if (ui.item.noResult) return false;
-                return false;
-              }
-            });
-            var ac = $search.data("ui-autocomplete");
-            if (ac) {
-              ac._renderItem = function(ul, item) {
-                var li = $("<li>").addClass(item.noResult ? "search-no-result" : "");
-                var a = $("<a>").attr("href", item.url || "#").attr("tabindex", -1).text(item.value);
-                li.append(a).appendTo(ul);
-                return li;
-              };
-            }
-            $search.on("keydown", function(e) {
-              if (e.key === "Enter") {
-                var menu = $search.autocomplete("widget");
-                if (menu.is(":visible")) {
-                  var first = menu.find("li:not(.search-no-result) a").first();
-                  if (first.length) { first[0].click(); e.preventDefault(); }
-                }
-              }
-            });
-          });
-        </script>
-      </div>
+<!-- Hero: dark band with the metapsy.org teal/blue glows and lanes of text
+     from these docs flowing left to right (static/js/heroFlow.js; glows in
+     static/css/hero-fx.css; layout in static/css/docs-modern.css) -->
+<section class="dhero" id="dhero">
+  <div class="hero-fx" aria-hidden="true">
+    <span class="hero-fx__glow hero-fx__glow--1"></span>
+    <span class="hero-fx__glow hero-fx__glow--2"></span>
+  </div>
+  <canvas class="hero-flow" aria-hidden="true"
+    data-flow-zone-box=".dhero-head, .dhero-search"></canvas>
+  <div class="container dhero-inner">
+    <div class="dhero-head">
+      <span class="dhero-title-icon" aria-hidden="true">
+        {{ partial "docs-hexagon.html" "hero" }}
+      </span>
+      <h1 class="dhero-title"><span class="dhero-title-text">{{ .Site.Params.banner.title | markdownify }}</span></h1>
+      <p class="dhero-lead">{{ .Site.Params.banner.subtitle | markdownify }}</p>
+    </div>
+    <script>
+      // size the docs sticker: as tall as title + subtitle on wider screens,
+      // as the title alone (one or two rows) on phones
+      (function () {
+        var head = document.currentScript.previousElementSibling;
+        var title = head && head.querySelector(".dhero-title");
+        var lead = head && head.querySelector(".dhero-lead");
+        if (!title || !lead || !("ResizeObserver" in window)) return;
+        var phone = window.matchMedia("(max-width: 767.98px)");
+        function size() {
+          var top = title.getBoundingClientRect().top;
+          var bottom = (phone.matches ? title : lead).getBoundingClientRect().bottom;
+          head.style.setProperty("--dhero-tile", Math.round(bottom - top) + "px");
+        }
+        var ro = new ResizeObserver(size);
+        ro.observe(title);
+        ro.observe(lead);
+        phone.addEventListener && phone.addEventListener("change", size);
+      })();
+    </script>
+    <div class="dhero-search" role="search">
+      <i class="bi-search dhero-search-icon" aria-hidden="true"></i>
+      <label for="search" class="sr-only">{{ .Site.Params.banner.placeholder }}</label>
+      <input
+        id="search"
+        type="search"
+        placeholder="{{ .Site.Params.banner.placeholder }}"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="dhero-search-kbd" aria-hidden="true" title="Press / to search">/</kbd>
     </div>
   </div>
-</div>
-<!-- /banner -->
+</section>
+{{- /* Text for the hero flow, gathered from every docs page at build time:
+       plain sentences (markdown, shortcodes, html and links stripped) and
+       inline `code` names. */ -}}
+{{- $flowText := slice -}}
+{{- $flowCode := slice -}}
+{{- $flowPages := union (where .Site.Pages "Kind" "page") (where .Site.Pages "Kind" "section") -}}
+{{- range $flowPages -}}
+  {{- $raw := .RawContent -}}
+  {{- range findRE "`[^`\\n]{3,44}`" $raw 10 -}}{{- $flowCode = $flowCode | append . -}}{{- end -}}
+  {{- $t := replaceRE "(?s)<script.*?</script>|<style.*?</style>" " " $raw -}}
+  {{- $t = replaceRE `(?s)\{\{[<%].*?[%>]\}\}` " " $t -}}
+  {{- $t = replaceRE "<[^>]+>" " " $t -}}
+  {{- $t = replaceRE `!?\[([^\]]*)\]\([^)]*\)` "$1" $t -}}
+  {{- $t = replaceRE `https?://\S+` " " $t -}}
+  {{- $t = replaceRE "[*#>|`]+|-{3,}" " " $t -}}
+  {{- $t = replaceRE `\s+` " " $t -}}
+  {{- $n := 0 -}}
+  {{- range split $t ". " -}}
+    {{- $sent := trim . " " -}}
+    {{- if and (lt $n 5) (ge (len $sent) 40) (le (len $sent) 170) -}}
+      {{- $flowText = $flowText | append (printf "%s." (strings.TrimSuffix "." $sent)) -}}
+      {{- $n = add $n 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $flowText = $flowText | append .Title -}}
+{{- end -}}
+<script type="application/json" id="hero-flow-corpus">{{ dict "text" $flowText "code" ($flowCode | uniq) | jsonify | safeJS }}</script>
+<script src="/js/heroFlow.js?v={{ (os.Stat "static/js/heroFlow.js").ModTime.Unix }}" defer></script>
+<!-- /hero -->

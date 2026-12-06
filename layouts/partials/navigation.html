@@ -1,73 +1,134 @@
-<nav class="navbar navbar-expand-md {{ if .IsHome }}navbar-dark{{ else }}navbar-light{{ end }}">
-  <div class="container px-2 px-md-0">
-    <a class="navbar-brand px-2" href="{{ site.BaseURL | relLangURL }}" style="font-weight: 500;">
-      <img src="/images/hexagon2.png" alt="logo" height="30px">
-      <span class="navbar-brand-name" style="padding-right: 10px; padding-left: 10px;">METAPSY</span>
-      <span id="documentationText" style="border-left: 1px solid #adadad; padding: 10px 0 10px 15px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif !important; font-weight: 500 !important; color: #adadad;">Documentation</span>
+<!-- Navbar in the style of metapsy.org (styles: static/css/docs-modern.css,
+     behaviour: static/js/docs-nav.js). Gradient beam on top, dark bar with
+     the metapsy.org brand (hexagon + METAPSY in Lexend Tera); "Topics" opens a panel built like the metapsy.org menus
+     (a tile per section, footer row). Home / GitHub / theme sit right of a
+     divider; on hover their label rolls out and the icons move along. Below 768px the bar is a
+     floating rounded island with a plain menu. -->
+{{- $ext := `<svg class="dnav-foot-arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>` -}}
+<nav class="dnav" id="dnav" aria-label="Main">
+  <div class="dnav-beam" aria-hidden="true"></div>
+  <div class="container dnav-bar">
+    <a class="dnav-brand" href="{{ site.BaseURL | relLangURL }}" aria-label="Metapsy Documentation home">
+      <span class="dnav-logo">
+        <img src="/images/metapsy-hexagon.png" alt="" width="25" height="30" decoding="async" />
+        <span class="dnav-brand-name">METAPSY</span>
+      </span>
+      <span class="dnav-brand-sub">Documentation</span>
     </a>
-    <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation"
-      aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+
+    <!-- partner institutions, start page only (CSS: body.page-home) -->
+    <div class="dnav-partners">
+      <a class="dnav-partner" href="https://vu.nl/en" target="_blank" rel="noopener">
+        <img src="/images/partner-vu.webp" alt="Vrije Universiteit Amsterdam" width="43" height="18" decoding="async" />
+      </a>
+      <span class="dnav-partner">
+        <img src="/images/partner-who-cc.webp" alt="WHO Collaborating Centre for Research and Dissemination of Psychological Interventions" width="163" height="32" decoding="async" />
+      </span>
+    </div>
+
+    <button class="dnav-toggler" type="button" aria-controls="dnav-collapse" aria-expanded="false" aria-label="Open menu">
+      <span class="dnav-burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
 
-    <div class="collapse navbar-collapse text-center" id="navigation">
-      <ul class="navbar-nav ml-auto">
+    <div class="dnav-collapse" id="dnav-collapse">
+      <div class="dnav-collapse-inner">
+      <ul class="dnav-list">
         {{ range site.Menus.main }}
         {{ if .HasChildren }}
-        <li class="nav-item dropdown dropdown-{{ .Name | urlize }}">
-          <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-toggle="dropdown"
-            aria-haspopup="true" aria-expanded="false">
-            {{ .Name }}
-          </a>
-          <div class="dropdown-menu">
-            {{ range .Children }}
-            {{ $sectionPath := strings.TrimSuffix "/" .URL }}
-            {{ $sectionPage := site.GetPage (path.Join "/" $sectionPath) }}
-            {{ if and $sectionPage $sectionPage.Params.icon }}
-            <a class="dropdown-item" href="{{ .URL | absLangURL }}"><i class="{{ $sectionPage.Params.icon }} icon text-primary"></i> {{ .Name }}</a>
-            {{ else }}
-            <a class="dropdown-item" href="{{ .URL | absLangURL }}">{{ .Name }}</a>
-            {{ end }}
-            {{ end }}
+        <li class="dnav-item dnav-dropdown">
+          <button type="button" class="dnav-link dnav-drop-toggle" aria-expanded="false" aria-controls="dnav-menu-{{ .Name | urlize }}">
+            <span class="dnav-link-label">{{ .Name }}</span>
+            <svg class="dnav-chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M2.5 6 8 11.5 13.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="dnav-menu" id="dnav-menu-{{ .Name | urlize }}">
+            <div class="dnav-menu-inner">
+            {{- /* every section as a tile with its icon and description */ -}}
+            <div class="dnav-features">
+              {{ range .Children }}
+              {{ $sectionPage := site.GetPage (path.Join "/" (strings.TrimSuffix "/" .URL)) }}
+              <a class="dnav-feature" href="{{ .URL | absLangURL }}">
+                <span class="dnav-feature-icon">{{ with $sectionPage }}{{ partial "section-icon.html" (dict "icon" .Params.icon) }}{{ end }}</span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">{{ .Name }}</span>
+                  {{ with $sectionPage }}{{ with .Params.description }}<span class="dnav-feature-sub">{{ . }}</span>{{ end }}{{ end }}
+                </span>
+              </a>
+              {{ end }}
+            </div>
+            <a class="dnav-foot" href="https://metapsy.org" target="_blank" rel="noopener">
+              <span class="dnav-foot-copy">
+                <svg class="dnav-foot-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/><path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/></svg>
+                metapsy.org
+              </span>
+              {{ $ext | safeHTML }}
+            </a>
+            </div>
           </div>
         </li>
         {{ else }}
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="{{ .URL | absLangURL }}">{{ .Name }}</a>
+        <li class="dnav-item">
+          <a class="dnav-link" href="{{ .URL | absLangURL }}"><span class="dnav-link-label">{{ .Name }}</span></a>
         </li>
         {{ end }}
         {{ end }}
-        <li class="nav-item" id="gh-logo-container">
-          <a class="nav-link {{ if .IsHome }}text-white{{ else }}text-dark{{ end }}" id="gh-logo" href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi-github"></i></a>
-        </li>
-        <li class="nav-item" id="mode-switch">
-          <a class="nav-link {{ if .IsHome }}text-white{{ else }}text-dark{{ end }}" href="#" id="mode-switch-inner" onclick="toggleTheme(); return false;" aria-label="Toggle theme">
-            <i id="theme-icon" class="bi-brightness-high" style="font-size: 140%; transition: all 0.3s ease; vertical-align: middle;"></i>
-          </a>
-        </li>
       </ul>
-      <!-- Language List -->
-      {{- if site.IsMultiLingual }}
-      <select class="lang-list {{ if not .IsHome }}dark mb-3 mb-md-0{{ end }}" id="select-language"
-        onchange="location = this.value;">
-        {{ $siteLanguages := site.Languages}}
-        {{ $pageLang := .Page.Lang}}
-        {{ range .Page.AllTranslations }}
-        {{ $translation := .}}
-        {{ range $siteLanguages }}
-        {{ if eq $translation.Lang .Lang }}
-        {{ $selected := false }}
-        {{ if eq $pageLang .Lang}}
-        <option id="{{ $translation.Language }}" value="{{ $translation.Permalink }}" selected>{{ .LanguageName }}
-        </option>
-        {{ else }}
-        <option id="{{ $translation.Language }}" value="{{ $translation.Permalink }}">{{ .LanguageName }}</option>
-        {{ end }}
-        {{ end }}
-        {{ end }}
-        {{ end }}
-      </select>
-      {{ end }}
+
+      <div class="dnav-actions">
+        <button type="button" class="dnav-action" id="dnav-search-open" aria-label="Search documentation" aria-expanded="false" aria-controls="dnav-search">
+          <span class="dnav-action-ico"><i class="bi-search" aria-hidden="true"></i></span>
+        </button>
+        <a class="dnav-action" href="https://metapsy.org" target="_blank" rel="noopener" aria-label="metapsy.org">
+          <span class="dnav-action-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/><path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/></svg></span>
+          <span class="dnav-action-tip" aria-hidden="true">metapsy.org</span>
+        </a>
+        <a class="dnav-action" href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="Metapsy on GitHub">
+          <span class="dnav-action-ico"><i class="bi-github" aria-hidden="true"></i></span>
+          <span class="dnav-action-tip" aria-hidden="true">GitHub</span>
+        </a>
+        <button type="button" class="dnav-action" id="mode-switch-inner" onclick="toggleTheme(); return false;" aria-label="Switch between light and dark mode">
+          <span class="dnav-action-ico"><i id="theme-icon" class="bi-brightness-high" aria-hidden="true"></i></span>
+          <span class="dnav-action-tip" aria-hidden="true"><span class="dnav-mode-light">Light mode</span><span class="dnav-mode-dark">Dark mode</span></span>
+        </button>
+      </div>
+      </div>
     </div>
   </div>
 </nav>
+
+{{- /* Search index + popup (site-wide; wired by static/js/site-search.js) */ -}}
+{{- $byKind := where site.Pages "Kind" "page" -}}
+{{- $sections := where site.Pages "Kind" "section" -}}
+{{- $searchPages := $byKind | union $sections -}}
+{{- $searchPages = where $searchPages "Params.exclude_topic" "ne" true -}}
+{{- $searchPages = where $searchPages "Section" "!=" "" | first 80 -}}
+{{- $searchList := slice -}}
+{{- range $searchPages -}}
+  {{- $desc := default (truncate 120 .Plain) .Summary -}}
+  {{- with .Params.Keywords }}{{ $desc = print $desc " " (delimit . " ") }}{{ end -}}
+  {{- $entry := dict "value" .Title "label" (truncate 150 $desc) "url" .Permalink "isPage" true -}}
+  {{- $searchList = $searchList | append $entry -}}
+{{- end -}}
+<script>
+  window.METAPSY_SEARCH = {{ $searchList | jsonify | safeJS }};
+</script>
+<div id="dnav-search" class="dnav-search-pop" hidden>
+  <button type="button" class="dnav-search-pop__backdrop" data-dnav-search-close aria-label="Close search"></button>
+  <div class="dnav-search-pop__panel" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="dnav-search-pop__bar">
+      <i class="bi-search dnav-search-pop__ico" aria-hidden="true"></i>
+      <input
+        id="dnav-search-input"
+        type="search"
+        placeholder="Search for topics..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="dnav-search-pop__kbd" aria-hidden="true">esc</kbd>
+      <button type="button" class="dnav-search-pop__close" data-dnav-search-close aria-label="Close search">
+        <i class="bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</div>
