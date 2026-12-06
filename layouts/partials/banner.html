@@ -1,11 +1,6 @@
-<!-- Hero: dark band with the metapsy.org teal/blue glows and lanes of text
-     from these docs flowing left to right (static/js/heroFlow.js; glows in
-     static/css/hero-fx.css; layout in static/css/docs-modern.css) -->
+<!-- Hero: text-flow canvas + title/search. Glows live on .dhome-band
+     (baseof) so hero + topics share one continuous surface. -->
 <section class="dhero" id="dhero">
-  <div class="hero-fx" aria-hidden="true">
-    <span class="hero-fx__glow hero-fx__glow--1"></span>
-    <span class="hero-fx__glow hero-fx__glow--2"></span>
-  </div>
   <canvas class="hero-flow" aria-hidden="true"
     data-flow-zone-box=".dhero-head, .dhero-search"></canvas>
   <div class="container dhero-inner">

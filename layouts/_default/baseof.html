@@ -8,11 +8,20 @@
       {{ partialCached "navigation.html" . (printf "nav-%s" .Site.Language.Lang) }}
     </header>
     <!-- /header -->
-    {{ if .IsHome }}{{ partialCached "banner.html" . }}{{ end }}
-    {{ if not .IsHome }}
+    {{ if .IsHome }}
+    {{- /* One continuous band: glow + hero + topics share a surface (no seam). */ -}}
+    <div class="dhome-band">
+      <div class="hero-fx" aria-hidden="true">
+        <span class="hero-fx__glow hero-fx__glow--1"></span>
+        <span class="hero-fx__glow hero-fx__glow--2"></span>
+      </div>
+      {{ partialCached "banner.html" . }}
+      {{ block "main" . }}{{ end }}
+    </div>
+    {{ else }}
     {{ partial "breadcrumb.html" . }}
-    {{ end }}
     {{ block "main" . }}{{ end }}
+    {{ end }}
     <button type="button" id="immersive-reader-btn" class="immersive-reader-btn" title="Immersive reader" aria-label="Immersive reader: hide or show sidebars">
       <i class="bi-eye" aria-hidden="true"></i>
     </button>

@@ -17,15 +17,10 @@
   </script>
 
   
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://d3js.org" crossorigin />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
-  
-  <link rel="preload" as="image" href="/images/banner.jpg" />
-  
 
   
   <link rel="stylesheet" href="/costum.css" />
@@ -35,12 +30,6 @@
   />
 
   
-  <script src="/zenodo.min.js"></script>
-  <script src="/zenodo-zip-utils.js"></script>
-
-  
-  <script src="https://d3js.org/d3.v5.min.js"></script>
-  <script src="/flowcharty.min.js"></script>
 
   
   
@@ -56,21 +45,6 @@
   />
 
   
-  <script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-      jax: ["input/TeX", "output/HTML-CSS"],
-      extensions: ["tex2jax.js"],
-      "HTML-CSS": { preferredFont: "TeX", availableFonts: ["STIX","TeX"] },
-      tex2jax: { inlineMath: [ ["$", "$"], ["\\(","\\)"] ], displayMath: [ ["$$","$$"], ["\\[", "\\]"] ], processEscapes: true, ignoreClass: "tex2jax_ignore|dno" },
-      TeX: { noUndefined: { attributes: { mathcolor: "red", mathbackground: "#FFEEEE", mathsize: "90%" } } },
-      messageStyle: "none"
-    });
-  </script>
-  <script
-    type="text/javascript"
-    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"
-    defer
-  ></script>
 
   
   <link
@@ -80,13 +54,6 @@
   />
 
   
-
-  
-  <script
-    src="https://kit.fontawesome.com/51da9bb012.js"
-    crossorigin="anonymous"
-    async
-  ></script>
 
   
 
@@ -106,18 +73,15 @@
   
   <link href="/css/style.min.css" rel="stylesheet" media="screen" />
 
-  
-  
-  <script src="/plugins/jquery/jquery-1.12.4.js"></script>
+  <link rel="stylesheet" href="/css/hero-fx.css?v=1796489673" />
+  <link rel="stylesheet" href="/css/docs-modern.css?v=1796572436" />
+  <script src="/js/docs-nav.js?v=1796569258" defer></script>
 
   
-  <script src="/plugins/jquery/jquery-ui.js"></script>
-
+  <script src="/plugins/jquery/jquery-1.12.4.js" defer></script>
+  <script src="/plugins/jquery/jquery-ui.js" defer></script>
+  <script src="/plugins/bootstrap/bootstrap.min.js" defer></script>
   
-  <script src="/plugins/bootstrap/bootstrap.min.js"></script>
-
-  
-  <script src="/plugins/match-height/jquery.matchHeight-min.js"></script>
 
    
   
@@ -142,117 +106,219 @@
 </head>
 
 
-  <body class="layout-loading">
+  <body class="layout-loading page-home">
     
-    
-    <header
-      class="banner overlay bg-cover"
-      data-background="/images/banner.jpg"
-    >
-      <div id="strip"></div>
-      <nav class="navbar navbar-expand-md navbar-dark">
-  <div class="container px-2 px-md-0">
-    <a class="navbar-brand px-2" href="/" style="font-weight: 500;">
-      <img src="/images/hexagon2.png" alt="logo" height="30px">
-      <span class="navbar-brand-name" style="padding-right: 10px; padding-left: 10px; color: white">METAPSY</span>
-      <span id="documentationText" style="border-left: 1px solid #adadad; padding: 10px 0 10px 15px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif !important; font-weight: 500 !important; color: #adadad;">Documentation</span>
+    <header class="dnav-header">
+      <nav class="dnav" id="dnav" aria-label="Main">
+  <div class="dnav-beam" aria-hidden="true"></div>
+  <div class="container dnav-bar">
+    <a class="dnav-brand" href="/" aria-label="Metapsy Documentation home">
+      <span class="dnav-logo">
+        <img src="/images/metapsy-hexagon.png" alt="" width="25" height="30" decoding="async" />
+        <span class="dnav-brand-name">METAPSY</span>
+      </span>
+      <span class="dnav-brand-sub">Documentation</span>
     </a>
-    <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation"
-      aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+
+    <button class="dnav-toggler" type="button" aria-controls="dnav-collapse" aria-expanded="false" aria-label="Open menu">
+      <span class="dnav-burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
 
-    <div class="collapse navbar-collapse text-center" id="navigation">
-      <ul class="navbar-nav ml-auto">
+    <div class="dnav-collapse" id="dnav-collapse">
+      <div class="dnav-collapse-inner">
+      <ul class="dnav-list">
         
         
-        <li class="nav-item dropdown dropdown-topics">
-          <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-toggle="dropdown"
-            aria-haspopup="true" aria-expanded="false">
-            Topics
-          </a>
-          <div class="dropdown-menu">
-            
-            
-            
-            
-            <a class="dropdown-item" href="/general/"><i class="ti-info-alt icon text-primary"></i> General Information</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/databases/"><i class="ti-harddrives icon text-primary"></i> Databases</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/data-preparation/"><i class="ti-layout-grid4 icon text-primary"></i> Data Preparation</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/release/"><i class="ti-rocket icon text-primary"></i> Data Release</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/r-packages/"><i class="fa-brands fa-r-project icon text-primary"></i> R Packages &amp; API</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/meta-analysis-tool/"><i class="ti-bar-chart-alt icon text-primary"></i> Meta-Analysis Tool</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/rob/"><i class="ti-check-box icon text-primary"></i> Risk of Bias</a>
-            
-            
+        <li class="dnav-item dnav-dropdown">
+          <button type="button" class="dnav-link dnav-drop-toggle" aria-expanded="false" aria-controls="dnav-menu-topics">
+            <span class="dnav-link-label">Topics</span>
+            <svg class="dnav-chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M2.5 6 8 11.5 13.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="dnav-menu" id="dnav-menu-topics">
+            <div class="dnav-menu-inner"><div class="dnav-features">
+              
+              
+              <a class="dnav-feature" href="/general/">
+                <span class="dnav-feature-icon"><i class="ti-info-alt " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">General Information</span>
+                  <span class="dnav-feature-sub">Overview the Metapsy project</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/databases/">
+                <span class="dnav-feature-icon"><i class="ti-harddrives " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Databases</span>
+                  <span class="dnav-feature-sub">Documentation of the databases included in Metapsy</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/data-preparation/">
+                <span class="dnav-feature-icon"><i class="ti-layout-grid4 " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Data Preparation</span>
+                  <span class="dnav-feature-sub">Formatting requirements for databases</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/release/">
+                <span class="dnav-feature-icon"><i class="ti-rocket " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Data Release</span>
+                  <span class="dnav-feature-sub">Documentation of the database release &amp; versioning workflow</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/r-packages/">
+                <span class="dnav-feature-icon"><svg class=" r-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.746c-6.627 0-12 3.599-12 8.037 0 3.897 4.144 7.144 9.64 7.88V16.26c-2.924-.915-4.925-2.755-4.925-4.877 0-3.035 4.084-5.494 9.12-5.494 5.038 0 8.757 1.683 8.757 5.494 0 1.976-.999 3.379-2.662 4.272.09.066.174.128.258.216.169.149.25.363.372.544 2.128-1.45 3.44-3.437 3.44-5.631 0-4.44-5.373-8.038-12-8.038zm-2.111 4.99v13.516l4.093-.002-.002-5.291h1.1c.225 0 .321.066.549.25.272.22.715.982.715.982l2.164 4.063 4.627-.002-2.864-4.826s-.086-.193-.265-.383a2.22 2.22 0 00-.582-.416c-.422-.214-1.149-.434-1.149-.434s3.578-.264 3.578-3.826c0-3.562-3.744-3.63-3.744-3.63zm4.127 2.93l2.478.002s1.149-.062 1.149 1.127c0 1.165-1.149 1.17-1.149 1.17h-2.478zm1.754 6.119c-.494.049-1.012.079-1.54.088v1.807a16.622 16.622 0 002.37-.473l-.471-.891s-.108-.183-.248-.394c-.039-.054-.08-.098-.111-.137z"/></svg></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">R Packages &amp; API</span>
+                  <span class="dnav-feature-sub">Technical Documentation for the Metapsy R Packages &amp; API</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/meta-analysis-tool/">
+                <span class="dnav-feature-icon"><i class="ti-bar-chart-alt " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Meta-Analysis Tool</span>
+                  <span class="dnav-feature-sub">Technical Documentation for the Online Meta-Analysis Tool</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/rob/">
+                <span class="dnav-feature-icon"><i class="ti-check-box " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Risk of Bias</span>
+                  <span class="dnav-feature-sub">Documentation and Guidance on the Metapsy RoB tool</span>
+                </span>
+              </a>
+              
+            </div>
+            <a class="dnav-foot" href="https://metapsy.org" target="_blank" rel="noopener">
+              <span class="dnav-foot-copy">
+                <svg class="dnav-foot-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/><path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/></svg>
+                metapsy.org
+              </span>
+              <svg class="dnav-foot-arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            </div>
           </div>
         </li>
         
         
-        <li class="nav-item" id="gh-logo-container">
-          <a class="nav-link text-white" id="gh-logo" href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi-github"></i></a>
-        </li>
-        <li class="nav-item" id="mode-switch">
-          <a class="nav-link text-white" href="#" id="mode-switch-inner" onclick="toggleTheme(); return false;" aria-label="Toggle theme">
-            <i id="theme-icon" class="bi-brightness-high" style="font-size: 140%; transition: all 0.3s ease; vertical-align: middle;"></i>
-          </a>
-        </li>
       </ul>
-      
+
+      <div class="dnav-actions">
+        <a class="dnav-action" href="https://metapsy.org" target="_blank" rel="noopener" aria-label="metapsy.org">
+          <span class="dnav-action-pill">
+            <span class="dnav-action-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/><path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/></svg></span>
+            <span class="dnav-action-label">metapsy.org</span>
+          </span>
+        </a>
+        <a class="dnav-action" href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="Metapsy on GitHub">
+          <span class="dnav-action-pill">
+            <span class="dnav-action-ico"><i class="bi-github" aria-hidden="true"></i></span>
+            <span class="dnav-action-label">GitHub</span>
+          </span>
+        </a>
+        <button type="button" class="dnav-action" id="mode-switch-inner" onclick="toggleTheme(); return false;" aria-label="Switch between light and dark mode">
+          <span class="dnav-action-pill">
+            <span class="dnav-action-ico"><i id="theme-icon" class="bi-brightness-high" aria-hidden="true"></i></span>
+            <span class="dnav-action-label"><span class="dnav-mode-light">Light</span><span class="dnav-mode-dark">Dark</span></span>
+          </span>
+        </button>
+      </div>
+      </div>
     </div>
   </div>
 </nav>
 
+    </header>
+    
+    
+<section class="dhero" id="dhero">
+  <div class="hero-fx" aria-hidden="true">
+    <span class="hero-fx__glow hero-fx__glow--1"></span>
+    <span class="hero-fx__glow hero-fx__glow--2"></span>
+  </div>
+  <canvas class="hero-flow" aria-hidden="true"
+    data-flow-zone-text=".dhero-title, .dhero-lead" data-flow-zone-box=".dhero-search"></canvas>
+  <div class="container dhero-inner">
+    <h1 class="dhero-title">
+      <span class="dhero-title-icon" aria-hidden="true">
+        <svg class="docs-hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 390" width="40" height="44" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="docsHexFill-hero" x1="175" y1="20" x2="175" y2="370" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1a4fa3"/>
+      <stop offset="0.55" stop-color="#0372b7"/>
+      <stop offset="1" stop-color="#0260a0"/>
+    </linearGradient>
+  </defs>
+  <path class="docs-hex-outer"
+    d="M175.5 14 L330 104.5 L330 285.5 L175.5 376 L21 285.5 L21 104.5 Z"
+    fill="#0d2b66" stroke="#0a224f" stroke-width="3" stroke-linejoin="round"/>
+  <path class="docs-hex-face"
+    d="M175.5 28 L316 110 L316 280 L175.5 362 L35 280 L35 110 Z"
+    fill="url(#docsHexFill-hero)"/>
+  <path class="docs-hex-ring"
+    d="M175.5 46 L298 118 L298 272 L175.5 344 L53 272 L53 118 Z"
+    fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="2.5" stroke-linejoin="round"/>
+  <g class="docs-hex-book" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M175.5 128 C148 132 112 138 96 148 C90 152 88 160 88 170 L88 268 C88 278 94 284 108 280 C132 272 158 266 175.5 264 Z" stroke-width="3.2"/>
+    <path d="M175.5 128 C203 132 239 138 255 148 C261 152 263 160 263 170 L263 268 C263 278 257 284 243 280 C219 272 193 266 175.5 264 Z" stroke-width="3.2"/>
+    <path d="M175.5 128 L175.5 264" stroke-width="3.2"/>
+    <g class="docs-hex-lines" stroke-width="2.2" opacity="0.92">
+      <path d="M112 168 H158"/>
+      <path d="M108 186 H162"/>
+      <path d="M112 204 H156"/>
+      <path d="M116 222 H152"/>
+      <path d="M120 240 H148"/>
+    </g>
+    <g class="docs-hex-lines docs-hex-lines--right" stroke-width="2.2" opacity="0.92">
+      <path d="M193 168 H239"/>
+      <path d="M189 186 H243"/>
+      <path d="M195 204 H239"/>
+      <path d="M199 222 H235"/>
+      <path d="M203 240 H231"/>
+    </g>
+  </g>
+</svg>
+
+      </span>
+      <span class="dhero-title-text">The Metapsy Documentation</span>
+    </h1>
+    <script>
       
-<div class="container section">
-  <div class="row">
-    <div class="col-lg-8 text-center mx-auto">
-      <h1 class="text-white mb-3">
-        The Metapsy Documentation
-      </h1>
-      <p class="text-white mb-4">
-        Use this website to search the technical documentation of the project
-      </p>
-      <div class="position-relative">
-        <input
-          id="search"
-          class="form-control"
-          type="search"
-          placeholder="Search for topics..."
-          aria-label="Search for topics..."
-          autocomplete="off"
-        />
-        <i class="ti-search search-icon" aria-hidden="true"></i>
+      (function () {
+        var h = document.currentScript.previousElementSibling;
+        var text = h && h.querySelector(".dhero-title-text");
+        if (!text || !("ResizeObserver" in window)) return;
+        new ResizeObserver(function () {
+          h.style.setProperty("--dhero-tile", Math.round(text.getBoundingClientRect().height) + "px");
+        }).observe(text);
+      })();
+    </script>
+    <p class="dhero-lead">Use this website to search the technical documentation of the project</p>
+    <div class="dhero-search" role="search">
+      <i class="bi-search dhero-search-icon" aria-hidden="true"></i>
+      <label for="search" class="sr-only">Search for topics...</label>
+      <input
+        id="search"
+        type="search"
+        placeholder="Search for topics..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="dhero-search-kbd" aria-hidden="true" title="Press / to search">/</kbd>
         
         
         
@@ -260,6 +326,20 @@
         
         
         
+          
+          
+          
+          
+        
+          
+          
+          
+          
+        
+          
+          
+          
+          
         
           
           
@@ -457,8 +537,11 @@
           
         
         <script>
-          $(function() {
-            var projects = [{"isPage":true,"label":"About Metapsy  Metapsy is a research project led by the VU University Amsterdam (Prof. Pim Cuijpers). The goal of Metapsy is to provide access to …","url":"/general/","value":"General Information"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/bodily-distress-psyctr/","value":"Bodily Distress: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/borderline-psyctr/","value":"Borderline Personality Disorder: Psychotherapy vs. Control"},{"isPage":true,"label":"Metapsy consists of a collection of software tools and websites. Together, this infrastructure provides an integrated meta-analysis workflow. …","url":"/general/components/","value":"Components"},{"isPage":true,"label":"All released Metapsy databases follow a uniform data formatting standard. This includes both the meta-analytic datasets per se, as well as the …","url":"/data-preparation/format/","value":"Data Format"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-anxiety-transdiagnostic/","value":"Depression \u0026 Anxiety: Transdiagnostic Psychotherapy"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-perinatal-psyctr/","value":"Depression (Perinatal): Psychological Intervention vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-childadol-psyctr/","value":"Depression in Children \u0026 Adolescents: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-inpatients/","value":"Depression: Inpatients"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-psiloctr/","value":"Depression: Psilocybin-Assisted Therapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-psyctr/","value":"Depression: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-selfguided-psyctr/","value":"Depression: Self-Guided Interventions vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/ed-psyctr/","value":"Eating Disorders: Cognitive Behavioral Treatment vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/gambling-psyctr/","value":"Gambling: Psychological Interventions vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/gad-psyctr/","value":"Generalized Anxiety Disorder: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/total-response/","value":"Mental Health: Response Rates in Psychotherapies"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/ocd-psyctr/","value":"OCD: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/panic-psyctr/","value":"Panic Disorder: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/peer-support/","value":"Peer Support Interventions"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/grief-psyctr/","value":"Prolonged Grief: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/ptsd-mdmactr/","value":"PTSD: MDMA-Assisted Therapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/ptsd-psyctr/","value":"PTSD: Psychotherapy vs. Control"},{"isPage":true,"label":"The Metapsy infrastructure includes two R packages. The first package, metapsyData, allows researchers to directly access all Metapsy databases from …","url":"/r-packages/r-packages/","value":"R Packages"},{"isPage":true,"label":"The Risk of Bias Assistant aims to facilitate the rating of studies according to the Metapsy adaptation of Cochrane\u0026rsquo;s Risk of Bias Tool (Version …","url":"/rob/assistant/","value":"Risk of Bias Assistant"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/sad-psyctr/","value":"Social Anxiety Disorder: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/suicide-psyctr/","value":"Suicide Prevention: Psychological Intervention vs. Control"},{"isPage":true,"label":"This page provides documentation entries for all databases included in Metapsy.\n📂 Show All Databases   Bodily Distress: Psychotherapy vs. Control …","url":"/databases/","value":"Databases"},{"isPage":true,"label":"Contributors to the Metapsy project include:\n Čihařová, Markéta, Vrije Universiteit Amsterdam Cuijpers, Pim, Vrije Universiteit Amsterdam de Ponti, …","url":"/general/contribute/","value":"Contributors"},{"isPage":true,"label":"The Metapsy risk of bias database application is designed for developers and maintainers of meta-analytic databases (particularly those adhering to …","url":"/rob/db-application/","value":"Database Application"},{"isPage":true,"label":"Next to the actual data file, each Metapsy database repository also contains a folder in which metadata is stored. Metadata items may vary between …","url":"/data-preparation/metadata/","value":"Metadata"},{"isPage":true,"label":"Databases that have been released on Github/Zenodo can automatically be retrieved as JSON exports using the Metapsy REST Application Programming …","url":"/r-packages/api/","value":"Metapsy API"},{"isPage":true,"label":"This documentation section describes how the databases included in Metapsy are prepared.\nBefore being released, all data is converted into a …","url":"/data-preparation/","value":"Data Preparation"},{"isPage":true,"label":"The metapsyTools package provides two functions to facilitate the use of the Metapsy risk of bias tool for large meta-analytic databases:\n 🛠️ …","url":"/rob/r-functions/","value":"R Functions"},{"isPage":true,"label":"Following the data preparation according to the Metapsy data standard, all files are collected in a Github repository. The standard folder structure …","url":"/data-preparation/upload/","value":"Upload"},{"isPage":true,"label":"Once uploaded to a Github repository, databases are officially released from the master/main branch.\nVersioning Convention  Annotated releases are …","url":"/release/","value":"Data Release"},{"isPage":true,"label":"After being released, all Metapsy databases (including all released versions) can be retrieved and analyzed using two designated R packages, …","url":"/r-packages/","value":"R Packages \u0026 API"},{"isPage":true,"label":"The Metapsy meta-analysis tool has been developed to make the available datasets more accessible for various stakeholders, without requiring …","url":"/meta-analysis-tool/","value":"Meta-Analysis Tool"},{"isPage":true,"label":"Introduction  As part of the Metapsy initiative, we developed a version of the widely used Cochrane RoB 2 tool (Sterne et al., 2019). Our version is …","url":"/rob/","value":"Risk of Bias"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/psychosis-psyctr/","value":"Psychosis: Psychotherapy vs. Control"}];
+          
+          document.addEventListener("DOMContentLoaded", function() {
+            var $ = window.jQuery;
+            if (!$ || !$.fn.autocomplete) return;
+            var projects = [{"isPage":true,"label":"About Metapsy  Metapsy is a research project led by the VU University Amsterdam (Prof. Pim Cuijpers). The goal of Metapsy is to provide access to …","url":"/general/","value":"General Information"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/adhd-psyctr/","value":"ADHD: Behavior Training vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/bodily-distress-psyctr/","value":"Bodily Distress: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/borderline-psyctr/","value":"Borderline Personality Disorder: Psychotherapy vs. Control"},{"isPage":true,"label":"Metapsy consists of a collection of software tools and websites. Together, this infrastructure provides an integrated meta-analysis workflow. …","url":"/general/components/","value":"Components"},{"isPage":true,"label":"All released Metapsy databases follow a uniform data formatting standard. This includes both the meta-analytic datasets per se, as well as the …","url":"/data-preparation/format/","value":"Data Format"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-anxiety-transdiagnostic/","value":"Depression \u0026 Anxiety: Transdiagnostic Psychotherapy"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-perinatal-psyctr/","value":"Depression (Perinatal): Psychological Intervention vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-childadol-psyctr/","value":"Depression in Children \u0026 Adolescents: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-inpatients/","value":"Depression: Inpatients"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-psiloctr/","value":"Depression: Psilocybin-Assisted Therapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-psyctr/","value":"Depression: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/depression-selfguided-psyctr/","value":"Depression: Self-Guided Interventions vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/ed-psyctr/","value":"Eating Disorders: Cognitive Behavioral Treatment vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/ed-digital-psyctr/","value":"Eating Disorders: Digital Interventions vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/gambling-psyctr/","value":"Gambling: Psychological Interventions vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/gad-psyctr/","value":"Generalized Anxiety Disorder: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/insomnia-psyctr/","value":"Insomnia: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/total-response/","value":"Mental Health: Response Rates in Psychotherapies"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/ocd-psyctr/","value":"OCD: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/panic-psyctr/","value":"Panic Disorder: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/peer-support/","value":"Peer Support Interventions"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/grief-psyctr/","value":"Prolonged Grief: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/ptsd-mdmactr/","value":"PTSD: MDMA-Assisted Therapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/ptsd-psyctr/","value":"PTSD: Psychotherapy vs. Control"},{"isPage":true,"label":"The Metapsy infrastructure includes two R packages. The first package, metapsyData, allows researchers to directly access all Metapsy databases from …","url":"/r-packages/r-packages/","value":"R Packages"},{"isPage":true,"label":"The Risk of Bias Assistant aims to facilitate the rating of studies according to the Metapsy adaptation of Cochrane\u0026rsquo;s Risk of Bias Tool (Version …","url":"/rob/assistant/","value":"Risk of Bias Assistant"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/sad-psyctr/","value":"Social Anxiety Disorder: Psychotherapy vs. Control"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/suicide-psyctr/","value":"Suicide Prevention: Psychological Intervention vs. Control"},{"isPage":true,"label":"Looking for a database that is not listed here?\nNot all Metapsy databases have been publicly released on metapsy.org so far. It is also possible that …","url":"/databases/","value":"Databases"},{"isPage":true,"label":"Contributors to the Metapsy project include:\n Čihařová, Markéta, Vrije Universiteit Amsterdam Cuijpers, Pim, Vrije Universiteit Amsterdam de Ponti, …","url":"/general/contribute/","value":"Contributors"},{"isPage":true,"label":"The Metapsy risk of bias database application is designed for developers and maintainers of meta-analytic databases (particularly those adhering to …","url":"/rob/db-application/","value":"Database Application"},{"isPage":true,"label":"Next to the actual data file, each Metapsy database repository also contains a folder in which metadata is stored. Metadata items may vary between …","url":"/data-preparation/metadata/","value":"Metadata"},{"isPage":true,"label":"Databases that have been released on Github/Zenodo can automatically be retrieved as JSON exports using the Metapsy REST Application Programming …","url":"/r-packages/api/","value":"Metapsy API"},{"isPage":true,"label":"This documentation section describes how the databases included in Metapsy are prepared.\nBefore being released, all data is converted into a …","url":"/data-preparation/","value":"Data Preparation"},{"isPage":true,"label":"The metapsyTools package provides two functions to facilitate the use of the Metapsy risk of bias tool for large meta-analytic databases:\n 🛠️ …","url":"/rob/r-functions/","value":"R Functions"},{"isPage":true,"label":"Following the data preparation according to the Metapsy data standard, all files are collected in a Github repository. The standard folder structure …","url":"/data-preparation/upload/","value":"Upload"},{"isPage":true,"label":"Once uploaded to a Github repository, databases are officially released from the master/main branch.\nVersioning Convention  Annotated releases are …","url":"/release/","value":"Data Release"},{"isPage":true,"label":"After being released, all Metapsy databases (including all released versions) can be retrieved and analyzed using two designated R packages, …","url":"/r-packages/","value":"R Packages \u0026 API"},{"isPage":true,"label":"The Metapsy meta-analysis tool has been developed to make the available datasets more accessible for various stakeholders, without requiring …","url":"/meta-analysis-tool/","value":"Meta-Analysis Tool"},{"isPage":true,"label":"Introduction  As part of the Metapsy initiative, we developed a risk of bias (RoB) tool tailored for psychological intervention trials. It provides …","url":"/rob/","value":"Risk of Bias"},{"isPage":true,"label":".loader-spinner { width: 20px; height: 20px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133); border-bottom-color: transparent; …","url":"/databases/psychosis-psyctr/","value":"Psychosis: Psychotherapy vs. Control"}];
             var $search = $("#search");
             function scoreItem(item, term) {
               if (!item.value) return 0;
@@ -495,6 +578,9 @@
               },
               minLength: 2,
               delay: 150,
+              open: function() {
+                $search.autocomplete("widget").css("width", $search.outerWidth() + "px");
+              },
               select: function(event, ui) {
                 if (ui.item.noResult) return false;
                 if (ui.item.url && ui.item.url !== "#") {
@@ -516,6 +602,14 @@
                 return li;
               };
             }
+            
+            $(document).on("keydown", function(e) {
+              if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+              var t = e.target;
+              if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+              e.preventDefault();
+              $search.trigger("focus");
+            });
             $search.on("keydown", function(e) {
               if (e.key === "Enter") {
                 var menu = $search.autocomplete("widget");
@@ -527,41 +621,28 @@
             });
           });
         </script>
-      </div>
     </div>
   </div>
-</div>
+</section><script type="application/json" id="hero-flow-corpus">{"code":["`metapsyData`","`metapsyTools`","`data-adhd-psyctr`","`outcome_category`","`adhd-psyctr`","`data-bodily-distress-psyctr`","`psy vs ctr`","`bodily-distress-psyctr`","`borderline-psyctr`","`study`","`\"Smith, 2011\"`","`condition_arm1`","`cbt`","`condition_arm2`","`wlc`","`multi_arm1`","`depression-anxiety-transdiagnostic`","`data-perinatal-depression`","`ls vs ctr`","`msc vs ctr`","`nut vs ctr`","`pa vs ctr`","`psc vs ctr`","`comparison`","`depression-perinatal-psyctr`","`depression-childadol-psyctr`","`psy vs psy`","`data-depression-psiloctr`","`depression-psiloctr`","`depression-psyctr`","`depression-selfguided-psyctr`","`ed-psyctr`","`ed-digital-psyctr`","`gambling-psyctr`","`gambling-cbt`","`gad-psyctr`","`insomnia-psyctr`","`), cognitive or third-wave therapy (`","`), and relaxation (`","`), no treatment (`","`), placebo or attention control (`","`), and psychoeducation or sleep hygiene (`","`total-response`","`panic-psyctr`","`ptsd-psyctr`","`ocd-psyctr`","`data-peer-support`","`PSIs vs ctr`","`grief-psyctr`","`data-ptsd-mdmactr`","`getData()`","`metapsyDatabase`","`listData()`","`sad-psyctr`","`data-suicide-psyctr`","`suicide-psyctr`","`metadata`","`createRobRatings`","`authors.json`","`.json`","`last_search.txt`","`.txt`","`YYYY-MM-DD`","`number_studies.txt`","`search_flow.json`","`list_data`","`get_data`","`version`","`metapsy-project`","`data-`","`data-depression-psyctr`","`checkRobDiscrepancies`","`data.csv`","`license`","`readme.md`","`search_string.txt`","`shorthand.txt`","`master`","`main`","`MAJOR.MINOR.PATCH`","`MAJOR`","`MINOR`","`PATCH`","`23.0.0`","`23.1.0`","`23.1.1`","`runMetaAnalysis`","`influence`","`metafor`","`meta`","`data-psychosis-psyctr`","`psychosis-psyctr`"],"text":["References of studies excluded based on full-text screening","About Metapsy Metapsy is a research project led by the VU University Amsterdam (Prof.","The goal of Metapsy is to provide access to meta-analytic databases of clinical trials investigating the effect of psychological interventions (e.g.","psychotherapy, preventive interventions, psychoeducation) on various mental disorders or mental health problems.","A comprehensive summary of the Metapsy infrastructure can be found in Harrer et al.","A Unified Framework of Meta-Analytic Databases Metapsy aims to provide a unified framework for all available meta-analytic data across different indications and settings.","General Information","General Description The data-adhd-psyctr dataset is a meta-analytic research domain (MARD; see the MARD framework paper), part of the Metapsy project.","The date of the last search update is provided here.","The dataset follows the Metapsy data standard.","Database of randomized trials examining behavioral parent or teacher training compared to control for children and adolescents with ADHD.","URL docs.metapsy.org/databases/adhd-psyctr.","ADHD: Behavior Training vs. Control","The dataset also contains information about negative effects and treatment satisfaction.","This dataset includes psychotherapy versus control ( psy vs ctr ) comparisons.","The date of the last search update is provided here.","The results of the network meta-analysis can be found in this published article.","The dataset follows the Metapsy data standard.","Bodily Distress: Psychotherapy vs. Control","General Description The borderline-psyctr dataset is a meta-analytic research domain MARD) which is part of the Metapsy project.","The dataset contains study information and effect size data of randomized trials on psychotherapy interventions for borderline personality disorder (BPD).","The date of the last search update is provided here.","More details about this database can be accessed in the published network meta-analysis.","This dataset includes psychotherapies for BPD vs.","Borderline Personality Disorder: Psychotherapy vs. Control","Metapsy consists of a collection of software tools and websites.","Together, this infrastructure provides an integrated meta-analysis workflow.","Components of the Metapsy data flow: Meta-analytic databases are maintained and regularly updated by specialized university-based research teams.","Updated or newly created databases are then transformed into a consistent format (Metapsy data format).","Each database is then pushed to its own Github repository, hosted by the metapsy-project account.","Components","- - - All released Metapsy databases follow a uniform data formatting standard.","This includes both the meta-analytic datasets per se, as well as the meta-data provided for the data.","Database repositories themselves also follow a predefined folder structure.","All database objects (datasets, metadata) are provided in a machine-readable format (.csv, .json, .txt).","This ensures interoperability with other Metapsy software components (e.g.","Data Format","General Description The depression-anxiety-transdiagnostic dataset is part of the meta-analytic research domain (MARD) on psychotherapy for depression/anxiety.","This MARD is part of the Metapsy project.","The dataset contains study information and effect size data of transdiagnostic psychological interventions for depression and anxiety.","Effect sizes are provided for depression and anxiety outcomes at post-test.","The dataset follows the Metapsy data standard.","Depression \u0026 Anxiety: Transdiagnostic Psychotherapy","General Description The data-perinatal-depression dataset is part of the meta-analytic research domain (MARD) on psychological interventions for perinatal depression.","This MARD is part of the Metapsy project.","The dataset contains study information and effect size data of perinatal depression psychological intervention trials.","The date of the last search update is provided here.","control ( nut vs ctr ); physical activity vs.","Depression (Perinatal): Psychological Intervention vs. Control","- - - General Description The depression-childadol-psyctr dataset is a meta-analytic research domain (MARD) which is part of the Metapsy project.","The dataset contains study information and effect size data of randomized trials on psychological interventions for treating depression in children and adolescents.","This dataset includes psychological interventions vs.","It includes one type of effect size calculation per study, giving priority to means and standard deviations at post-test.","The dataset follows the Metapsy data standard.","Depression in Children \u0026 Adolescents: Psychotherapy vs. Control","General Description The Inpatients dataset is part of the meta-analytic research domain (MARD) on psychotherapy for depression.","The dataset contains study information and effect size data of depression psychotherapy trials in inpatients.","Metadata and other information on this dataset is provided on this website.","control ( psy vs ctr ) and psychotherapy vs.","psychotherapy comparisons ( psy vs psy ; this information is included in the comparison column).","Depression: Inpatients","General Description The data-depression-psiloctr dataset is a meta-analytic research domain (MARD) on psilocybin-assisted therapies for adults with depressive symptoms.","This MARD is part of the Metapsy project.","The date of the last search update is provided here.","This dataset includes psilocybin-assisted therapy vs.","Effect sizes are provided for outcomes at post-test and long-term follow-ups, if available.","Depression: Psilocybin-Assisted Therapy vs. Control","General Description The depression-psyctr dataset is part of the meta-analytic research domain (MARD) on psychotherapy for depression.","This MARD is part of the Metapsy project.","The dataset contains study information and effect size data of trials on psychotherapy for adult depression.","Effect sizes are provided for depression outcomes at post-test.","The dataset follows the Metapsy data standard.","Depression: Psychotherapy vs. Control","General Description The depression-selfguided-psyctr dataset is a meta-analytic research domain (MARD) on self-guided interventions for adults with depressive symptoms.","This MARD is part of the Metapsy project.","The date of the last search update is provided here.","Effect sizes are provided for outcomes at post-tests and follow-ups.","The results of a meta-analysis using this database can be read in this published article00243-3/fulltext).","Depression: Self-Guided Interventions vs. Control","This MARD is part of the Metapsy project.","The date of the last search update is provided here.","This dataset includes cognitive behavioral therapy vs.","Effect sizes are provided for outcomes at post-test.","The results of a meta-analysis using this database can be read in this published article.","Eating Disorders: Cognitive Behavioral Treatment vs. Control","General Description The ed-digital-psyctr dataset is part of the meta-analytic research domain (MARD) on psychotherapy for eating disorders.","This MARD is part of the Metapsy project.","The dataset contains study information and effect size data of trials on digital interventions for eating disorders.","The date of the last search update is provided here.","A published meta-analysis using the ed-digital-psyctr dataset can be found here.","Eating Disorders: Digital Interventions vs. Control","General Description The gambling-psyctr dataset is a meta-analytic research domain MARD) which is part of the Metapsy project.","The dataset contains study information and effect size data of randomized trials on psychological interventions for problem gambling and gambling disorder.","The date of the last search update is provided here.","A published meta-analysis using part of the data from this database can be accessed here.","This dataset includes psychological interventions (CBT, motivational interventions, personalized feedback, etc) vs.","Gambling: Psychological Interventions vs. Control","General Description The gad-psyctr dataset is a meta-analytic research domain MARD) on psychotherapy for generalized anxiety disorder (GAD).","This MARD is part of the Metapsy project.","The dataset contains study information and effect size data of trials that report the effect of psychotherapy on GAD symptoms.","Effect sizes are provided for outcomes at post-test.","The results of a network meta-analysis using this database can be read in this published article.","Generalized Anxiety Disorder: Psychotherapy vs. Control","General Description The insomnia-psyctr dataset is a meta-analytic research domain (MARD; see the MARD framework paper) within the Metapsy project.","It includes study information and effect sizes from randomized trials of psychological treatments versus control conditions in adults with chronic insomnia.","The date of the last search is available here.","Controls are waitlist ( wl ), no treatment ( nt ), placebo or attention control ( plb ), and psychoeducation or sleep hygiene ( pe ).","The dataset follows the Metapsy data standard.","Insomnia: Psychotherapy vs. Control","General Description The total-response dataset is part of the Metapsy project.","This meta-dataset combines information from 8 databases included within the project, focusing on the calculated response rates within the intervention and control groups.","These databases are: - Psychotherapies for Depression ( depression-psyctr ).","- Psychotherapies for Panic Disorder ( panic-psyctr ).","- Psychotherapies for Social Anxiety Disorder.","Mental Health: Response Rates in Psychotherapies","General Description The ocd-psyctr dataset is a meta-analytic research domain MARD on psychotherapy for adults with obsessive-compulsive disorder (OCD).","This MARD is part of the Metapsy project.","The dataset contains study information and effect size data of trials that report the effect of psychotherapy on OCD symptoms.","Effect sizes are provided for outcomes at post-test.","The protocol describing the main meta-analytic project using the database can be accessed here.","OCD: Psychotherapy vs. Control","General Description The panic-psyctr dataset is part of the meta-analytic research domain (MARD) on psychotherapy for panic disorder.","This MARD is part of the Metapsy project.","The dataset contains study information and effect size data of trials on psychotherapy for panic disorder (with and without agoraphobia) in adults.","Effect sizes are provided for outcomes at post-test.","The dataset follows the Metapsy data standard.","Panic Disorder: Psychotherapy vs. Control","- - - General Description The data-peer-support dataset is a meta-analytic research domain (MARD) which is part of the Metapsy project.","The dataset contains study information and effect size data of randomized trials on peer support interventions for individuals with mental illness.","More details about this database can be accessed in the published meta-analysis.","This dataset includes peer support interventions (PSIs) vs.","Effect sizes are provided for three types of recovery outcomes at post-test: clinical recovery, personal recovery, and functional recovery.","Peer Support Interventions","General Description The grief-psyctr dataset is a meta-analytic research domain (MARD) which is part of the Metapsy project.","The dataset contains study information and effect size data of randomized trials on psychological interventions for prolonged grief across all age groups.","The date of the last search update is provided here.","This dataset includes psychological interventions (CBT, writing therapy, dual-process model treatment, psychoeducational interventions, etc) vs.","control comparisons (e.g., waitlist, care as usual, other inactive controls).","Prolonged Grief: Psychotherapy vs. Control","General Description The data-ptsd-mdmactr dataset is a meta-analytic research domain (MARD) on MDMA therapies for adults with post-traumatic stress disorder.","This MARD is part of the Metapsy project.","The date of the last search update is provided here.","Effect sizes are provided for outcomes at post-test and long-term follow-ups, if available.","This living database has been developed by the Sypres (Synthesis of Psychedelic Research Studies) Collaboration.","PTSD: MDMA-Assisted Therapy vs. Control","General Description The ptsd-psyctr dataset is a meta-analytic research domain MARD) which is part of the Metapsy project.","This dataset has been developed by the National Center for PTSD (U.S.","The original and further extended database can be accessed on the PTSD repository website.","The dataset contains study information and effect size data of randomized trials on psychological interventions for posttraumatic stress disorder.","The date of the last search update is provided here.","PTSD: Psychotherapy vs. Control","The Metapsy infrastructure includes two R packages.","The first package, metapsyData , allows researchers to directly access all Metapsy databases from an R environment.","The second package, metapsyTools , provides state-of-the-art meta-analysis functions that can be applied to databases without any prior preprocessing steps.","Collectively, these packages create an integrated meta-analysis workflow.","metapsyData The metapsyData package serves as an API-like interface that allows accessing the Metapsy databases from R.","R Packages","Using the assistant, you can address all relevant signaling questions step by step.","Based on your current ratings, the assistant will automatically skip questions that are not required to complete the rating algorithm.","Once all required questions are answered, the assistant automatically performs the domain-specific and overall risk of bias rating.","The results can be downloaded as an MS Excel (.xlsx) file or copied to the clipboard.","The Risk of Bias Assistant can be found at metapsy.org/rob/assistant.","Risk of Bias Assistant","General Description The sad-psyctr dataset is a meta-analytic research domain MARD which is part of the Metapsy project.","The dataset contains study information and effect size data of randomized trials on psychological interventions for social anxiety disorder.","The date of the last search update is provided here.","More details about a larger version of this dataset can be accessed in the published meta-analysis.","This dataset includes psychological interventions vs.","Social Anxiety Disorder: Psychotherapy vs. Control","General Description The data-suicide-psyctr dataset is a meta-analytic research domain MARD) on psychotherapy for suicidal ideation and suicide attempts.","This MARD is part of the Metapsy project.","Effect sizes are provided for outcomes at post-test.","Suicidal ideation and suicide attempts are different outcomes and are analysed separately.","The dataset follows the Metapsy data standard.","Suicide Prevention: Psychological Intervention vs. Control","- - - This page provides documentation entries for all databases included in Metapsy.","Naming Conventions - - - Entries are ordered alphabetically by indication.","An additional specification is provided after a colon if datasets focus on a specific comparison or other subset.","Repository - - - Each released database has an associated Github repository in which the latest and all previous versions of the database are stored.","The repository also contains a folder called metadata , in which additional information is provided for each release.","Databases","Contributing to Metapsy Metapsy is an open project.","If you want to join the Metapsy collaboration, feel free to contact Pim Cuijpers.","the online meta-analysis tool or the Metapsy R packages); new functionalities that can be integrated into the Metapsy workflow.","Contributors","The Risk of Bias database application can be found at metapsy.org/rob/database-app.","The application allows for two files to be uploaded: - 📄 Risk of Bias Ratings.","This is an MS Excel (.xlsx) or .csv file containing risk of bias ratings for one or multiple studies.","The file must strictly follow the Metapsy RoB extraction sheet template, but the first five rows should be removed.","A meta-analytic database formatted according to the Metapsy data standard (.xlsx or .csv).","Database Application","Next to the actual data file, each Metapsy database repository also contains a folder in which metadata is stored.","Metadata items may vary between repositories, but a core selection of files is always included.","An example of a metadata repository folder can be found here.","📄 last_search.txt : A .txt file containing the date of the last search update, in the YYYY-MM-DD format.","📄 number_studies.txt : A .txt file containing the number of studies included in the current version of the database.","Metadata","Databases that have been released on Github/Zenodo can automatically be retrieved as JSON exports using the Metapsy REST Application Programming Interface (API).","Two GET requests are defined for the Metapsy API.","The list_data request allows retrieving a summary of all available databases.","The get_data request retrieves raw data and metadata of a specific database.","It is also possible to access older versions by specifying the version parameter.","Metapsy API","This documentation section describes how the databases included in Metapsy are prepared.","Before being released, all data is converted into a consistent, standardized format.","This format ensures that data is compatible with other components of the Metapsy infrastructure.","All released databases live in their own online Github repository.","These repositories are hosted by the metapsy-project organization account.","Data Preparation","If a Metapsy database is also provided, answers to some signaling questions will be populated automatically.","Additional details can be found on the function's documentation page.","- 🛠️ checkRobDiscrepancies : This function automatically checks for discrepancies between raters who completed a Metapsy risk of bias rating template.","More information is available on the function's documentation page.","R Functions","Following the data preparation according to the Metapsy data standard, all files are collected in a Github repository.","The repository name is also standardized: it is data- , followed by the shorthand of the database (e.g.","In the \"About\" section on the Github repository page, one can find a brief description of the database, as well as a link to the specific database documentation entry.","Once a repository has been created (or updated) this way, an official database release is published.","This workflow is documented in the next section.","Upload","Once uploaded to a Github repository, databases are officially released from the master / main branch.","Versioning Convention { versioning} Annotated releases are published directly via Github.","During this process, an ascending version number is created for the release.","new searches that lead to new studies being added to the database).","Since most databases are updated yearly, this number refers to the last two digits of the year in which the search was conducted (e.g.","Data Release","After being released, all Metapsy databases (including all released versions) can be retrieved and analyzed using two designated R packages, metapsyData and metapsyTools.","We also provide a lightweight API, which can be used to export released databases and their metadata as JSON objects.","This documentation section provides further information on the two R packages, as well as the Metapsy API.","R Packages \u0026 API","The Metapsy meta-analysis tool has been developed to make the available datasets more accessible for various stakeholders, without requiring programming skills.","These graphical user interfaces allow to analyze existing versions of datasets using state-of-the-art meta-analytic methods.","An overview of available tools is provided on the Metapsy website.","Starting Page The starting page of each meta-analysis tool displays some basic information on the available dataset.","To the right, the number of available studies and the dataset version is shown.","Meta-Analysis Tool","Introduction As part of the Metapsy initiative, we developed a risk of bias (RoB) tool tailored for psychological intervention trials.","It provides clear, detailed guidance for conducting RoB ratings in this field.","To make it easier to use, we also created digital assistants to help with the rating process.","All materials and tools are freely available at metapsy.org/rob.","The tool can be applied in two ways: using (1) an online RoB assistant , or (2) Excel version of the tool.","Risk of Bias","- - - General Description The data-psychosis-psyctr dataset is a meta-analytic research domain MARD which is part of the Metapsy project.","The dataset contains study information and effect size data of randomized trials on psychological interventions for schizophrenia and psychosis.","The date of the last search update is provided here.","More details about a larger version of this dataset can be accessed in the published network meta-analysis.","This dataset includes psychological interventions vs.","Psychosis: Psychotherapy vs. Control"]}</script>
+<script src="/js/heroFlow.js?v=1796571633" defer></script>
 
 
-    </header>
     
     
-    
-    
-
-  
-    <section class="section text-center pb-0">
-      <div class="container">
-        <p>Metapsy is an open-source, digital platform. It allows you to access and
-analyze all <strong>available evidence</strong> on <strong>psychological treatments</strong> for various <strong>mental health conditions</strong>. On these pages, you can find detailed technical documentation of the Metapsy project.</p>
-
-      </div>
-    </section>
-  
 
   
   <section class="section">
     <div class="container">
-      <div class="row justify-content-center">
+      <div class="row">
         <div class="col-12 text-center">
           <h2 class="section-title">Find your answer by subject</h2>
         </div>
         
         
           <div class="col-lg-4 col-sm-6 mb-4">
-            <a href="/general/" class="px-4 py-5 bg-white shadow text-center d-block match-height">
+            <a href="/general/" class="topic-card px-4 py-5 bg-white text-center d-block h-100">
               
-                <i class="ti-info-alt icon text-primary d-block mb-4"></i>
+                <i class="ti-info-alt icon text-primary d-block mb-4" aria-hidden="true"></i>
               
               <h3 class="mb-3 mt-0">General Information</h3>
               
@@ -571,9 +652,9 @@ analyze all <strong>available evidence</strong> on <strong>psychological treatme
           </div>
         
           <div class="col-lg-4 col-sm-6 mb-4">
-            <a href="/databases/" class="px-4 py-5 bg-white shadow text-center d-block match-height">
+            <a href="/databases/" class="topic-card px-4 py-5 bg-white text-center d-block h-100">
               
-                <i class="ti-harddrives icon text-primary d-block mb-4"></i>
+                <i class="ti-harddrives icon text-primary d-block mb-4" aria-hidden="true"></i>
               
               <h3 class="mb-3 mt-0">Databases</h3>
               
@@ -583,9 +664,9 @@ analyze all <strong>available evidence</strong> on <strong>psychological treatme
           </div>
         
           <div class="col-lg-4 col-sm-6 mb-4">
-            <a href="/data-preparation/" class="px-4 py-5 bg-white shadow text-center d-block match-height">
+            <a href="/data-preparation/" class="topic-card px-4 py-5 bg-white text-center d-block h-100">
               
-                <i class="ti-layout-grid4 icon text-primary d-block mb-4"></i>
+                <i class="ti-layout-grid4 icon text-primary d-block mb-4" aria-hidden="true"></i>
               
               <h3 class="mb-3 mt-0">Data Preparation</h3>
               
@@ -595,9 +676,9 @@ analyze all <strong>available evidence</strong> on <strong>psychological treatme
           </div>
         
           <div class="col-lg-4 col-sm-6 mb-4">
-            <a href="/release/" class="px-4 py-5 bg-white shadow text-center d-block match-height">
+            <a href="/release/" class="topic-card px-4 py-5 bg-white text-center d-block h-100">
               
-                <i class="ti-rocket icon text-primary d-block mb-4"></i>
+                <i class="ti-rocket icon text-primary d-block mb-4" aria-hidden="true"></i>
               
               <h3 class="mb-3 mt-0">Data Release</h3>
               
@@ -607,9 +688,9 @@ analyze all <strong>available evidence</strong> on <strong>psychological treatme
           </div>
         
           <div class="col-lg-4 col-sm-6 mb-4">
-            <a href="/r-packages/" class="px-4 py-5 bg-white shadow text-center d-block match-height">
+            <a href="/r-packages/" class="topic-card px-4 py-5 bg-white text-center d-block h-100">
               
-                <i class="fa-brands fa-r-project icon text-primary d-block mb-4"></i>
+                <svg class="icon text-primary d-block mb-4 r-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.746c-6.627 0-12 3.599-12 8.037 0 3.897 4.144 7.144 9.64 7.88V16.26c-2.924-.915-4.925-2.755-4.925-4.877 0-3.035 4.084-5.494 9.12-5.494 5.038 0 8.757 1.683 8.757 5.494 0 1.976-.999 3.379-2.662 4.272.09.066.174.128.258.216.169.149.25.363.372.544 2.128-1.45 3.44-3.437 3.44-5.631 0-4.44-5.373-8.038-12-8.038zm-2.111 4.99v13.516l4.093-.002-.002-5.291h1.1c.225 0 .321.066.549.25.272.22.715.982.715.982l2.164 4.063 4.627-.002-2.864-4.826s-.086-.193-.265-.383a2.22 2.22 0 00-.582-.416c-.422-.214-1.149-.434-1.149-.434s3.578-.264 3.578-3.826c0-3.562-3.744-3.63-3.744-3.63zm4.127 2.93l2.478.002s1.149-.062 1.149 1.127c0 1.165-1.149 1.17-1.149 1.17h-2.478zm1.754 6.119c-.494.049-1.012.079-1.54.088v1.807a16.622 16.622 0 002.37-.473l-.471-.891s-.108-.183-.248-.394c-.039-.054-.08-.098-.111-.137z"/></svg>
               
               <h3 class="mb-3 mt-0">R Packages &amp; API</h3>
               
@@ -619,9 +700,9 @@ analyze all <strong>available evidence</strong> on <strong>psychological treatme
           </div>
         
           <div class="col-lg-4 col-sm-6 mb-4">
-            <a href="/meta-analysis-tool/" class="px-4 py-5 bg-white shadow text-center d-block match-height">
+            <a href="/meta-analysis-tool/" class="topic-card px-4 py-5 bg-white text-center d-block h-100">
               
-                <i class="ti-bar-chart-alt icon text-primary d-block mb-4"></i>
+                <i class="ti-bar-chart-alt icon text-primary d-block mb-4" aria-hidden="true"></i>
               
               <h3 class="mb-3 mt-0">Meta-Analysis Tool</h3>
               
@@ -631,13 +712,13 @@ analyze all <strong>available evidence</strong> on <strong>psychological treatme
           </div>
         
           <div class="col-lg-4 col-sm-6 mb-4">
-            <a href="/rob/" class="px-4 py-5 bg-white shadow text-center d-block match-height">
+            <a href="/rob/" class="topic-card px-4 py-5 bg-white text-center d-block h-100">
               
-                <i class="ti-check-box icon text-primary d-block mb-4"></i>
+                <i class="ti-check-box icon text-primary d-block mb-4" aria-hidden="true"></i>
               
               <h3 class="mb-3 mt-0">Risk of Bias</h3>
               
-                <p class="mb-0">Documentation and Guidance on the Metapsy RoB-2 Tool Adaptation</p>
+                <p class="mb-0">Documentation and Guidance on the Metapsy RoB tool</p>
               
             </a>
           </div>
@@ -656,7 +737,7 @@ analyze all <strong>available evidence</strong> on <strong>psychological treatme
     
 <footer class="section pb-4">
   
-  <script src="/costum.js"></script>
+  <script src="/costum.js" defer></script>
   <div class="container">
     <div
       class="row align-items-center"
@@ -877,7 +958,7 @@ analyze all <strong>available evidence</strong> on <strong>psychological treatme
 
 
 
-<script src="/js/script.min.js"></script>
+<script src="/js/script.min.js" defer></script>
 
   </body>
 </html>

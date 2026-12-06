@@ -1429,10 +1429,9 @@ html.theme-dark .dnav-feature-icon .r-logo {
   /* room for the overlay navbar (beam + bar) plus title breathing space */
   padding: calc(var(--dn-bar-h) + 10px) 0 0;
   margin-bottom: calc(var(--dhero-search-h) / 2); /* room for the bar's lower half */
-  /* light theme: white, as the search bar; the border sets it off from the
-     slightly grey page below */
-  background: #fff;
-  border-bottom: 1px solid rgba(49, 63, 69, 0.08);
+  /* fill comes from body.page-home so the overhang gap stays seamless */
+  background: transparent;
+  border-bottom: 0 !important;
   color: #24323a;
   /* colours of the text flow (read by js/heroFlow.js, "r, g, b") */
   --flow-prose: 49, 63, 69;
@@ -1445,8 +1444,8 @@ html.theme-dark .dnav-feature-icon .r-logo {
 }
 
 html.theme-dark .dhero {
-  background: var(--dn-dark);
-  border-bottom: 1px solid rgba(138, 150, 156, 0.3);
+  background: transparent;
+  border-bottom: 0 !important;
   color: #e8ecef;
   --flow-prose: 178, 222, 226;
   --flow-code: 126, 186, 232;
@@ -1457,15 +1456,18 @@ html.theme-dark .dhero {
 }
 
 /* light theme: softer glows on the pale band */
+html:not(.theme-dark) .dhome-band .hero-fx__glow--1,
 html:not(.theme-dark) .dhero .hero-fx__glow--1 {
   background: radial-gradient(closest-side, rgba(94, 186, 189, 0.16), transparent);
 }
 
+html:not(.theme-dark) .dhome-band .hero-fx__glow--2,
 html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   background: radial-gradient(closest-side, rgba(3, 114, 183, 0.1), transparent);
 }
 
 /* the text flow is the motion here; the glows only give the colour */
+.dhome-band .hero-fx__glow,
 .dhero .hero-fx__glow {
   animation: none;
 }
@@ -1476,18 +1478,23 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  /* fade under the overlay navbar so lanes don't fight the brand / links */
+  /* fade under the navbar; also dissolve at the bottom so hero→topics
+     doesn’t read as a hard texture cut */
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
     transparent 3.5rem,
-    #000 calc(var(--dn-bar-h) + 10px + 1.5rem)
+    #000 calc(var(--dn-bar-h) + 10px + 1.5rem),
+    #000 calc(100% - 5rem),
+    transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
     transparent 3.5rem,
-    #000 calc(var(--dn-bar-h) + 10px + 1.5rem)
+    #000 calc(var(--dn-bar-h) + 10px + 1.5rem),
+    #000 calc(100% - 5rem),
+    transparent 100%
   );
 }
 
@@ -1677,11 +1684,11 @@ html.theme-dark .dhero .dhero-lead {
   width: 100%;
   height: var(--dhero-search-h);
   padding: 0 3.25rem 0 3rem;
-  /* flat and square; !important beats theme .ui-autocomplete-input bottom rule */
-  border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.1)) !important;
-  border-bottom: 1px solid var(--hr-color, rgba(0, 0, 0, 0.1)) !important;
+  /* soft hairline — avoid reading as a page section divider */
+  border: 1px solid rgba(49, 63, 69, 0.1) !important;
+  border-bottom: 1px solid rgba(49, 63, 69, 0.1) !important;
   border-radius: 0;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.72);
   color: #24323a;
   font-size: 0.95rem;
   box-shadow: none !important;
@@ -1834,7 +1841,51 @@ body.page-home .ui-menu-item a.ui-state-active {
 
 /* ---------- Homepage topic cards ---------------------------------------- */
 
-body.page-home > section.section {
+/* home band: hero + topics on one surface (glow covers the whole band) */
+body.page-home {
+  background: var(--body-color, #f9f9f9);
+}
+
+.dhome-band {
+  position: relative;
+  /* same pale-blue wash through hero AND topics — no hard colour break */
+  background:
+    radial-gradient(ellipse 90% 50% at 85% -8%, rgba(94, 186, 189, 0.18), transparent 58%),
+    radial-gradient(ellipse 80% 55% at 12% 38%, rgba(3, 114, 183, 0.1), transparent 55%),
+    #fff;
+  border: 0;
+  overflow: hidden; /* clip glow to the band, not the footer */
+}
+
+html.theme-dark .dhome-band {
+  background:
+    radial-gradient(ellipse 90% 50% at 85% -8%, rgba(94, 186, 189, 0.12), transparent 58%),
+    radial-gradient(ellipse 80% 55% at 12% 38%, rgba(3, 114, 183, 0.1), transparent 55%),
+    var(--dn-dark);
+}
+
+.dhome-band > .hero-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* glow--2 was at top:110% of the short hero; on the tall band that
+   drops it below the fold. Pin it to the hero→topics join instead. */
+.dhome-band > .hero-fx .hero-fx__glow--2 {
+  top: 22rem; /* ~ hero min-height region */
+}
+
+.dhome-band .dhero,
+.dhome-band > section.section {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+.dhome-band > section.section {
   padding-top: 0;
 }
 

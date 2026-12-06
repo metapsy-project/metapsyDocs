@@ -17,13 +17,13 @@
   </script>
 
   
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://d3js.org" crossorigin />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
-  
 
   
   <link rel="stylesheet" href="/costum.css" />
@@ -33,12 +33,14 @@
   />
 
   
+  
   <script src="/zenodo.min.js"></script>
   <script src="/zenodo-zip-utils.js"></script>
 
   
   <script src="https://d3js.org/d3.v5.min.js"></script>
   <script src="/flowcharty.min.js"></script>
+  
 
   
   
@@ -53,6 +55,7 @@
     href="/plugins/themify-icons/themify-icons.css"
   />
 
+  
   
   <script type="text/x-mathjax-config">
     MathJax.Hub.Config({
@@ -69,6 +72,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"
     defer
   ></script>
+  
 
   
   <link
@@ -78,13 +82,6 @@
   />
 
   
-
-  
-  <script
-    src="https://kit.fontawesome.com/51da9bb012.js"
-    crossorigin="anonymous"
-    async
-  ></script>
 
   
 
@@ -105,6 +102,10 @@
   <link href="/css/style.min.css" rel="stylesheet" media="screen" />
 
   
+  <link rel="stylesheet" href="/css/docs-modern.css?v=1796572436" />
+  <script src="/js/docs-nav.js?v=1796569258" defer></script>
+
+  
   
   <script src="/plugins/jquery/jquery-1.12.4.js"></script>
 
@@ -116,6 +117,7 @@
 
   
   <script src="/plugins/match-height/jquery.matchHeight-min.js"></script>
+  
 
    
   
@@ -142,88 +144,136 @@
 
   <body class="layout-loading">
     
-    
-    <header class="shadow-bottom sticky-top bg-white">
-      <div id="strip"></div>
-      <nav class="navbar navbar-expand-md navbar-light">
-  <div class="container px-2 px-md-0">
-    <a class="navbar-brand px-2" href="/" style="font-weight: 500;">
-      <img src="/images/hexagon2.png" alt="logo" height="30px">
-      <span class="navbar-brand-name" style="padding-right: 10px; padding-left: 10px; color: white">METAPSY</span>
-      <span id="documentationText" style="border-left: 1px solid #adadad; padding: 10px 0 10px 15px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif !important; font-weight: 500 !important; color: #adadad;">Documentation</span>
+    <header class="dnav-header">
+      <nav class="dnav" id="dnav" aria-label="Main">
+  <div class="dnav-beam" aria-hidden="true"></div>
+  <div class="container dnav-bar">
+    <a class="dnav-brand" href="/" aria-label="Metapsy Documentation home">
+      <span class="dnav-logo">
+        <img src="/images/metapsy-hexagon.png" alt="" width="25" height="30" decoding="async" />
+        <span class="dnav-brand-name">METAPSY</span>
+      </span>
+      <span class="dnav-brand-sub">Documentation</span>
     </a>
-    <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation"
-      aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+
+    <button class="dnav-toggler" type="button" aria-controls="dnav-collapse" aria-expanded="false" aria-label="Open menu">
+      <span class="dnav-burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
 
-    <div class="collapse navbar-collapse text-center" id="navigation">
-      <ul class="navbar-nav ml-auto">
+    <div class="dnav-collapse" id="dnav-collapse">
+      <div class="dnav-collapse-inner">
+      <ul class="dnav-list">
         
         
-        <li class="nav-item dropdown dropdown-topics">
-          <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-toggle="dropdown"
-            aria-haspopup="true" aria-expanded="false">
-            Topics
-          </a>
-          <div class="dropdown-menu">
-            
-            
-            
-            
-            <a class="dropdown-item" href="/general/"><i class="ti-info-alt icon text-primary"></i> General Information</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/databases/"><i class="ti-harddrives icon text-primary"></i> Databases</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/data-preparation/"><i class="ti-layout-grid4 icon text-primary"></i> Data Preparation</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/release/"><i class="ti-rocket icon text-primary"></i> Data Release</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/r-packages/"><i class="fa-brands fa-r-project icon text-primary"></i> R Packages &amp; API</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/meta-analysis-tool/"><i class="ti-bar-chart-alt icon text-primary"></i> Meta-Analysis Tool</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/rob/"><i class="ti-check-box icon text-primary"></i> Risk of Bias</a>
-            
-            
+        <li class="dnav-item dnav-dropdown">
+          <button type="button" class="dnav-link dnav-drop-toggle" aria-expanded="false" aria-controls="dnav-menu-topics">
+            <span class="dnav-link-label">Topics</span>
+            <svg class="dnav-chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M2.5 6 8 11.5 13.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="dnav-menu" id="dnav-menu-topics">
+            <div class="dnav-menu-inner"><div class="dnav-features">
+              
+              
+              <a class="dnav-feature" href="/general/">
+                <span class="dnav-feature-icon"><i class="ti-info-alt " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">General Information</span>
+                  <span class="dnav-feature-sub">Overview the Metapsy project</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/databases/">
+                <span class="dnav-feature-icon"><i class="ti-harddrives " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Databases</span>
+                  <span class="dnav-feature-sub">Documentation of the databases included in Metapsy</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/data-preparation/">
+                <span class="dnav-feature-icon"><i class="ti-layout-grid4 " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Data Preparation</span>
+                  <span class="dnav-feature-sub">Formatting requirements for databases</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/release/">
+                <span class="dnav-feature-icon"><i class="ti-rocket " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Data Release</span>
+                  <span class="dnav-feature-sub">Documentation of the database release &amp; versioning workflow</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/r-packages/">
+                <span class="dnav-feature-icon"><svg class=" r-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.746c-6.627 0-12 3.599-12 8.037 0 3.897 4.144 7.144 9.64 7.88V16.26c-2.924-.915-4.925-2.755-4.925-4.877 0-3.035 4.084-5.494 9.12-5.494 5.038 0 8.757 1.683 8.757 5.494 0 1.976-.999 3.379-2.662 4.272.09.066.174.128.258.216.169.149.25.363.372.544 2.128-1.45 3.44-3.437 3.44-5.631 0-4.44-5.373-8.038-12-8.038zm-2.111 4.99v13.516l4.093-.002-.002-5.291h1.1c.225 0 .321.066.549.25.272.22.715.982.715.982l2.164 4.063 4.627-.002-2.864-4.826s-.086-.193-.265-.383a2.22 2.22 0 00-.582-.416c-.422-.214-1.149-.434-1.149-.434s3.578-.264 3.578-3.826c0-3.562-3.744-3.63-3.744-3.63zm4.127 2.93l2.478.002s1.149-.062 1.149 1.127c0 1.165-1.149 1.17-1.149 1.17h-2.478zm1.754 6.119c-.494.049-1.012.079-1.54.088v1.807a16.622 16.622 0 002.37-.473l-.471-.891s-.108-.183-.248-.394c-.039-.054-.08-.098-.111-.137z"/></svg></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">R Packages &amp; API</span>
+                  <span class="dnav-feature-sub">Technical Documentation for the Metapsy R Packages &amp; API</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/meta-analysis-tool/">
+                <span class="dnav-feature-icon"><i class="ti-bar-chart-alt " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Meta-Analysis Tool</span>
+                  <span class="dnav-feature-sub">Technical Documentation for the Online Meta-Analysis Tool</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/rob/">
+                <span class="dnav-feature-icon"><i class="ti-check-box " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Risk of Bias</span>
+                  <span class="dnav-feature-sub">Documentation and Guidance on the Metapsy RoB tool</span>
+                </span>
+              </a>
+              
+            </div>
+            <a class="dnav-foot" href="https://metapsy.org" target="_blank" rel="noopener">
+              <span class="dnav-foot-copy">
+                <svg class="dnav-foot-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/><path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/></svg>
+                metapsy.org
+              </span>
+              <svg class="dnav-foot-arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            </div>
           </div>
         </li>
         
         
-        <li class="nav-item" id="gh-logo-container">
-          <a class="nav-link text-dark" id="gh-logo" href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi-github"></i></a>
-        </li>
-        <li class="nav-item" id="mode-switch">
-          <a class="nav-link text-dark" href="#" id="mode-switch-inner" onclick="toggleTheme(); return false;" aria-label="Toggle theme">
-            <i id="theme-icon" class="bi-brightness-high" style="font-size: 140%; transition: all 0.3s ease; vertical-align: middle;"></i>
-          </a>
-        </li>
       </ul>
-      
+
+      <div class="dnav-actions">
+        <a class="dnav-action" href="https://metapsy.org" target="_blank" rel="noopener" aria-label="metapsy.org">
+          <span class="dnav-action-pill">
+            <span class="dnav-action-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/><path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/></svg></span>
+            <span class="dnav-action-label">metapsy.org</span>
+          </span>
+        </a>
+        <a class="dnav-action" href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="Metapsy on GitHub">
+          <span class="dnav-action-pill">
+            <span class="dnav-action-ico"><i class="bi-github" aria-hidden="true"></i></span>
+            <span class="dnav-action-label">GitHub</span>
+          </span>
+        </a>
+        <button type="button" class="dnav-action" id="mode-switch-inner" onclick="toggleTheme(); return false;" aria-label="Switch between light and dark mode">
+          <span class="dnav-action-pill">
+            <span class="dnav-action-ico"><i id="theme-icon" class="bi-brightness-high" aria-hidden="true"></i></span>
+            <span class="dnav-action-label"><span class="dnav-mode-light">Light</span><span class="dnav-mode-dark">Dark</span></span>
+          </span>
+        </button>
+      </div>
+      </div>
     </div>
   </div>
 </nav>
@@ -951,6 +1001,48 @@ This function automatically checks for discrepancies between raters who complete
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  
             <a class="nav nav-prev" href="/rob/db-application/" aria-label="Previous page"
               ><i class="ti-arrow-left mr-2"></i>
@@ -967,7 +1059,7 @@ This function automatically checks for discrepancies between raters who complete
         
 <footer class="section pb-4">
   
-  <script src="/costum.js"></script>
+  <script src="/costum.js" defer></script>
   <div class="container">
     <div
       class="row align-items-center"
@@ -1188,7 +1280,7 @@ This function automatically checks for discrepancies between raters who complete
 
 
 
-<script src="/js/script.min.js"></script>
+<script src="/js/script.min.js" defer></script>
 
       </main>
       

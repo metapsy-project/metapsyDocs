@@ -17,13 +17,13 @@
   </script>
 
   
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://d3js.org" crossorigin />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
-  
 
   
   <link rel="stylesheet" href="/costum.css" />
@@ -33,12 +33,14 @@
   />
 
   
+  
   <script src="/zenodo.min.js"></script>
   <script src="/zenodo-zip-utils.js"></script>
 
   
   <script src="https://d3js.org/d3.v5.min.js"></script>
   <script src="/flowcharty.min.js"></script>
+  
 
   
   
@@ -53,6 +55,7 @@
     href="/plugins/themify-icons/themify-icons.css"
   />
 
+  
   
   <script type="text/x-mathjax-config">
     MathJax.Hub.Config({
@@ -69,6 +72,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"
     defer
   ></script>
+  
 
   
   <link
@@ -78,13 +82,6 @@
   />
 
   
-
-  
-  <script
-    src="https://kit.fontawesome.com/51da9bb012.js"
-    crossorigin="anonymous"
-    async
-  ></script>
 
   
 
@@ -105,6 +102,10 @@
   <link href="/css/style.min.css" rel="stylesheet" media="screen" />
 
   
+  <link rel="stylesheet" href="/css/docs-modern.css?v=1796572436" />
+  <script src="/js/docs-nav.js?v=1796569258" defer></script>
+
+  
   
   <script src="/plugins/jquery/jquery-1.12.4.js"></script>
 
@@ -116,6 +117,7 @@
 
   
   <script src="/plugins/match-height/jquery.matchHeight-min.js"></script>
+  
 
    
   
@@ -142,88 +144,136 @@
 
   <body class="layout-loading">
     
-    
-    <header class="shadow-bottom sticky-top bg-white">
-      <div id="strip"></div>
-      <nav class="navbar navbar-expand-md navbar-light">
-  <div class="container px-2 px-md-0">
-    <a class="navbar-brand px-2" href="/" style="font-weight: 500;">
-      <img src="/images/hexagon2.png" alt="logo" height="30px">
-      <span class="navbar-brand-name" style="padding-right: 10px; padding-left: 10px; color: white">METAPSY</span>
-      <span id="documentationText" style="border-left: 1px solid #adadad; padding: 10px 0 10px 15px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif !important; font-weight: 500 !important; color: #adadad;">Documentation</span>
+    <header class="dnav-header">
+      <nav class="dnav" id="dnav" aria-label="Main">
+  <div class="dnav-beam" aria-hidden="true"></div>
+  <div class="container dnav-bar">
+    <a class="dnav-brand" href="/" aria-label="Metapsy Documentation home">
+      <span class="dnav-logo">
+        <img src="/images/metapsy-hexagon.png" alt="" width="25" height="30" decoding="async" />
+        <span class="dnav-brand-name">METAPSY</span>
+      </span>
+      <span class="dnav-brand-sub">Documentation</span>
     </a>
-    <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation"
-      aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+
+    <button class="dnav-toggler" type="button" aria-controls="dnav-collapse" aria-expanded="false" aria-label="Open menu">
+      <span class="dnav-burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
 
-    <div class="collapse navbar-collapse text-center" id="navigation">
-      <ul class="navbar-nav ml-auto">
+    <div class="dnav-collapse" id="dnav-collapse">
+      <div class="dnav-collapse-inner">
+      <ul class="dnav-list">
         
         
-        <li class="nav-item dropdown dropdown-topics">
-          <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-toggle="dropdown"
-            aria-haspopup="true" aria-expanded="false">
-            Topics
-          </a>
-          <div class="dropdown-menu">
-            
-            
-            
-            
-            <a class="dropdown-item" href="/general/"><i class="ti-info-alt icon text-primary"></i> General Information</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/databases/"><i class="ti-harddrives icon text-primary"></i> Databases</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/data-preparation/"><i class="ti-layout-grid4 icon text-primary"></i> Data Preparation</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/release/"><i class="ti-rocket icon text-primary"></i> Data Release</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/r-packages/"><i class="fa-brands fa-r-project icon text-primary"></i> R Packages &amp; API</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/meta-analysis-tool/"><i class="ti-bar-chart-alt icon text-primary"></i> Meta-Analysis Tool</a>
-            
-            
-            
-            
-            
-            <a class="dropdown-item" href="/rob/"><i class="ti-check-box icon text-primary"></i> Risk of Bias</a>
-            
-            
+        <li class="dnav-item dnav-dropdown">
+          <button type="button" class="dnav-link dnav-drop-toggle" aria-expanded="false" aria-controls="dnav-menu-topics">
+            <span class="dnav-link-label">Topics</span>
+            <svg class="dnav-chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M2.5 6 8 11.5 13.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="dnav-menu" id="dnav-menu-topics">
+            <div class="dnav-menu-inner"><div class="dnav-features">
+              
+              
+              <a class="dnav-feature" href="/general/">
+                <span class="dnav-feature-icon"><i class="ti-info-alt " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">General Information</span>
+                  <span class="dnav-feature-sub">Overview the Metapsy project</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/databases/">
+                <span class="dnav-feature-icon"><i class="ti-harddrives " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Databases</span>
+                  <span class="dnav-feature-sub">Documentation of the databases included in Metapsy</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/data-preparation/">
+                <span class="dnav-feature-icon"><i class="ti-layout-grid4 " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Data Preparation</span>
+                  <span class="dnav-feature-sub">Formatting requirements for databases</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/release/">
+                <span class="dnav-feature-icon"><i class="ti-rocket " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Data Release</span>
+                  <span class="dnav-feature-sub">Documentation of the database release &amp; versioning workflow</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/r-packages/">
+                <span class="dnav-feature-icon"><svg class=" r-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.746c-6.627 0-12 3.599-12 8.037 0 3.897 4.144 7.144 9.64 7.88V16.26c-2.924-.915-4.925-2.755-4.925-4.877 0-3.035 4.084-5.494 9.12-5.494 5.038 0 8.757 1.683 8.757 5.494 0 1.976-.999 3.379-2.662 4.272.09.066.174.128.258.216.169.149.25.363.372.544 2.128-1.45 3.44-3.437 3.44-5.631 0-4.44-5.373-8.038-12-8.038zm-2.111 4.99v13.516l4.093-.002-.002-5.291h1.1c.225 0 .321.066.549.25.272.22.715.982.715.982l2.164 4.063 4.627-.002-2.864-4.826s-.086-.193-.265-.383a2.22 2.22 0 00-.582-.416c-.422-.214-1.149-.434-1.149-.434s3.578-.264 3.578-3.826c0-3.562-3.744-3.63-3.744-3.63zm4.127 2.93l2.478.002s1.149-.062 1.149 1.127c0 1.165-1.149 1.17-1.149 1.17h-2.478zm1.754 6.119c-.494.049-1.012.079-1.54.088v1.807a16.622 16.622 0 002.37-.473l-.471-.891s-.108-.183-.248-.394c-.039-.054-.08-.098-.111-.137z"/></svg></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">R Packages &amp; API</span>
+                  <span class="dnav-feature-sub">Technical Documentation for the Metapsy R Packages &amp; API</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/meta-analysis-tool/">
+                <span class="dnav-feature-icon"><i class="ti-bar-chart-alt " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Meta-Analysis Tool</span>
+                  <span class="dnav-feature-sub">Technical Documentation for the Online Meta-Analysis Tool</span>
+                </span>
+              </a>
+              
+              
+              <a class="dnav-feature" href="/rob/">
+                <span class="dnav-feature-icon"><i class="ti-check-box " aria-hidden="true"></i></span>
+                <span class="dnav-feature-copy">
+                  <span class="dnav-feature-title">Risk of Bias</span>
+                  <span class="dnav-feature-sub">Documentation and Guidance on the Metapsy RoB tool</span>
+                </span>
+              </a>
+              
+            </div>
+            <a class="dnav-foot" href="https://metapsy.org" target="_blank" rel="noopener">
+              <span class="dnav-foot-copy">
+                <svg class="dnav-foot-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/><path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/></svg>
+                metapsy.org
+              </span>
+              <svg class="dnav-foot-arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            </div>
           </div>
         </li>
         
         
-        <li class="nav-item" id="gh-logo-container">
-          <a class="nav-link text-dark" id="gh-logo" href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi-github"></i></a>
-        </li>
-        <li class="nav-item" id="mode-switch">
-          <a class="nav-link text-dark" href="#" id="mode-switch-inner" onclick="toggleTheme(); return false;" aria-label="Toggle theme">
-            <i id="theme-icon" class="bi-brightness-high" style="font-size: 140%; transition: all 0.3s ease; vertical-align: middle;"></i>
-          </a>
-        </li>
       </ul>
-      
+
+      <div class="dnav-actions">
+        <a class="dnav-action" href="https://metapsy.org" target="_blank" rel="noopener" aria-label="metapsy.org">
+          <span class="dnav-action-pill">
+            <span class="dnav-action-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/><path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/></svg></span>
+            <span class="dnav-action-label">metapsy.org</span>
+          </span>
+        </a>
+        <a class="dnav-action" href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="Metapsy on GitHub">
+          <span class="dnav-action-pill">
+            <span class="dnav-action-ico"><i class="bi-github" aria-hidden="true"></i></span>
+            <span class="dnav-action-label">GitHub</span>
+          </span>
+        </a>
+        <button type="button" class="dnav-action" id="mode-switch-inner" onclick="toggleTheme(); return false;" aria-label="Switch between light and dark mode">
+          <span class="dnav-action-pill">
+            <span class="dnav-action-ico"><i id="theme-icon" class="bi-brightness-high" aria-hidden="true"></i></span>
+            <span class="dnav-action-label"><span class="dnav-mode-light">Light</span><span class="dnav-mode-dark">Dark</span></span>
+          </span>
+        </button>
+      </div>
+      </div>
     </div>
   </div>
 </nav>
@@ -287,6 +337,21 @@
                   <a href="/databases/">Databases</a>
                 </li>
                 <li class="toc-hr-wrap" aria-hidden="true"><hr class="toc-hr"></li>
+                
+                        
+ 
+<li
+  data-nav-id="/databases/adhd-psyctr/"
+  title="ADHD: Behavior Training vs. Control"
+  class="sidelist
+  "
+>
+  <a href="/databases/adhd-psyctr/">
+    ADHD: Behavior Training vs. Control
+  </a>
+   
+</li>
+ 
                 
                         
  
@@ -446,6 +511,21 @@
                         
  
 <li
+  data-nav-id="/databases/ed-digital-psyctr/"
+  title="Eating Disorders: Digital Interventions vs. Control"
+  class="sidelist
+  "
+>
+  <a href="/databases/ed-digital-psyctr/">
+    Eating Disorders: Digital Interventions vs. Control
+  </a>
+   
+</li>
+ 
+                
+                        
+ 
+<li
   data-nav-id="/databases/gambling-psyctr/"
   title="Gambling: Psychological Interventions vs. Control"
   class="sidelist
@@ -468,6 +548,21 @@
 >
   <a href="/databases/gad-psyctr/">
     Generalized Anxiety Disorder: Psychotherapy vs. Control
+  </a>
+   
+</li>
+ 
+                
+                        
+ 
+<li
+  data-nav-id="/databases/insomnia-psyctr/"
+  title="Insomnia: Psychotherapy vs. Control"
+  class="sidelist
+  "
+>
+  <a href="/databases/insomnia-psyctr/">
+    Insomnia: Psychotherapy vs. Control
   </a>
    
 </li>
@@ -710,15 +805,15 @@ renderAuthors();
     <div style="flex: 1 1 0; margin-bottom: 0;">
       <p style="font-weight: 500; margin-bottom: 0;">Interested in using this database for your research?</p>
       <p style="margin-bottom: 0; font-size: 80% !important;">
-        Please note that more recent versions of this database may be available internally.
-        If you require more recent data or want to discuss your research ideas, please contact us at
-        <a href="mailto:metapsy@vu.nl" target="_blank">
-          metapsy@vu.nl↗</a>.
-      </p>
+        In general, we <strong>discourage</strong> the use of the datasets for new research <strong>without contacting</strong> the developers of the datasets first.
+        If you require more recent data or want to discuss your research ideas, please do not hesitate to
+        <a href="https://www.metapsy.org/contact" target="_blank" rel="noopener">
+          contact us↗</a>.
       </p>
     </div>
   </div>
 </div>
+
 <br>
 <h4 id="general-description">General Description <a class="header-link" href="#general-description">
     <svg class="fill-current o-60 hover-accent-color-light" height="22px" style="margin-bottom: 0px;" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg">
@@ -838,7 +933,7 @@ renderNumberStudies();
 </style>
 
 <script defer>
-var randID=makeid(10);async function renderVersion(){for(;!isDataSaved();)console.log("waiting"),await new Promise(e=>setTimeout(e,1e3));var e=JSON.parse(sessionStorage.getItem("apiResponse")),n=!0;for(let t=0;t<e.length;t++){var r=e[t].conceptdoi?.toString()||"";if((r=JSON.stringify(r))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===n){let i=e[t].metadata.version;latestVersion=document.createTextNode(i);for(let a=0;a<document.getElementsByClassName("spinner-ph-version").length;a++)document.getElementsByClassName("spinner-ph-version")[a].style.display="none";var s=document.getElementById("ph-version");s.id=s.id+"-"+randID,s.appendChild(latestVersion),n=!1}}}renderVersion();
+var randID=makeid(10);async function renderVersion(){for(;!isDataSaved();)console.log("waiting"),await new Promise(e=>setTimeout(e,1e3));var e=getApiResponse(),n=!0;for(let t=0;t<e.length;t++){var r=e[t].conceptdoi?.toString()||"";if((r=JSON.stringify(r))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===n){let i=e[t].metadata.version;latestVersion=document.createTextNode(i);for(let a=0;a<document.getElementsByClassName("spinner-ph-version").length;a++)document.getElementsByClassName("spinner-ph-version")[a].style.display="none";var s=document.getElementById("ph-version");s.id=s.id+"-"+randID,s.appendChild(latestVersion),n=!1}}}renderVersion();
 </script>
 </li>
 <li>Last updated: <span id="ph-last-updated"></span>
@@ -852,7 +947,7 @@ var randID=makeid(10);async function renderVersion(){for(;!isDataSaved();)consol
 </style>
 
 <script defer>
-var randID=makeid(10);async function renderLastUpdated(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=JSON.parse(sessionStorage.getItem("apiResponse")),t=!0;for(let a=0;a<e.length;a++){var r=e[a].conceptdoi?.toString()||"";if((r=JSON.stringify(r))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===t){let n=["January","February","March","April","May","June","July","August","September","October","November","December",],d=new Date(e[a].modified),i=n[d.getMonth()],p=d.getFullYear(),l=d.getDate();modDate=document.createTextNode(i+" "+l+", "+p),document.getElementById("spinner-ph-last-updated").style.display="none";var o=document.getElementById("ph-last-updated");o.id=o.id+"-"+randID,o.appendChild(modDate),t=!1}}}renderLastUpdated();
+var randID=makeid(10);async function renderLastUpdated(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=getApiResponse(),t=!0;for(let a=0;a<e.length;a++){var r=e[a].conceptdoi?.toString()||"";if((r=JSON.stringify(r))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===t){let n=["January","February","March","April","May","June","July","August","September","October","November","December",],d=new Date(e[a].modified),i=n[d.getMonth()],p=d.getFullYear(),l=d.getDate();modDate=document.createTextNode(i+" "+l+", "+p),document.getElementById("spinner-ph-last-updated").style.display="none";var o=document.getElementById("ph-last-updated");o.id=o.id+"-"+randID,o.appendChild(modDate),t=!1}}}renderLastUpdated();
 </script>
 </li>
 <li>Last search: <span id="ph-last-search"></span>
@@ -927,24 +1022,25 @@ renderLastSearch();
 .search-string-modal {
   display: none;
   position: fixed;
-  z-index: 1000;
+  z-index: 10000;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
   overflow: auto;
-  background-color: rgba(0,0,0,0.5);
+  background-color: rgba(15, 20, 25, 0.75);
 }
 
 .search-string-modal-content {
-  background-color: #fefefe;
+  background-color: var(--white-color, #fff);
+  color: var(--text-color, #636363);
   margin: 5% auto;
   padding: 20px;
-  border: 1px solid #888;
+  border: 1px solid var(--hr-color, rgba(0, 0, 0, .15));
   width: 80%;
   max-width: 800px;
   border-radius: 0;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .search-string-modal-header {
@@ -965,10 +1061,11 @@ renderLastSearch();
 .search-string-modal-header h4 {
   margin: 0;
   font-size: 1.2em;
+  color: var(--text-color-dark, #242738);
 }
 
 .search-string-close {
-  color: #aaa;
+  color: var(--text-color, #636363);
   font-size: 28px;
   font-weight: bold;
   cursor: pointer;
@@ -977,20 +1074,26 @@ renderLastSearch();
 
 .search-string-close:hover,
 .search-string-close:focus {
-  color: #000;
+  color: var(--text-color-dark, #242738);
 }
-
 
 .search-string-textarea {
   width: 100%;
   min-height: 300px;
   padding: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--hr-color, #ddd);
   border-radius: 0;
   font-family: monospace;
   font-size: 0.75em;
   resize: vertical;
   box-sizing: border-box;
+  background-color: var(--body-color, #fff);
+  color: var(--text-color-dark, #242738);
+}
+
+.search-string-textarea:focus {
+  outline: 0;
+  border-color: var(--bs-primary, #0372b7);
 }
 
 .search-string-copy-btn {
@@ -1009,24 +1112,25 @@ renderLastSearch();
   border: 0;
   transition: .2s ease;
   background-color: var(--bs-primary);
-  color: var(--body-color);
+  color: #fff !important;
   cursor: pointer;
 }
 
 .search-string-copy-btn:hover {
   background-color: var(--bs-primary);
-  color: var(--body-color);
+  color: #fff !important;
+  opacity: 0.9;
 }
 
 .search-string-copy-btn.copied:hover {
   background-color: #28a745 !important;
-  color: var(--body-color) !important;
+  color: #fff !important;
 }
 
 .search-string-copy-btn.copied:active,
 .search-string-copy-btn.copied:focus {
   background-color: #28a745 !important;
-  color: var(--body-color) !important;
+  color: #fff !important;
 }
 
 .search-string-copy-btn:focus {
@@ -1036,7 +1140,7 @@ renderLastSearch();
 
 .search-string-copy-btn.copied {
   background-color: #28a745;
-  color: var(--body-color);
+  color: #fff !important;
 }
 </style>
 
@@ -1186,7 +1290,7 @@ renderSearchString();
 </style>
 
 <script defer>
-var randID=makeid(10);async function renderGithubRelease(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=JSON.parse(sessionStorage.getItem("apiResponse")),t=!0;for(let i=0;i<e.length;i++){var r=e[i].conceptdoi?.toString()||"";if((r=JSON.stringify(r))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===t){var n=document.createElement("a"),a=e[i].metadata.related_identifiers[0].identifier;n.innerText="↗",n.setAttribute("href",a),n.setAttribute("target","blank"),document.getElementById("spinner-ph-github-release").style.display="none";var d=document.getElementById("ph-github-release");d.id=d.id+"-"+randID,d.appendChild(n),t=!1}}}renderGithubRelease();
+var randID=makeid(10);async function renderGithubRelease(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=getApiResponse(),t=!0;for(let i=0;i<e.length;i++){var r=e[i].conceptdoi?.toString()||"";if((r=JSON.stringify(r))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===t){var n=document.createElement("a"),a=e[i].metadata.related_identifiers[0].identifier;n.innerText="↗",n.setAttribute("href",a),n.setAttribute("target","blank"),document.getElementById("spinner-ph-github-release").style.display="none";var d=document.getElementById("ph-github-release");d.id=d.id+"-"+randID,d.appendChild(n),t=!1}}}renderGithubRelease();
 </script></li>
 <li>Preregistration (Research Domain): <span id="ph-registration"></span>
 
@@ -1250,7 +1354,7 @@ renderRegistration();
 </style>
 
 <script defer>
-var randID=makeid(10);async function renderBadge(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=JSON.parse(sessionStorage.getItem("apiResponse")),t=!0;for(let i=0;i<e.length;i++){var n=e[i].conceptdoi?.toString()||"";if((n=JSON.stringify(n))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===t){var a="https://img.shields.io/badge/DOI-"+e[i].conceptdoi+"-blue",r=e[i].links.parent_doi,d=document.createElement("img"),s=document.createElement("a");s.setAttribute("href",r),s.setAttribute("target","blank"),d.setAttribute("src",a),document.getElementById("spinner-ph-badge").style.display="none";var l=document.getElementById("ph-badge");l.id=l.id+"-"+randID,d.style.maxWidth="unset !important",d.style.height="unset !important",d.style.padding=0,d.style.margin=0,d.style.display="inline",s.appendChild(d),l.appendChild(s),t=!1}}}renderBadge();
+var randID=makeid(10);async function renderBadge(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=getApiResponse(),t=!0;for(let i=0;i<e.length;i++){var n=e[i].conceptdoi?.toString()||"";if((n=JSON.stringify(n))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===t){var a="https://img.shields.io/badge/DOI-"+e[i].conceptdoi+"-blue",r=e[i].links.parent_doi,d=document.createElement("img"),s=document.createElement("a");s.setAttribute("href",r),s.setAttribute("target","blank"),d.setAttribute("src",a),document.getElementById("spinner-ph-badge").style.display="none";var l=document.getElementById("ph-badge");l.id=l.id+"-"+randID,d.style.maxWidth="unset !important",d.style.height="unset !important",d.style.padding=0,d.style.margin=0,d.style.display="inline",s.appendChild(d),l.appendChild(s),t=!1}}}renderBadge();
 </script>
 </li>
 </ul>
@@ -1266,7 +1370,7 @@ var randID=makeid(10);async function renderBadge(){for(;!isDataSaved();)await ne
 </style>
 
 <script defer>
-var randID=makeid(10);async function renderAllVersions(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=JSON.parse(sessionStorage.getItem("apiResponse")),r="<button class='accbutton' style='border: none; font-size: 80%; margin-bottom: 0px; cursor: auto;'> Browse all versions</button> <div style='background-color: var(--body-color); padding: 20px 20px 20px 20px;overflow-y: scroll; height:150px;'><ul style='font-size: 90% !important;'>";for(let t=0;t<e.length;t++){var n=e[t].conceptdoi?.toString()||"";if((n=JSON.stringify(n))===JSON.stringify("10.5281\/zenodo.10471942")){let o=["January","February","March","April","May","June","July","August","September","October","November","December",],i=new Date(e[t].created),a=o[i.getMonth()],l=i.getFullYear(),s=i.getDate();modDate=a+" "+s+", "+l;var d="https://img.shields.io/badge/DOI-"+e[t].doi+"-blue",g=e[t].links.doi;r+="<li><strong> Version "+e[t].metadata.version+"</strong> ("+String(modDate)+"): <a target='_blank' href='"+g+"'><img src='"+d+"' style='padding: 0px; margin: 0px; display: inline;'></a></li>"}}r+="</ul></div>",document.getElementById("spinner-ph-all-versions").style.display="none";var p=document.getElementById("ph-all-versions");p.id=randID,p.innerHTML=r}renderAllVersions();
+var randID=makeid(10);async function renderAllVersions(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=getApiResponse(),r="<button class='accbutton' style='border: none; font-size: 80%; margin-bottom: 0px; cursor: auto;'> Browse all versions</button> <div style='background-color: var(--body-color); padding: 20px 20px 20px 20px;overflow-y: scroll; height:150px;'><ul style='font-size: 90% !important;'>";for(let t=0;t<e.length;t++){var n=e[t].conceptdoi?.toString()||"";if((n=JSON.stringify(n))===JSON.stringify("10.5281\/zenodo.10471942")){let o=["January","February","March","April","May","June","July","August","September","October","November","December",],i=new Date(e[t].created),a=o[i.getMonth()],l=i.getFullYear(),s=i.getDate();modDate=a+" "+s+", "+l;var d="https://img.shields.io/badge/DOI-"+e[t].doi+"-blue",g=e[t].links.doi;r+="<li><strong> Version "+e[t].metadata.version+"</strong> ("+String(modDate)+"): <a target='_blank' href='"+g+"'><img src='"+d+"' style='padding: 0px; margin: 0px; display: inline;'></a></li>"}}r+="</ul></div>",document.getElementById("spinner-ph-all-versions").style.display="none";var p=document.getElementById("ph-all-versions");p.id=randID,p.innerHTML=r}renderAllVersions();
 </script>
 <br>
 <h4 id="variable-description">Variable Description <a class="header-link" href="#variable-description">
@@ -1284,15 +1388,73 @@ var randID=makeid(10);async function renderAllVersions(){for(;!isDataSaved();)aw
     Show Variable Description<span class="caret"></span>
   </button>
   <div class="collapse" id="collapseVariableDescription">
-    <div class="card card-body" style="padding: 0.15rem !important">
-      <div style="overflow-y: scroll; height: 300px">
+    <div class="card card-body vd-wrap">
+      <div class="vd-scroll">
         <span id="ph-variable-description"></span>
         <span id="spinner-ph-variable-description" class="loader-spinner"></span>
         <style>
-         #spinner-ph-variable-description { width: 20px; height: 20px; padding-bottom: 10px; border: 2px solid rgb(133, 133, 133);
+          #spinner-ph-variable-description { width: 20px; height: 20px; margin: 0.75rem 0; border: 2px solid rgb(133, 133, 133);
             border-bottom-color: transparent; border-radius: 50%; display: inline-block;
             box-sizing: border-box; animation: rotation 1s linear infinite;}
-            @keyframes rotation {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}} 
+          @keyframes rotation {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}}
+          #variable-description-box .vd-wrap {
+            margin-top: 0.35rem;
+            margin-bottom: 0;
+            padding: 0 !important;
+            background-color: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+          }
+          #variable-description-box .vd-scroll {
+            overflow-y: auto;
+            height: 300px;
+          }
+          #variable-description-box table.vd-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: transparent !important;
+            border: 0 !important;
+            outline: 0 !important;
+            margin: 0 !important;
+            font-size: 90%;
+          }
+          .theme-dark #variable-description-box table.vd-table {
+            border: 1px solid var(--hr-color, rgba(255, 255, 255, 0.1)) !important;
+          }
+          #variable-description-box table.vd-table thead,
+          #variable-description-box table.vd-table tbody,
+          #variable-description-box table.vd-table tr {
+            background: transparent !important;
+          }
+          #variable-description-box table.vd-table th,
+          #variable-description-box table.vd-table td {
+            vertical-align: top;
+            text-align: left;
+            padding: 0.75rem 1rem !important;
+            border: 0 !important;
+          }
+          #variable-description-box table.vd-table th {
+            font-weight: 600;
+            font-size: 0.78rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--text-color-dark);
+            background-color: var(--body-color) !important;
+            border-bottom: 1px solid var(--hr-color) !important;
+            position: sticky;
+            top: -2px;
+            z-index: 1;
+            box-shadow: 0 -2px 0 0 var(--body-color);
+          }
+          #variable-description-box table.vd-table td {
+            border-bottom: 1px solid var(--hr-color) !important;
+            color: var(--text-color);
+            font-size: 0.85rem;
+            line-height: 1.5;
+          }
+          #variable-description-box table.vd-table tr:last-child td {
+            border-bottom: 0 !important;
+          }
         </style>
       </div>
     </div>
@@ -1310,35 +1472,37 @@ async function renderVariableDescription() {
   }
 
   const conceptDOI = "10.5281\/zenodo.10471942";
-  
+
   try {
     const tableData = await getMetadataFile(conceptDOI, "metadata/variable_description.json");
     
     const tableDataObj = typeof tableData === 'object' ? tableData : JSON.parse(tableData);
-    
+
     const keys = Object.keys(tableDataObj);
     const values = Object.values(tableDataObj);
-    
+
     const table = document.createElement("table");
-    const headerRow = table.insertRow(-1);
+    table.className = "vd-table";
+
+    const thead = table.createTHead();
+    const headerRow = thead.insertRow(-1);
     const headerVar = document.createElement("th");
     headerVar.innerHTML = "Variable";
     const headerDesc = document.createElement("th");
     headerDesc.innerHTML = "Description";
     headerRow.appendChild(headerVar);
     headerRow.appendChild(headerDesc);
-    
+
+    const tbody = table.createTBody();
     for (let i = 0; i < keys.length; i++) {
-      const row = table.insertRow(-1);
+      const row = tbody.insertRow(-1);
       row.insertCell(-1).innerHTML = "<code>" + keys[i] + "</code>";
       row.insertCell(-1).innerHTML = values[i];
     }
-    
-    table.style.fontSize = "90%";
-    
+
     
     document.getElementById("spinner-ph-variable-description").style.display = "none";
-    
+
     
     const div = document.getElementById("ph-variable-description");
     div.id = div.id + "-" + randID;
@@ -1533,6 +1697,14 @@ async function renderFlowchart() {
     
     const searchFlow = typeof searchFlowContent === 'object' ? searchFlowContent : JSON.parse(searchFlowContent);
     const numberStudies = typeof numberStudiesContent === 'number' ? numberStudiesContent : JSON.parse(numberStudiesContent);
+
+    
+    
+    function flowNum(key) {
+      const v = searchFlow[key];
+      const n = typeof v === "number" ? v : Number(v);
+      return Number.isFinite(n) ? n : 0;
+    }
     
     
     const databaseSearchNode = dataFlowChart.nodes.find(n => n.id === "database-search");
@@ -1544,21 +1716,28 @@ async function renderFlowchart() {
     const excludedFullTextNode = dataFlowChart.nodes.find(n => n.id === "excluded-full-text");
     const includedNode = dataFlowChart.nodes.find(n => n.id === "included");
     const includedDatasetNode = dataFlowChart.nodes.find(n => n.id === "included-dataset");
+
+    const databaseHits = flowNum("database.hits");
+    const additionalRecords = flowNum("additional.records");
+    const afterDuplicates = flowNum("database.hits.duplicates.removed");
+    const recordsScreened = flowNum("records.screened");
+    const fullTextAssessed = flowNum("full.text.assessed.for.eligibility");
+    const included = flowNum("included");
     
-    databaseSearchNode.label.name = databaseSearchNode.label.name + "(n=" + searchFlow["database.hits"] + ")";
-    otherSourcesNode.label.name = otherSourcesNode.label.name + "(n=" + searchFlow["additional.records"] + ")";
-    duplicateNode.label.name = duplicateNode.label.name + "(n=" + searchFlow["database.hits.duplicates.removed"] + ")";
-    screenNode.label.name = screenNode.label.name + "(n=" + searchFlow["records.screened"] + ")";
+    databaseSearchNode.label.name = databaseSearchNode.label.name + "(n=" + databaseHits + ")";
+    otherSourcesNode.label.name = otherSourcesNode.label.name + "(n=" + additionalRecords + ")";
+    duplicateNode.label.name = duplicateNode.label.name + "(n=" + afterDuplicates + ")";
+    screenNode.label.name = screenNode.label.name + "(n=" + recordsScreened + ")";
     
-    const noExcludedRecords = searchFlow["records.screened"] - searchFlow["full.text.assessed.for.eligibility"];
+    const noExcludedRecords = recordsScreened - fullTextAssessed;
     recordsExcludedNode.label.name = recordsExcludedNode.label.name + "(n=" + noExcludedRecords + ")";
     
-    fullTextNode.label.name = fullTextNode.label.name + "(n=" + searchFlow["full.text.assessed.for.eligibility"] + ")";
+    fullTextNode.label.name = fullTextNode.label.name + "(n=" + fullTextAssessed + ")";
     
-    const noExcludedFullTextRecords = searchFlow["full.text.assessed.for.eligibility"] - searchFlow.included;
+    const noExcludedFullTextRecords = fullTextAssessed - included;
     excludedFullTextNode.label.name = excludedFullTextNode.label.name + "(n=" + noExcludedFullTextRecords + ")";
     
-    includedNode.label.name = includedNode.label.name + "(n=" + searchFlow.included + ")";
+    includedNode.label.name = includedNode.label.name + "(n=" + included + ")";
     includedDatasetNode.label.name = includedDatasetNode.label.name + "(n=" + String(numberStudies) + ")";
     
     
@@ -1608,6 +1787,9 @@ renderFlowchart();
 <button class="citation-copy-btn" onclick="copyCitation('citation-ocd-psyctr', this)" title="Copy citation to clipboard" style="position: absolute; top: 10px; right: 10px;">
 <i class="bi bi-clipboard" style="padding-top: 0.5rem;"></i>
 </button>
+<div class="citation-scroll">
+<ul class="citation-list">
+<li>
 <span id="ph-authors"></span>
 
 <span id="spinner-ph-authors" class="loader-spinner spinner-ph-authors"></span>
@@ -1678,7 +1860,7 @@ renderAuthors();
 </style>
 
 <script defer>
-var randID=makeid(10);async function renderLastUpdatedYear(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=JSON.parse(sessionStorage.getItem("apiResponse")),t=!0;for(let a=0;a<e.length;a++){var d=e[a].conceptdoi?.toString()||"";if((d=JSON.stringify(d))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===t){let r=new Date(e[a].modified),n=r.getFullYear();modDate=document.createTextNode("("+n+")"),document.getElementById("spinner-ph-last-updated-year").style.display="none";var i=document.getElementById("ph-last-updated-year");i.id=i.id+"-"+randID,i.appendChild(modDate),t=!1}}}renderLastUpdatedYear();
+var randID=makeid(10);async function renderLastUpdatedYear(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=getApiResponse(),t=!0;for(let a=0;a<e.length;a++){var d=e[a].conceptdoi?.toString()||"";if((d=JSON.stringify(d))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===t){let r=new Date(e[a].modified),n=r.getFullYear();modDate=document.createTextNode("("+n+")"),document.getElementById("spinner-ph-last-updated-year").style.display="none";var i=document.getElementById("ph-last-updated-year");i.id=i.id+"-"+randID,i.appendChild(modDate),t=!1}}}renderLastUpdatedYear();
 </script>
 .
 <i>Database of OCD trials comparing psychological interventions with control conditions. Part of the Metapsy project </i>
@@ -1693,7 +1875,7 @@ var randID=makeid(10);async function renderLastUpdatedYear(){for(;!isDataSaved()
 </style>
 
 <script defer>
-var randID=makeid(10);async function renderVersion(){for(;!isDataSaved();)console.log("waiting"),await new Promise(e=>setTimeout(e,1e3));var e=JSON.parse(sessionStorage.getItem("apiResponse")),n=!0;for(let t=0;t<e.length;t++){var r=e[t].conceptdoi?.toString()||"";if((r=JSON.stringify(r))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===n){let i=e[t].metadata.version;latestVersion=document.createTextNode(i);for(let a=0;a<document.getElementsByClassName("spinner-ph-version").length;a++)document.getElementsByClassName("spinner-ph-version")[a].style.display="none";var s=document.getElementById("ph-version");s.id=s.id+"-"+randID,s.appendChild(latestVersion),n=!1}}}renderVersion();
+var randID=makeid(10);async function renderVersion(){for(;!isDataSaved();)console.log("waiting"),await new Promise(e=>setTimeout(e,1e3));var e=getApiResponse(),n=!0;for(let t=0;t<e.length;t++){var r=e[t].conceptdoi?.toString()||"";if((r=JSON.stringify(r))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===n){let i=e[t].metadata.version;latestVersion=document.createTextNode(i);for(let a=0;a<document.getElementsByClassName("spinner-ph-version").length;a++)document.getElementsByClassName("spinner-ph-version")[a].style.display="none";var s=document.getElementById("ph-version");s.id=s.id+"-"+randID,s.appendChild(latestVersion),n=!1}}}renderVersion();
 </script>
 ).
 URL docs.metapsy.org/databases/ocd-psyctr.
@@ -1708,8 +1890,14 @@ DOI <span id="ph-doi"></span>
 </style>
 
 <script defer>
-var randID=makeid(10);async function renderDoi(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=JSON.parse(sessionStorage.getItem("apiResponse")),n=!0;for(let i=0;i<e.length;i++){var t=e[i].conceptdoi?.toString()||"";if((t=JSON.stringify(t))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===n){let r=e[i].links.parent_doi;latestVersion=document.createTextNode(r),document.getElementById("spinner-ph-doi").style.display="none";var d=document.getElementById("ph-doi");d.id=d.id+"-"+randID,d.appendChild(latestVersion),n=!1}}}renderDoi();
+var randID=makeid(10);async function renderDoi(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=getApiResponse(),n=!0;for(let i=0;i<e.length;i++){var t=e[i].conceptdoi?.toString()||"";if((t=JSON.stringify(t))===JSON.stringify("10.5281\/zenodo.10471942")&&!0===n){let r=e[i].links.parent_doi;latestVersion=document.createTextNode(r),document.getElementById("spinner-ph-doi").style.display="none";var d=document.getElementById("ph-doi");d.id=d.id+"-"+randID,d.appendChild(latestVersion),n=!1}}}renderDoi();
 </script>.
+</li>
+<li class="citation-additional">
+Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kuper, P., ... & Cuijpers, P. (2025). Effectiveness of psychotherapy: Synthesis of a “meta-analytic research domain” across world regions and 12 mental health problems. <i>Psychological Bulletin</i>, 151(5), 600. DOI <a href="https://doi.org/10.1037/bul0000465" target="_blank" rel="noopener">https://doi.org/10.1037/bul0000465</a>.
+</li>
+</ul>
+</div>
 </div>
 <br>
 <h4 id="download">Download <a class="header-link" href="#download">
@@ -1731,8 +1919,314 @@ var randID=makeid(10);async function renderDoi(){for(;!isDataSaved();)await new 
   .loader-spinner { width: 20px; height: 20px; margin-left: 5px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133);
       border-bottom-color: transparent; border-radius: 50%; display: inline-block;
       box-sizing: border-box; animation: rotation 1s linear infinite;}
-      @keyframes rotation {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}} 
-  </style>
+      @keyframes rotation {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}}
+
+  @keyframes dg-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dg-slide-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  .download-guidelines-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(15, 20, 25, 0.95);
+    animation: dg-fade-in .15s ease-out;
+  }
+
+  .download-guidelines-modal.is-open {
+    display: flex;
+  }
+
+  .download-guidelines-modal-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 860px;
+    max-height: calc(100vh - 48px);
+    background-color: var(--white-color, #fff);
+    color: var(--text-color, #636363);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    animation: dg-slide-up .2s ease-out;
+    text-align: left;
+  }
+
+   
+  .download-guidelines-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 28px 16px;
+    border-bottom: 1px solid var(--hr-color, rgba(0, 0, 0, .1));
+    background-color: rgba(127, 127, 127, 0.08);
+    flex-shrink: 0;
+  }
+
+  .download-guidelines-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    color: var(--text-color, #636363);
+    background-color: transparent;
+    border: 1px solid var(--hr-color, rgba(0, 0, 0, .1));
+  }
+
+  .download-guidelines-header-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .download-guidelines-modal-header h4 {
+    margin: 0 0 2px;
+    font-size: 18px !important;
+    line-height: 1.3;
+    color: var(--text-color-dark, #242738);
+  }
+
+  .download-guidelines-subtitle {
+    margin: 0 !important;
+    font-size: 13px !important;
+    color: var(--text-color, #636363);
+    opacity: .85;
+  }
+
+  .download-guidelines-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    align-self: flex-start;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 14px;
+    color: var(--text-color, #636363);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: .2s ease;
+  }
+
+  .download-guidelines-close:hover,
+  .download-guidelines-close:focus {
+    color: #fff !important;
+    background-color: var(--bs-primary, #0372b7) !important;
+    outline: 0;
+  }
+
+  .download-guidelines-close:hover i,
+  .download-guidelines-close:focus i {
+    color: #fff !important;
+  }
+
+   
+  .download-guidelines-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 18px 28px 22px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .download-guidelines-body p {
+    margin: 0 0 10px;
+    font-size: 14px !important;
+    line-height: 1.6;
+    color: var(--text-color, #636363);
+  }
+
+  .download-guidelines-body strong {
+    color: var(--text-color-dark, #242738);
+    font-weight: 700;
+  }
+
+  .download-guidelines-body a {
+    color: var(--bs-primary, #0372b7);
+    text-decoration: none;
+  }
+
+  .download-guidelines-body a:hover {
+    text-decoration: underline;
+  }
+
+  .download-guidelines-license {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    background-color: rgba(127, 127, 127, 0.08);
+  }
+
+  .download-guidelines-license > i {
+    margin-top: 3px;
+    font-size: 15px;
+    color: var(--bs-primary, #0372b7);
+  }
+
+  .download-guidelines-license p {
+    margin: 0;
+  }
+
+  .download-guidelines-body p.download-guidelines-note {
+    font-size: 13px !important;
+    opacity: .85;
+  }
+
+  .download-guidelines-hr {
+    margin: 14px 0 16px;
+    border: 0;
+    border-top: 1px solid var(--hr-color, rgba(0, 0, 0, .1));
+  }
+
+  .download-guidelines-body h5 {
+    margin: 22px 0 10px;
+    padding-bottom: 8px;
+    font-size: 15px !important;
+    font-weight: 700;
+    color: var(--text-color-dark, #242738);
+    border-bottom: 1px solid var(--hr-color, rgba(0, 0, 0, .1));
+  }
+
+  .download-guidelines-body ul {
+    margin: 0 0 12px !important;
+    padding: 0;
+    list-style: none;
+    font-size: 14px !important;
+  }
+
+  .download-guidelines-body li {
+    position: relative;
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-color, #636363);
+  }
+
+  .download-guidelines-body li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--bs-primary, #0372b7);
+  }
+
+  .theme-dark .download-guidelines-body li::before {
+    background-color: var(--text-color, #ffffff);
+  }
+
+   
+  .download-guidelines-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 28px;
+    border-top: 1px solid var(--hr-color, rgba(0, 0, 0, .1));
+    background-color: rgba(127, 127, 127, 0.05);
+    flex-shrink: 0;
+  }
+
+  .download-guidelines-footer-hint {
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    color: var(--text-color, #636363);
+    opacity: .85;
+  }
+
+  .download-guidelines-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .download-guidelines-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: auto;
+    padding: 10px 18px;
+    font-family: var(--font-family), sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    border-radius: 0;
+    cursor: pointer;
+    transition: .2s ease;
+  }
+
+  .download-guidelines-btn i {
+    font-size: 12px;
+  }
+
+  .download-guidelines-btn-cancel {
+    align-self: center;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--text-color-dark, #242738) !important;
+    background-color: transparent !important;
+    border-color: var(--hr-color, rgba(0, 0, 0, .15));
+  }
+
+  .download-guidelines-btn-cancel i {
+    font-size: 11px;
+  }
+
+  .download-guidelines-btn-cancel:hover {
+    color: var(--bs-primary, #0372b7) !important;
+    background-color: rgba(127, 127, 127, 0.12) !important;
+    border-color: var(--bs-primary, #0372b7);
+  }
+
+  .download-guidelines-btn-agree {
+    padding: 14px 24px;
+    font-size: 15px;
+    color: #fff !important;
+    background-color: var(--bs-primary, #0372b7) !important;
+    border-color: var(--bs-primary, #0372b7);
+  }
+
+  .download-guidelines-btn-agree i {
+    font-size: 14px;
+  }
+
+  .download-guidelines-btn-agree:hover {
+    color: #fff !important;
+    background-color: var(--bs-primary, #0372b7) !important;
+    filter: brightness(1.1);
+  }
+
+  .download-guidelines-btn:focus {
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(3, 114, 183, 0.25) !important;
+  }
+
+  @media (max-width: 640px) {
+    .download-guidelines-modal { padding: 12px; }
+    .download-guidelines-modal-content { max-height: calc(100vh - 24px); }
+    .download-guidelines-modal-header,
+    .download-guidelines-body,
+    .download-guidelines-footer { padding-left: 18px; padding-right: 18px; }
+    .download-guidelines-header-icon { display: none; }
+    .download-guidelines-footer { flex-direction: column; align-items: stretch; }
+    .download-guidelines-footer-hint { display: none; }
+    .download-guidelines-actions { flex-direction: column-reverse; }
+    .download-guidelines-btn { width: 100%; }
+  }
+</style>
 
 <script>
 (function() {
@@ -1752,109 +2246,208 @@ var randID=makeid(10);async function renderDoi(){for(;!isDataSaved();)await new 
   
   if (typeof isDataSaved === 'undefined') {
     window.isDataSaved = function() {
-      return sessionStorage.getItem("dataSaved") === "true";
+      return typeof getApiResponse === 'function' && getApiResponse() !== null;
     };
   }
 
   var randID = makeid(10);
+  var modalId = "download-guidelines-modal-" + randID;
+  var pendingDownloadVersion = null;
+  var previousBodyOverflow = "";
 
-
-window.downloadData = function(version) {
-  
-  if (!isDataSaved()) {
-    setTimeout(function() { downloadData(version); }, 1000);
-    return;
-  }
-
-  var post = JSON.parse(sessionStorage.getItem("apiResponse"));
-  var found = false;
-
-  for (var i = 0; i < post.length; i++) {
-    var searchDOI = post[i].conceptdoi ? post[i].conceptdoi.toString() : "";
-    searchDOI = JSON.stringify(searchDOI);
-    var inputDOI = JSON.stringify("10.5281\/zenodo.10471942");
-
-    if (searchDOI === inputDOI && post[i].metadata.version === version) {
-      found = true;
-      
-      
-      var recordId = post[i].id || post[i].record_id;
-      var files = post[i].files || [];
-      
-      if (files.length > 0) {
-        
-        var filename = files[0].filename || files[0].key;
-        
-        
-        
-        var downloadUrl = "https://zenodo.org/api/records/" + recordId + "/files/" + encodeURIComponent(filename) + "/content";
-        
-        
-        var link = document.createElement("a");
-        link.href = downloadUrl;
-        link.download = filename;
-        link.style.display = "none";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      }
-      break;
+  function onGuidelinesKeydown(event) {
+    if (event.key === "Escape") {
+      closeDownloadGuidelines();
     }
   }
-  
-  if (!found) {
-    console.error("Version not found or no files available");
+
+  function closeDownloadGuidelines() {
+    pendingDownloadVersion = null;
+    var modal = document.getElementById(modalId);
+    if (modal && modal.classList.contains("is-open")) {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = previousBodyOverflow;
+      document.removeEventListener("keydown", onGuidelinesKeydown);
+    }
   }
-};
 
+  function ensureDownloadGuidelinesModal() {
+    var modal = document.getElementById(modalId);
+    if (modal) {
+      return modal;
+    }
 
-function renderDownload() {
+    modal = document.createElement("div");
+    modal.id = modalId;
+    modal.className = "download-guidelines-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", modalId + "-title");
+    modal.innerHTML =
+      '<div class="download-guidelines-modal-content">' +
+        '<div class="download-guidelines-modal-header">' +
+          '<span class="download-guidelines-header-icon"><i class="ti-map"></i></span>' +
+          '<div class="download-guidelines-header-text">' +
+            '<h4 id="' + modalId + '-title">Guidelines and Recommendations for Using Metapsy Databases</h4>' +
+            '<p class="download-guidelines-subtitle">Please read the following before downloading the data.</p>' +
+          '</div>' +
+          '<button type="button" class="download-guidelines-close" aria-label="Close"><i class="ti-close"></i></button>' +
+        '</div>' +
+        '<div class="download-guidelines-body">' +
+          '<div class="download-guidelines-license">' +
+            '<i class="ti-unlock"></i>' +
+            '<p>All Metapsy databases are provided under the <a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener">Open Data Commons Attribution License (ODC-By) v1.0↗</a>. You are free to download, share, adapt, and reuse the data for any purpose, including commercial use, as long as you give appropriate attribution. Please cite the database version you used and the reference publication listed on the database’s page.</p>' +
+          '</div>' +
+          '<p class="download-guidelines-note">The recommendations below are not license conditions. They describe a few recommendations for good practice that we believe lead to better research.</p>' +
+          '<hr class="download-guidelines-hr">' +
+          '<p>In general, we <strong>discourage</strong> the use of the datasets for new research <strong>without contacting</strong> the developers of the datasets first. If you require more recent data or want to discuss your research ideas, please do not hesitate to <a href="https://www.metapsy.org/contact" target="_blank" rel="noopener">contact us↗</a>. There are several reasons for this:</p>' +
+          '<ul>' +
+            '<li>More recent data. In most cases, a more up-to-date version of the database is available internally. We are usually happy to share it for scientific publications under certain conditions.</li>' +
+            '<li>Correct interpretation. Some data items and coding procedures are easy to misunderstand, for example how multi-arm trials, outcome selection, or risk of bias ratings were handled. We can help make sure the data are represented correctly in your paper.</li>' +
+            '<li>Reporting requirements. Journals and reviewers will usually ask for details on searches, screening, and study selection (e.g., following PRISMA). We can provide the documentation you need.</li>' +
+            '<li>Known corrections. We may be aware of errors or pending corrections that are not yet part of the public release.</li>' +
+            '<li>Avoiding duplicate work. Our team or collaborators may already be working on the same or a closely related question. Coordinating early helps avoid redundant publications and wasted effort on both sides.</li>' +
+          '</ul>' +
+        '</div>' +
+        '<div class="download-guidelines-footer">' +
+          '<p class="download-guidelines-footer-hint">By continuing, you confirm that you have read these guidelines.</p>' +
+          '<div class="download-guidelines-actions">' +
+            '<button type="button" class="download-guidelines-btn download-guidelines-btn-cancel"><i class="ti-close"></i>Cancel</button>' +
+            '<button type="button" class="download-guidelines-btn download-guidelines-btn-agree"><i class="ti-check"></i>I understand and want to download</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    modal.querySelector(".download-guidelines-close").addEventListener("click", closeDownloadGuidelines);
+    modal.querySelector(".download-guidelines-btn-cancel").addEventListener("click", closeDownloadGuidelines);
+    modal.addEventListener("click", function(event) {
+      if (event.target === modal) {
+        closeDownloadGuidelines();
+      }
+    });
+    modal.querySelector(".download-guidelines-btn-agree").addEventListener("click", function() {
+      var version = pendingDownloadVersion;
+      closeDownloadGuidelines();
+      if (version) {
+        downloadData(version);
+      }
+    });
+
+    return modal;
+  }
+
+  window.showDownloadGuidelines = function(version) {
+    pendingDownloadVersion = version;
+    var modal = ensureDownloadGuidelinesModal();
+    if (!modal.classList.contains("is-open")) {
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      document.addEventListener("keydown", onGuidelinesKeydown);
+      modal.classList.add("is-open");
+    }
+    modal.querySelector(".download-guidelines-body").scrollTop = 0;
+    modal.querySelector(".download-guidelines-btn-agree").focus();
+  };
+
   
-  function waitForData() {
+  window.downloadData = function(version) {
+    
     if (!isDataSaved()) {
-      setTimeout(waitForData, 1000);
+      setTimeout(function() { downloadData(version); }, 1000);
       return;
     }
-    renderDownloadMenu();
-  }
-  
-  function renderDownloadMenu() {
-    var post = JSON.parse(sessionStorage.getItem("apiResponse"));
-    var html = "";
-    var isFirst = true;
+
+    var post = getApiResponse();
+    var found = false;
 
     for (var i = 0; i < post.length; i++) {
       var searchDOI = post[i].conceptdoi ? post[i].conceptdoi.toString() : "";
       searchDOI = JSON.stringify(searchDOI);
       var inputDOI = JSON.stringify("10.5281\/zenodo.10471942");
 
-      if (searchDOI === inputDOI) {
-        var months = [
-          "January", "February", "March", "April", "May", "June",
-          "July", "August", "September", "October", "November", "December"
-        ];
-        var d = new Date(post[i].created);
-        var month = months[d.getMonth()];
-        var year = d.getFullYear();
-        var day = d.getDate();
-        var modDate = month + " " + day + ", " + year;
+      if (searchDOI === inputDOI && post[i].metadata.version === version) {
+        found = true;
 
-        if (isFirst) {
-          html += "<li><a onclick=\"downloadData('" + post[i].metadata.version + "')\"><strong> Version " + post[i].metadata.version + "</strong> (" + modDate + "; latest)</a></li>";
-          isFirst = false;
-        } else {
-          html += "<li><a onclick=\"downloadData('" + post[i].metadata.version + "')\"><strong> Version " + post[i].metadata.version + "</strong> (" + modDate + ")</a></li>";
+        
+        var recordId = post[i].id || post[i].record_id;
+        var files = post[i].files || [];
+
+        if (files.length > 0) {
+          
+          var filename = files[0].filename || files[0].key;
+
+          
+          
+          var downloadUrl = "https://zenodo.org/api/records/" + recordId + "/files/" + encodeURIComponent(filename) + "/content";
+
+          
+          var link = document.createElement("a");
+          link.href = downloadUrl;
+          link.download = filename;
+          link.style.display = "none";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
         }
+        break;
       }
     }
 
-    var div = document.getElementById("ph-download");
-    div.id = randID;
-    div.innerHTML = html;
-  }
+    if (!found) {
+      console.error("Version not found or no files available");
+    }
+  };
+
   
-  waitForData();
-}
+  function renderDownload() {
+    
+    function waitForData() {
+      if (!isDataSaved()) {
+        setTimeout(waitForData, 1000);
+        return;
+      }
+      renderDownloadMenu();
+    }
+
+    function renderDownloadMenu() {
+      var post = getApiResponse();
+      var html = "";
+      var isFirst = true;
+
+      for (var i = 0; i < post.length; i++) {
+        var searchDOI = post[i].conceptdoi ? post[i].conceptdoi.toString() : "";
+        searchDOI = JSON.stringify(searchDOI);
+        var inputDOI = JSON.stringify("10.5281\/zenodo.10471942");
+
+        if (searchDOI === inputDOI) {
+          var months = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+          ];
+          var d = new Date(post[i].created);
+          var month = months[d.getMonth()];
+          var year = d.getFullYear();
+          var day = d.getDate();
+          var modDate = month + " " + day + ", " + year;
+
+          if (isFirst) {
+            html += "<li><a onclick=\"showDownloadGuidelines('" + post[i].metadata.version + "')\"><strong> Version " + post[i].metadata.version + "</strong> (" + modDate + "; latest)</a></li>";
+            isFirst = false;
+          } else {
+            html += "<li><a onclick=\"showDownloadGuidelines('" + post[i].metadata.version + "')\"><strong> Version " + post[i].metadata.version + "</strong> (" + modDate + ")</a></li>";
+          }
+        }
+      }
+
+      var div = document.getElementById("ph-download");
+      div.id = randID;
+      div.innerHTML = html;
+    }
+
+    waitForData();
+  }
 
   renderDownload();
 })();
@@ -1868,6 +2461,48 @@ function renderDownload() {
           </p>
           <nav class="pagination mt-3">
              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2470,7 +3105,7 @@ function renderDownload() {
         
 <footer class="section pb-4">
   
-  <script src="/costum.js"></script>
+  <script src="/costum.js" defer></script>
   <div class="container">
     <div
       class="row align-items-center"
@@ -2691,7 +3326,7 @@ function renderDownload() {
 
 
 
-<script src="/js/script.min.js"></script>
+<script src="/js/script.min.js" defer></script>
 
       </main>
       

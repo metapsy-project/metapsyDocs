@@ -77,7 +77,7 @@ var block = document.getElementsByClassName('list-inline');
 
 // Left ToC sidebar: when header scrolled past, stick at top:0 so no gap (body.toc-header-past)
 (function() {
-    var header = document.querySelector('header.shadow-bottom.sticky-top');
+    var header = document.querySelector('header.dnav-header');
     var tocCol = document.getElementById('toc-column');
     if (!tocCol) return;
     var headerHeight = header ? header.offsetHeight : 80;

@@ -72,13 +72,16 @@ h1, h2, h3 {
 .text-white.mb-3{
     color: var(--header-color) !important;
 }
-/* Home banner title (main h1): black in dark mode for contrast */
-.theme-dark header.banner .text-white.mb-3 {
-    color: #000 !important;
+/* Main page only (body.page-home): banner title + METAPSY logo text */
+.theme-dark body.page-home header.banner .text-white.mb-3 {
+    color: var(--primary-color) !important;
 }
-/* Navbar "METAPSY" span: black in dark mode on home only (inline color overridden) */
-.theme-dark header.banner .navbar-brand .navbar-brand-name {
-    color: #000 !important;
+body.page-home header.banner .navbar-brand .navbar-brand-name {
+    color: #fff !important;
+}
+/* Not home + light theme: top bar is dark (#222d32); METAPSY must be white */
+.theme-light body:not(.page-home) header .navbar-brand .navbar-brand-name {
+    color: #fff !important;
 }
 
 #title {
@@ -93,16 +96,7 @@ h1, h2, h3 {
     display: none;
 }
 
-/* Home page topic boxes: no shadow, border instead */
-.section a.bg-white.shadow.match-height {
-    box-shadow: none !important;
-    border: 1px solid var(--hr-color, rgba(0,0,0,.15)) !important;
-}
-.section a.bg-white.shadow.match-height:hover,
-.section a.bg-white.shadow.match-height:focus {
-    box-shadow: none !important;
-    border-color: var(--primary-color) !important;
-}
+/* Home page topic boxes: styles live in docs-modern.css (.topic-card) */
 
 p {
     font-size: 18px !important;
@@ -142,7 +136,7 @@ ul .nav-item gh-logo-container.nav-item:hover {
 }
 
 .nav-link.text-dark:hover {
-    color: var(--bs-info) !important;
+    color: var(--bs-primary) !important;
 }
 
 .d-md-block {
@@ -157,6 +151,13 @@ ul .nav-item gh-logo-container.nav-item:hover {
 
 div#content a:link {
     color: var(--bs-primary) !important;
+    text-decoration: none;
+}
+
+div#content a:hover,
+div#content a:focus {
+    color: var(--bs-primary) !important;
+    text-decoration: underline;
 }
 
 a.nav-next:hover>i {
@@ -172,7 +173,7 @@ a.nav-prev:hover>i {
 }
 
 .dropdown-item:hover {
-    color: var(--bs-info) !important;
+    color: var(--bs-primary) !important;
 }
 
 a {
@@ -187,10 +188,6 @@ li.sidelist>a {
     color: var(--primary-color) !important;
 }
 
-div#content a:hover {
-    color: var(--bs-info) !important;
-}
-
 .nav-item.active {
     background-color: #f9f9f9 !important;
 }
@@ -201,6 +198,15 @@ div#content a:hover {
 
 button:hover {
     background-color: var(--bs-primary) !important;
+}
+
+.accbutton {
+    background-color: var(--body-color) !important;
+    color: var(--text-color-dark) !important;
+}
+.accbutton:hover {
+    background-color: var(--body-color) !important;
+    color: var(--text-color-dark) !important;
 }
 
 ul {
@@ -347,6 +353,15 @@ header.banner.overlay.bg-cover {
     color: black !important;
 }
 
+/* Dark mode main page only: solid header — no banner photo or overlay wash */
+.theme-dark body.page-home header.banner.overlay.bg-cover {
+    background-image: none !important;
+    background-color: var(--header-color) !important;
+}
+.theme-dark body.page-home header.banner.overlay::before {
+    display: none !important;
+}
+
 /* Ensure overlay sits behind navbar and strip; overlay must not block clicks */
 header.banner.overlay::before {
     z-index: 0 !important;
@@ -462,9 +477,74 @@ header.banner #documentationText {
     color: revert !important;
   }
 
-  .citation {
-    line-height: 200%;
-  }
+.citation {
+  position: relative !important;
+  line-height: 1.55;
+  font-size: 90% !important;
+  padding: 10px 44px 10px 14px !important;
+  overflow: visible !important;
+  max-height: none !important;
+}
+.citation .citation-scroll {
+  max-height: 154px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 0.15rem;
+}
+.citation .citation-copy-btn {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  float: none !important;
+  z-index: 3;
+  margin: 0 !important;
+}
+.theme-dark .citation {
+  background-color: var(--body-color) !important;
+  -webkit-filter: none !important;
+  filter: none !important;
+}
+.theme-dark .citation-copy-btn {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: var(--text-color) !important;
+}
+.theme-dark .citation-copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  color: var(--text-color-dark) !important;
+}
+.citation .citation-list,
+.citation .citation-list > li,
+.citation .citation-list > li p,
+.citation .citation-additional {
+  margin: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+.citation .citation-list {
+  padding: 0 0 0 1.15rem !important;
+  list-style: disc !important;
+  clear: none;
+}
+.citation .citation-list > li {
+  margin: 0 0 0.75rem 0 !important;
+  padding-left: 0.15rem;
+  position: static !important;
+}
+.citation .citation-list > li:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.citation .citation-list > li:last-child {
+  margin-bottom: 0 !important;
+}
+.citation .citation-list > li::before {
+  display: none !important;
+  content: none !important;
+}
+.citation a[href*="orcid.org"],
+.citation a[href*="orcid.org"] img {
+  display: none !important;
+}
   
 header.shadow-bottom.sticky-top.bg-white {
     padding-top: 20px !important;
@@ -640,7 +720,7 @@ header .navbar {
     margin-right: 0.35rem;
 }
 .navbar .dropdown-menu .dropdown-item:hover .icon {
-    color: var(--bs-info) !important;
+    color: var(--bs-primary) !important;
 }
 
 .col-lg-3 > .sidebar {
@@ -905,6 +985,7 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
 .on-this-page-toc nav#TableOfContents a:hover,
 .on-this-page-toc #TableOfContents a:hover {
     color: var(--text-color, #636363) !important;
+    text-decoration: underline;
 }
 /* On this page: active item (scroll-spy) — same look as left ToC active */
 #on-this-page-column .on-this-page-toc li:has(> a.active) {

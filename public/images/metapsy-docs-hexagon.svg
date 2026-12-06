@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 390" fill="none" aria-hidden="true">
+  <!-- Metapsy-style documentation hexagon: blue badge + white open-book line art -->
+  <defs>
+    <linearGradient id="docsHexFill" x1="175" y1="20" x2="175" y2="370" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1a4fa3"/>
+      <stop offset="0.55" stop-color="#0372b7"/>
+      <stop offset="1" stop-color="#0260a0"/>
+    </linearGradient>
+  </defs>
+  <!-- outer rim -->
+  <path class="docs-hex-outer"
+    d="M175.5 14 L330 104.5 L330 285.5 L175.5 376 L21 285.5 L21 104.5 Z"
+    fill="#0d2b66" stroke="#0a224f" stroke-width="3" stroke-linejoin="round"/>
+  <!-- main face -->
+  <path class="docs-hex-face"
+    d="M175.5 28 L316 110 L316 280 L175.5 362 L35 280 L35 110 Z"
+    fill="url(#docsHexFill)"/>
+  <!-- inset ring -->
+  <path class="docs-hex-ring"
+    d="M175.5 46 L298 118 L298 272 L175.5 344 L53 272 L53 118 Z"
+    fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- open book -->
+  <g class="docs-hex-book" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- left page -->
+    <path d="M175.5 128 C148 132 112 138 96 148 C90 152 88 160 88 170 L88 268 C88 278 94 284 108 280 C132 272 158 266 175.5 264 Z" stroke-width="3.2"/>
+    <!-- right page -->
+    <path d="M175.5 128 C203 132 239 138 255 148 C261 152 263 160 263 170 L263 268 C263 278 257 284 243 280 C219 272 193 266 175.5 264 Z" stroke-width="3.2"/>
+    <!-- spine -->
+    <path d="M175.5 128 L175.5 264" stroke-width="3.2"/>
+    <!-- text lines left -->
+    <g class="docs-hex-lines" stroke-width="2.2" opacity="0.92">
+      <path d="M112 168 H158"/>
+      <path d="M108 186 H162"/>
+      <path d="M112 204 H156"/>
+      <path d="M116 222 H152"/>
+      <path d="M120 240 H148"/>
+    </g>
+    <!-- text lines right -->
+    <g class="docs-hex-lines docs-hex-lines--right" stroke-width="2.2" opacity="0.92">
+      <path d="M193 168 H239"/>
+      <path d="M189 186 H243"/>
+      <path d="M195 204 H239"/>
+      <path d="M199 222 H235"/>
+      <path d="M203 240 H231"/>
+    </g>
+  </g>
+</svg>
