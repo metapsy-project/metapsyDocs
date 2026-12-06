@@ -432,6 +432,11 @@ html:not(.theme-dark) body.page-home a.dnav-partner:hover img {
   align-self: center;
 }
 
+/* homepage already has the hero search field — hide the nav search icon */
+body.page-home #dnav-search-open {
+  display: none !important;
+}
+
 /* the theme tip names the mode that is on now */
 .dnav-mode-dark,
 html.theme-dark .dnav-mode-light { display: none; }

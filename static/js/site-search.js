@@ -122,10 +122,10 @@
       });
     }
 
+    bindAutocomplete($("#search"));
     bindAutocomplete($("#dnav-search-input"));
-    // Hero field: no separate autocomplete — focus/click opens the popup instead.
-    var hero = document.getElementById("search");
 
+    var hero = document.getElementById("search");
     var pop = document.getElementById("dnav-search");
     var openBtn = document.getElementById("dnav-search-open");
     var input = document.getElementById("dnav-search-input");
@@ -183,7 +183,6 @@
       document.body.classList.remove("dnav-search-open");
       openBtn.setAttribute("aria-expanded", "false");
       input.value = "";
-      if (hero) hero.value = "";
       if (lastFocus && lastFocus.focus && lastFocus !== input && lastFocus !== hero) {
         lastFocus.focus();
       }
@@ -229,19 +228,6 @@
       });
     });
 
-    // Homepage hero search: open the same overlay and keep it while typing.
-    if (hero) {
-      function openFromHero(e) {
-        if (e) e.preventDefault();
-        openSearch({ seed: hero.value || "", select: !hero.value });
-      }
-      hero.addEventListener("focus", openFromHero);
-      hero.addEventListener("click", openFromHero);
-      hero.setAttribute("readonly", "readonly");
-      hero.setAttribute("aria-haspopup", "dialog");
-      hero.setAttribute("aria-controls", "dnav-search");
-    }
-
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && isOpen()) {
         e.preventDefault();
@@ -258,7 +244,12 @@
         return;
       }
       e.preventDefault();
-      openSearch({ select: true });
+      // Homepage: "/" focuses the hero field; elsewhere open the popup.
+      if (hero && document.body.classList.contains("page-home")) {
+        hero.focus();
+      } else {
+        openSearch({ select: true });
+      }
     });
 
     window.metapsyOpenSearch = openSearch;
