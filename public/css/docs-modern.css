@@ -59,159 +59,281 @@ body.page-home .dnav-header {
   }
 }
 
-/* light mode home: one light surface for bar + Topics panel (the dark mega
-   menu was built for the solid dark docs bar and reads oddly over the hero) */
-html:not(.theme-dark) body.page-home .dnav {
+/* light mode: white bar + light Topics panel on every page (home still
+   overlays the hero; other pages get a solid white header) */
+html:not(.theme-dark) .dnav-header {
+  background: #fff;
+  border-bottom: 1px solid var(--hr-color, rgba(0, 0, 0, 0.08));
+}
+
+/* docs pages: solid white; the moving colour sits in .dnav-blobs below.
+   Do not set overflow here — it clips the Topics panel. */
+html:not(.theme-dark) body:not(.page-home) .dnav-header {
+  background: #fff;
+}
+
+html:not(.theme-dark) body.page-home .dnav-header {
+  background: transparent;
+  border-bottom: 0;
+}
+
+html:not(.theme-dark) .dnav {
   color: rgba(34, 45, 50, 0.62);
 }
 
-html:not(.theme-dark) body.page-home .dnav .dnav-brand {
+html:not(.theme-dark) .dnav .dnav-brand {
   color: var(--dn-dark) !important;
 }
 
-html:not(.theme-dark) body.page-home .dnav-logo {
+html:not(.theme-dark) .dnav-logo {
   color: var(--dn-dark);
 }
 
-html:not(.theme-dark) body.page-home .dnav-brand-sub {
+html:not(.theme-dark) .dnav-brand-sub {
   border-left-color: rgba(34, 45, 50, 0.18);
   color: rgba(34, 45, 50, 0.5);
 }
 
-html:not(.theme-dark) body.page-home .dnav-brand:hover .dnav-brand-sub {
+html:not(.theme-dark) .dnav-brand:hover .dnav-brand-sub {
   color: rgba(34, 45, 50, 0.78);
 }
 
-html:not(.theme-dark) body.page-home .dnav .dnav-link,
-html:not(.theme-dark) body.page-home .dnav .dnav-link:hover,
-html:not(.theme-dark) body.page-home .dnav .dnav-link:focus {
+html:not(.theme-dark) .dnav .dnav-link,
+html:not(.theme-dark) .dnav .dnav-link:hover,
+html:not(.theme-dark) .dnav .dnav-link:focus {
   color: rgba(34, 45, 50, 0.62) !important;
   transition: color 0.2s var(--dn-ease), background-color 0.2s var(--dn-ease);
 }
 
-html:not(.theme-dark) body.page-home .dnav .dnav-link:hover,
-html:not(.theme-dark) body.page-home .dnav .dnav-item.is-open > .dnav-link,
-html:not(.theme-dark) body.page-home .dnav-dropdown:hover > .dnav-link {
+html:not(.theme-dark) .dnav .dnav-link:hover,
+html:not(.theme-dark) .dnav .dnav-item.is-open > .dnav-link,
+html:not(.theme-dark) .dnav-dropdown:hover > .dnav-link {
   color: var(--dn-dark) !important;
-  background-color: rgba(3, 114, 183, 0.08) !important;
+  background-color: transparent !important;
 }
 
 /* include #mode-switch-inner / #theme-icon so the ID rule doesn’t keep --dn-ink white */
-html:not(.theme-dark) body.page-home .dnav .dnav-action,
-html:not(.theme-dark) body.page-home .dnav .dnav-action:hover,
-html:not(.theme-dark) body.page-home .dnav .dnav-action:focus,
-html:not(.theme-dark) body.page-home .dnav #mode-switch-inner.dnav-action,
-html:not(.theme-dark) body.page-home .dnav #theme-icon {
+html:not(.theme-dark) .dnav .dnav-action,
+html:not(.theme-dark) .dnav .dnav-action:hover,
+html:not(.theme-dark) .dnav .dnav-action:focus,
+html:not(.theme-dark) .dnav #mode-switch-inner.dnav-action,
+html:not(.theme-dark) .dnav #theme-icon {
   color: rgba(34, 45, 50, 0.62) !important;
 }
 
-html:not(.theme-dark) body.page-home .dnav .dnav-action:hover,
-html:not(.theme-dark) body.page-home .dnav .dnav-action:focus-visible,
-html:not(.theme-dark) body.page-home .dnav #mode-switch-inner.dnav-action:hover,
-html:not(.theme-dark) body.page-home .dnav #mode-switch-inner.dnav-action:focus-visible {
+html:not(.theme-dark) .dnav .dnav-action:hover,
+html:not(.theme-dark) .dnav .dnav-action:focus-visible,
+html:not(.theme-dark) .dnav #mode-switch-inner.dnav-action:hover,
+html:not(.theme-dark) .dnav #mode-switch-inner.dnav-action:focus-visible {
   color: var(--dn-dark) !important;
   background-color: rgba(3, 114, 183, 0.08) !important;
 }
 
-html:not(.theme-dark) body.page-home .dnav #mode-switch-inner:hover #theme-icon,
-html:not(.theme-dark) body.page-home .dnav #mode-switch-inner:focus-visible #theme-icon {
+html:not(.theme-dark) .dnav #mode-switch-inner:hover #theme-icon,
+html:not(.theme-dark) .dnav #mode-switch-inner:focus-visible #theme-icon {
   color: var(--dn-dark) !important;
 }
 
-html:not(.theme-dark) body.page-home .dnav .dnav-toggler,
-html:not(.theme-dark) body.page-home .dnav .dnav-toggler:hover {
+html:not(.theme-dark) .dnav .dnav-toggler,
+html:not(.theme-dark) .dnav .dnav-toggler:hover {
   color: var(--dn-dark);
 }
 
-html:not(.theme-dark) body.page-home .dnav-burger > span {
+html:not(.theme-dark) .dnav-burger > span {
   background-color: var(--dn-dark);
 }
 
 /* light Topics panel */
-html:not(.theme-dark) body.page-home .dnav-menu {
+html:not(.theme-dark) .dnav-menu {
   color: var(--dn-dark);
 }
 
-html:not(.theme-dark) body.page-home .dnav-menu-inner {
+html:not(.theme-dark) .dnav-menu-inner {
   background-color: #fff;
-  border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.1));
+  border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.08));
   border-radius: 0;
   box-shadow: 0 1rem 2.5rem -0.75rem rgba(34, 45, 50, 0.18);
-  /* small gap under the pill so the panel doesn't feel glued to white text */
-  margin-top: 0.35rem;
 }
 
-html:not(.theme-dark) body.page-home .dnav .dnav-feature {
+html:not(.theme-dark) .dnav .dnav-feature {
   background-color: transparent;
   border-right-color: var(--hr-color, rgba(0, 0, 0, 0.08));
   border-bottom-color: var(--hr-color, rgba(0, 0, 0, 0.08));
   color: var(--dn-dark) !important;
 }
 
-html:not(.theme-dark) body.page-home .dnav .dnav-feature:hover,
-html:not(.theme-dark) body.page-home .dnav .dnav-feature:focus {
+html:not(.theme-dark) .dnav .dnav-feature:hover,
+html:not(.theme-dark) .dnav .dnav-feature:focus {
   background-color: rgba(3, 114, 183, 0.06);
 }
 
-html:not(.theme-dark) body.page-home .dnav-feature-title {
+html:not(.theme-dark) .dnav-feature-title {
   color: var(--dn-dark);
 }
 
-html:not(.theme-dark) body.page-home .dnav-feature-sub {
+html:not(.theme-dark) .dnav-feature-sub {
   color: rgba(34, 45, 50, 0.55);
 }
 
 /* same neutral icon tiles as dark mode (no teal→blue gradient) */
-html:not(.theme-dark) body.page-home .dnav-feature-icon {
+html:not(.theme-dark) .dnav-feature-icon {
   background-image: none;
   background-color: rgba(34, 45, 50, 0.06);
   box-shadow: inset 0 0 0 1px rgba(34, 45, 50, 0.1);
   color: var(--dn-dark);
 }
 
-html:not(.theme-dark) body.page-home .dnav-feature-icon i {
+html:not(.theme-dark) .dnav-feature-icon i {
   color: var(--dn-dark) !important;
 }
 
-html:not(.theme-dark) body.page-home .dnav-feature-icon .r-logo {
+html:not(.theme-dark) .dnav-feature-icon .r-logo {
   fill: var(--dn-dark);
 }
 
-html:not(.theme-dark) body.page-home .dnav-feature:hover .dnav-feature-icon {
+html:not(.theme-dark) .dnav-feature:hover .dnav-feature-icon {
   background-color: rgba(34, 45, 50, 0.1);
   box-shadow: inset 0 0 0 1px rgba(34, 45, 50, 0.14);
 }
 
-html:not(.theme-dark) body.page-home .dnav .dnav-foot {
+html:not(.theme-dark) .dnav .dnav-foot {
   background-color: rgba(3, 114, 183, 0.04);
   border-top: 1px solid var(--hr-color, rgba(0, 0, 0, 0.08));
   color: var(--dn-dark) !important;
 }
 
-html:not(.theme-dark) body.page-home .dnav .dnav-foot:hover,
-html:not(.theme-dark) body.page-home .dnav .dnav-foot:focus {
+html:not(.theme-dark) .dnav .dnav-foot:hover,
+html:not(.theme-dark) .dnav .dnav-foot:focus {
   background-color: rgba(3, 114, 183, 0.1);
 }
 
 @media (max-width: 767.98px) {
-  html:not(.theme-dark) body.page-home .dnav {
+  html:not(.theme-dark) .dnav {
     background: rgba(255, 255, 255, 0.92);
     box-shadow: 0 0.5rem 1.4rem -0.5rem rgba(0, 0, 0, 0.18);
     border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.08));
   }
 
-  html:not(.theme-dark) body.page-home .dnav-header.is-scrolled .dnav {
+  html:not(.theme-dark) .dnav-header.is-scrolled .dnav {
     background: rgba(255, 255, 255, 0.96);
   }
 
   /* mobile menu is inline in the island — no floating dark panel look */
-  html:not(.theme-dark) body.page-home .dnav-menu-inner {
-    margin-top: 0;
+  html:not(.theme-dark) .dnav-menu-inner {
     border: 0;
     border-radius: 0;
     box-shadow: none;
     background: transparent;
   }
+
+  html:not(.theme-dark) body:not(.page-home) .dnav {
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  /* clip blobs to the island without clipping the open menu */
+  body:not(.page-home) .dnav-blobs {
+    border-radius: inherit;
+  }
+}
+
+/* Soft colour blobs in the docs bar (light + dark). Paint once, then only
+   move with transform so the GPU compositor owns the animation — no JS,
+   no canvas, and no background-position repaints. Hidden on the home page
+   (the hero already carries this colour). */
+.dnav-blobs {
+  display: none;
+}
+
+body:not(.page-home) .dnav-blobs {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dnav-blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+/* left blue — low, slightly off the left edge */
+.dnav-blob--1 {
+  width: 26rem;
+  height: 18rem;
+  left: -2%;
+  top: 88%;
+  margin: -9rem 0 0 -13rem;
+  background: radial-gradient(closest-side, rgba(3, 114, 183, 0.34), transparent);
+  animation: dnav-blob-drift-1 12s ease-in-out infinite alternate;
+}
+
+/* right teal */
+.dnav-blob--2 {
+  width: 32rem;
+  height: 22rem;
+  left: 92%;
+  top: 15%;
+  margin: -11rem 0 0 -16rem;
+  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.26), transparent);
+  animation: dnav-blob-drift-2 14s ease-in-out infinite alternate;
+}
+
+/* centre blue — mostly below the bar, only the top shows */
+.dnav-blob--3 {
+  width: 40rem;
+  height: 16rem;
+  left: 52%;
+  top: 128%;
+  margin: -8rem 0 0 -20rem;
+  background: radial-gradient(closest-side, rgba(40, 146, 196, 0.28), rgba(40, 146, 196, 0.08) 55%, transparent);
+  animation: dnav-blob-drift-3 16s ease-in-out infinite alternate;
+}
+
+/* dark bar: same positions, kept soft so they don't compete with the nav */
+html.theme-dark .dnav-blob--1 {
+  background: radial-gradient(closest-side, rgba(3, 114, 183, 0.16), transparent);
+}
+
+html.theme-dark .dnav-blob--2 {
+  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.12), transparent);
+}
+
+html.theme-dark .dnav-blob--3 {
+  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.1), rgba(3, 114, 183, 0.04) 55%, transparent);
+}
+
+@keyframes dnav-blob-drift-1 {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(1.15rem, -0.55rem, 0); }
+}
+
+@keyframes dnav-blob-drift-2 {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-1.35rem, 0.65rem, 0); }
+}
+
+@keyframes dnav-blob-drift-3 {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(1rem, -0.45rem, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dnav-blob {
+    animation: none !important;
+  }
+}
+
+/* keep brand / links / actions above the blobs */
+.dnav-beam,
+.dnav-bar {
+  position: relative;
+  z-index: 1;
 }
 
 /* ---------- Bar ----------------------------------------------------------- */
@@ -430,6 +552,11 @@ html:not(.theme-dark) body.page-home a.dnav-partner:hover img {
   gap: 0.45rem; /* even space between search / home / GitHub / theme */
   margin-left: 0.5rem;
   align-self: center;
+}
+
+/* homepage already has the hero search field — hide the nav search icon */
+body.page-home #dnav-search-open {
+  display: none !important;
 }
 
 /* the theme tip names the mode that is on now */
@@ -1209,6 +1336,17 @@ html.theme-dark .dnav-feature-icon .r-logo {
     overscroll-behavior: contain;
   }
 
+  /* dark mode: no drop shadow on the floating island / its controls */
+  html.theme-dark .dnav,
+  html.theme-dark .dnav-header.is-scrolled .dnav {
+    box-shadow: none;
+  }
+
+  /* open: don't let overflow+radius clip the action row in the corners */
+  .dnav.is-menu-open {
+    overflow: visible;
+  }
+
   .dnav-header.is-scrolled .dnav {
     /* Solid fill avoids backdrop-filter scroll jank on mobile */
     background: rgba(34, 45, 50, 0.94);
@@ -1220,6 +1358,11 @@ html.theme-dark .dnav-feature-icon .r-logo {
     min-height: 3.25rem;
     padding: 0 0.4rem 0 0.9rem;
     gap: 0;
+  }
+
+  .dnav.is-menu-open .dnav-bar {
+    /* inset from the 1rem radius so actions aren't cropped in the corners */
+    padding: 0 0.75rem 0.85rem 0.9rem;
   }
 
   /* the top row is the full bar height, so logo and burger sit in its middle */
@@ -1245,11 +1388,16 @@ html.theme-dark .dnav-feature-icon .r-logo {
 
   .dnav-collapse > * {
     min-height: 0;
-    overflow: hidden;
+    overflow: hidden; /* needed for the 0fr→1fr open/close animation */
   }
 
   .dnav.is-menu-open .dnav-collapse {
     grid-template-rows: 1fr;
+  }
+
+  /* once open, don't clip the action row under the island's rounded corners */
+  .dnav.is-menu-open .dnav-collapse > * {
+    overflow: visible;
   }
 
   /* closed panels are hidden from keyboard and screen readers too */
@@ -1278,6 +1426,11 @@ html.theme-dark .dnav-feature-icon .r-logo {
     display: block;
   }
 
+  /* mobile menu is the topic list — no need for a "Topics" parent toggle */
+  .dnav-drop-toggle {
+    display: none !important;
+  }
+
   .dnav .dnav-link,
   .dnav .dnav-link:hover,
   .dnav .dnav-link:focus {
@@ -1288,16 +1441,13 @@ html.theme-dark .dnav-feature-icon .r-logo {
     color: rgba(255, 255, 255, 0.85) !important;
   }
 
-  .dnav-drop-toggle .dnav-chev {
-    margin-left: auto;
-  }
-
   .dnav-menu,
+  .dnav.is-menu-open .dnav-menu,
   .dnav-item.is-open > .dnav-menu {
     position: static;
     min-width: 0;
     display: grid;
-    grid-template-rows: 0fr;
+    grid-template-rows: 1fr; /* always expanded; toggle is hidden */
     background: transparent;
     border: 0;
     box-shadow: none;
@@ -1305,7 +1455,7 @@ html.theme-dark .dnav-feature-icon .r-logo {
     visibility: visible;
     pointer-events: auto;
     transform: none;
-    transition: grid-template-rows 0.3s var(--dn-ease);
+    transition: none;
   }
 
   .dnav-menu > * {
@@ -1313,8 +1463,10 @@ html.theme-dark .dnav-feature-icon .r-logo {
     overflow: hidden;
   }
 
-  .dnav-item.is-open > .dnav-menu {
-    grid-template-rows: 1fr;
+  .dnav.is-menu-open .dnav-menu > *,
+  .dnav-item.is-open > .dnav-menu > * {
+    visibility: visible;
+    transition: none;
   }
 
   .dnav-menu-inner,
@@ -1361,17 +1513,23 @@ html.theme-dark .dnav-feature-icon .r-logo {
 
   .dnav-actions {
     flex-wrap: wrap;
+    justify-content: flex-start; /* desktop packs end — that pins into the radius */
     margin: 0;
-    padding: 0.35rem 0 0.6rem;
+    padding: 0.5rem 0 0.15rem;
     border-left: 0;
     border-top: 1px solid var(--dn-line);
-    gap: 0.35rem;
+    gap: 0.35rem 0.5rem;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
-  /* on mobile: tip becomes an inline label (no floating tooltip) */
+  /* on mobile: tip becomes an inline label (no floating tooltip).
+     Include #mode-switch-inner so the ID rule's fixed 2.25rem width
+     doesn't win and clip "Light mode" / the island edge. */
   .dnav .dnav-action,
   .dnav .dnav-action:hover,
-  .dnav .dnav-action:focus {
+  .dnav .dnav-action:focus,
+  .dnav #mode-switch-inner.dnav-action {
     position: static;
     width: auto;
     height: auto;
@@ -1380,6 +1538,14 @@ html.theme-dark .dnav-feature-icon .r-logo {
     z-index: auto;
     gap: 0.15rem;
     padding-right: 0.45rem !important;
+    box-shadow: none;
+  }
+
+  html.theme-dark .dnav .dnav-action,
+  html.theme-dark .dnav .dnav-action:hover,
+  html.theme-dark .dnav .dnav-action:focus,
+  html.theme-dark .dnav #mode-switch-inner.dnav-action {
+    box-shadow: none;
   }
 
   .dnav-action-ico {
@@ -1408,6 +1574,15 @@ html.theme-dark .dnav-feature-icon .r-logo {
   .dnav-action-tip::before,
   .dnav-action-tip::after {
     content: none;
+  }
+
+  /* theme: icon only — aria-label already names light/dark */
+  .dnav #mode-switch-inner .dnav-action-tip {
+    display: none;
+  }
+
+  .dnav #mode-switch-inner.dnav-action {
+    padding-right: 0 !important;
   }
 }
 
@@ -1456,15 +1631,18 @@ html.theme-dark .dhero {
 }
 
 /* light theme: softer glows on the pale band */
+html:not(.theme-dark) .dhome-band .hero-fx__glow--1,
 html:not(.theme-dark) .dhero .hero-fx__glow--1 {
   background: radial-gradient(closest-side, rgba(94, 186, 189, 0.16), transparent);
 }
 
+html:not(.theme-dark) .dhome-band .hero-fx__glow--2,
 html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   background: radial-gradient(closest-side, rgba(3, 114, 183, 0.1), transparent);
 }
 
 /* the text flow is the motion here; the glows only give the colour */
+.dhome-band .hero-fx__glow,
 .dhero .hero-fx__glow {
   animation: none;
 }
@@ -1475,18 +1653,23 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  /* fade under the overlay navbar so lanes don't fight the brand / links */
+  /* fade under the navbar; also dissolve at the bottom so hero→topics
+     doesn’t read as a hard texture cut */
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
     transparent 3.5rem,
-    #000 calc(var(--dn-bar-h) + 10px + 1.5rem)
+    #000 calc(var(--dn-bar-h) + 6px + 1.25rem),
+    #000 calc(100% - 3.5rem),
+    transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
     transparent 3.5rem,
-    #000 calc(var(--dn-bar-h) + 10px + 1.5rem)
+    #000 calc(var(--dn-bar-h) + 6px + 1.25rem),
+    #000 calc(100% - 3.5rem),
+    transparent 100%
   );
 }
 
@@ -1501,6 +1684,7 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   text-align: center;
   width: 100%;
   gap: 2.25rem;
+  padding: 1rem 0 1.5rem;
 }
 
 
@@ -1510,7 +1694,7 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.5px;
-  color: #0372b7 !important; /* metapsy blue (white in dark mode) */
+  color: #111 !important; /* black on the light start page (white in dark mode) */
   user-select: none;
   justify-content: center;
 }
@@ -1519,7 +1703,7 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   .dhero .dhero-title { font-size: 2.4rem; }
 }
 
-/* desktop: subtitle tucked under the title; search sits at the bottom of the 30rem hero */
+/* desktop: subtitle tucked under the title; search near the bottom of the hero */
 @media (min-width: 768px) {
   .dhero { padding-top: calc(var(--dn-bar-h) + 10px); }
   .dhero .dhero-title { margin-bottom: 0.35rem; }
@@ -1540,32 +1724,65 @@ html.theme-dark .dhero .dhero-title {
 }
 
 /* Documentation sticker beside the title (partials/docs-hexagon.html).
-   Wider screens: it spans title and subtitle; phones: the title's one or two
-   rows, with the subtitle full width below. Its height (--dhero-tile) is set
-   by the script in partials/banner.html. Drawn like the R package stickers
-   on metapsy.org/r-package; only transform and opacity animate. */
+   Columns shrink to content so the hex sits tight against the title.
+   Wider screens: hex spans title + subtitle. Height (--dhero-tile) is set
+   by the script in partials/banner.html. */
 .dhero-head {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto auto;
   grid-template-areas:
     "hex title"
     "hex lead";
-  column-gap: 1.1rem;
+  column-gap: 0.65rem;
   align-items: start;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .dhero-head .dhero-title-icon { grid-area: hex; align-self: center; }
-.dhero-head .dhero-title { grid-area: title; }
-.dhero-head .dhero-lead { grid-area: lead; }
+.dhero-head .dhero-title {
+  grid-area: title;
+  text-align: left;
+  justify-content: flex-start;
+}
+.dhero-head .dhero-lead {
+  grid-area: lead;
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
 
 @media (max-width: 767.98px) {
+  /* stacked: icon → title → subtitle, all centered */
   .dhero-head {
-    grid-template-areas:
-      "hex title"
-      "lead lead";
-    column-gap: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    gap: 0.7rem;
   }
-  .dhero-head .dhero-title-icon { align-self: start; }
+  .dhero-head .dhero-title-icon {
+    order: 1;
+    height: 4.75rem; /* fixed; don't match the title block */
+  }
+  .dhero-head .dhero-title {
+    order: 2;
+    margin: 0;
+    max-width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .dhero-head .dhero-lead {
+    order: 3;
+    flex: none;
+    width: 100%;
+    text-align: center;
+    margin: 0;
+  }
 }
 
 .dhero-title-icon {
@@ -1676,11 +1893,11 @@ html.theme-dark .dhero .dhero-lead {
   width: 100%;
   height: var(--dhero-search-h);
   padding: 0 3.25rem 0 3rem;
-  /* flat and square; !important beats theme .ui-autocomplete-input bottom rule */
-  border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.1)) !important;
-  border-bottom: 1px solid var(--hr-color, rgba(0, 0, 0, 0.1)) !important;
+  /* soft hairline — avoid reading as a page section divider */
+  border: 1px solid rgba(49, 63, 69, 0.1) !important;
+  border-bottom: 1px solid rgba(49, 63, 69, 0.1) !important;
   border-radius: 0;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.72);
   color: #24323a;
   font-size: 0.95rem;
   box-shadow: none !important;
@@ -1823,8 +2040,17 @@ body.page-home .ui-menu-item a.ui-state-active {
 
 @media (max-width: 767.98px) {
   .dhero {
-    min-height: 30rem;
-    padding: 4.25rem 0 0;
+    min-height: 28rem;
+    /* clear the floating island, then tall hero stripe */
+    padding: 5.5rem 0 1.5rem;
+  }
+  .dhero-inner {
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0 2rem;
+  }
+  .dhero .dhero-title {
+    margin-bottom: 0;
   }
   .dhero .dhero-lead {
     font-size: 0.95rem !important;
@@ -1833,51 +2059,148 @@ body.page-home .ui-menu-item a.ui-state-active {
 
 /* ---------- Homepage topic cards ---------------------------------------- */
 
-/* one continuous surface: hero + topics share the body fill (no grey seam) */
+/* home band: hero + topics on one surface (glow covers the whole band) */
 body.page-home {
-  background: #fff;
+  background: var(--body-color, #f9f9f9);
 }
 
-html.theme-dark body.page-home {
-  background: var(--dn-dark);
+.dhome-band {
+  position: relative;
+  /* same pale-blue wash through hero AND topics — no hard colour break */
+  background:
+    radial-gradient(ellipse 90% 50% at 85% -8%, rgba(94, 186, 189, 0.18), transparent 58%),
+    radial-gradient(ellipse 80% 55% at 12% 38%, rgba(3, 114, 183, 0.1), transparent 55%),
+    #fff;
+  border: 0;
+  overflow: hidden; /* clip glow to the band, not the footer */
 }
 
-body.page-home > section.section {
-  padding-top: 0;
-  border-top: 0 !important;
+html.theme-dark .dhome-band {
+  background:
+    radial-gradient(ellipse 90% 50% at 85% -8%, rgba(94, 186, 189, 0.12), transparent 58%),
+    radial-gradient(ellipse 80% 55% at 12% 38%, rgba(3, 114, 183, 0.1), transparent 55%),
+    var(--dn-dark);
+}
+
+.dhome-band > .hero-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* glow--2 was at top:110% of the short hero; on the tall band that
+   drops it below the fold. Pin it to the hero→topics join instead. */
+.dhome-band > .hero-fx .hero-fx__glow--2 {
+  top: 22rem; /* ~ tall hero min-height region */
+}
+
+.dhome-band .dhero,
+.dhome-band > section.section {
+  position: relative;
+  z-index: 1;
   background: transparent;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
 }
 
+.dhome-band > section.section {
+  padding-top: 0;
+}
+
+/* cards: title, a short rule that draws across on hover, subtitle */
 body.page-home a.topic-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  text-align: left;
+  padding: 1.35rem 1.4rem 2.6rem; /* room for the hover arrow */
+  overflow: hidden;
   box-shadow: none !important;
   border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.12));
   border-radius: 0;
   text-decoration: none;
   /* beat global `a { color: var(--bs-primary) !important }` so hover never goes blue */
   color: var(--text-color-dark, #242738) !important;
-  transition: transform 0.28s var(--dn-ease), background-color 0.28s var(--dn-ease);
+  background: #fff !important;
+  transition: transform 0.28s var(--dn-ease), border-color 0.28s var(--dn-ease);
+}
+
+body.page-home a.topic-card .topic-card-title {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+/* short rule under the title; it draws out to the right on hover */
+body.page-home a.topic-card .topic-card-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1.75rem;
+  height: 1px;
+  background: var(--hr-color, rgba(0, 0, 0, 0.1));
+  transition: width 0.4s var(--dn-ease), background-color 0.28s var(--dn-ease);
 }
 
 body.page-home a.topic-card h3 {
-  font-size: 1.25rem;
+  margin: 0 !important;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--text-color-dark, #242738) !important;
 }
 
-body.page-home a.topic-card p {
-  font-size: 0.95rem !important;
-  line-height: 1.45;
+body.page-home a.topic-card .topic-card-sub {
+  margin: 0;
+  font-size: 0.9rem !important;
+  line-height: 1.5;
   color: var(--text-color, #636363) !important;
+}
+
+/* arrow waits left of the corner, then slides into bottom-right */
+body.page-home a.topic-card .topic-card-arrow {
+  position: absolute;
+  right: 1.15rem;
+  bottom: 1rem;
+  width: 1rem;
+  height: 1rem;
+  color: rgba(34, 45, 50, 0.38);
+  opacity: 0;
+  transform: translateX(-1.6rem);
+  transition: transform 0.4s var(--dn-ease), opacity 0.4s var(--dn-ease);
+  pointer-events: none;
+}
+
+body.page-home a.topic-card:hover .topic-card-arrow,
+body.page-home a.topic-card:focus .topic-card-arrow {
+  opacity: 1;
+  transform: none;
 }
 
 body.page-home a.topic-card:hover,
 body.page-home a.topic-card:focus {
   box-shadow: none !important;
-  border-color: var(--hr-color, rgba(0, 0, 0, 0.12));
-  transform: translateY(-3px);
-  /* barely-there mute vs pure white */
-  background-color: #f7f7f7 !important;
+  border-color: var(--hr-color, rgba(0, 0, 0, 0.2));
+  transform: translateY(-2px);
+  background-color: #fff !important;
   text-decoration: none;
   color: var(--text-color-dark, #242738) !important;
+}
+
+body.page-home a.topic-card:hover .topic-card-title::after,
+body.page-home a.topic-card:focus .topic-card-title::after {
+  width: 100%;
+}
+
+html:not(.theme-dark) body.page-home a.topic-card:hover .topic-card-title::after,
+html:not(.theme-dark) body.page-home a.topic-card:focus .topic-card-title::after {
+  background-color: color-mix(in srgb, var(--bs-primary) 78%, transparent);
 }
 
 body.page-home a.topic-card:hover h3,
@@ -1885,37 +2208,15 @@ body.page-home a.topic-card:focus h3 {
   color: var(--text-color-dark, #242738) !important;
 }
 
-body.page-home a.topic-card:hover p,
-body.page-home a.topic-card:focus p {
+body.page-home a.topic-card:hover .topic-card-sub,
+body.page-home a.topic-card:focus .topic-card-sub {
   color: var(--text-color, #636363) !important;
 }
 
-body.page-home a.topic-card .icon {
-  font-size: 2rem;
-  transition: transform 0.28s var(--dn-ease);
-}
-
-/* .text-primary in this theme = --primary-color (charcoal in light, teal in dark)
-   — not --bs-primary blue */
-body.page-home a.topic-card .icon,
-body.page-home a.topic-card .icon i,
-body.page-home a.topic-card:hover .icon,
-body.page-home a.topic-card:focus .icon,
-body.page-home a.topic-card:hover .icon i,
-body.page-home a.topic-card:focus .icon i {
-  color: var(--primary-color, #313f45) !important;
-}
-
-body.page-home a.topic-card:hover .icon,
-body.page-home a.topic-card:focus .icon {
-  transform: scale(1.06);
-}
-
-/* dark home: cards use the same charcoal as the header/hero (--dn-dark),
-   sitting on the slightly lighter body (#313f45) so they feel continuous */
 html.theme-dark body.page-home a.topic-card {
+  --topic-edge: rgba(255, 255, 255, 0.1);
   background-color: var(--dn-dark) !important;
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--topic-edge);
   color: var(--text-color-dark, #f8f9fa) !important;
 }
 
@@ -1923,15 +2224,34 @@ html.theme-dark body.page-home a.topic-card h3 {
   color: var(--text-color-dark, #f8f9fa) !important;
 }
 
-html.theme-dark body.page-home a.topic-card p {
+html.theme-dark body.page-home a.topic-card .topic-card-title::after,
+html.theme-dark body.page-home a.topic-card:hover .topic-card-title::after,
+html.theme-dark body.page-home a.topic-card:focus .topic-card-title::after {
+  background-color: var(--topic-edge);
+}
+
+html.theme-dark body.page-home a.topic-card .topic-card-sub {
   color: rgba(255, 255, 255, 0.55) !important;
+}
+
+html.theme-dark body.page-home a.topic-card .topic-card-arrow {
+  color: rgba(255, 255, 255, 0.4);
 }
 
 html.theme-dark body.page-home a.topic-card:hover,
 html.theme-dark body.page-home a.topic-card:focus {
-  border-color: rgba(255, 255, 255, 0.12);
-  background-color: #283238 !important;
+  --topic-edge: rgba(255, 255, 255, 0.18);
+  border-color: var(--topic-edge);
+  background-color: var(--dn-dark) !important;
   color: var(--text-color-dark, #f8f9fa) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.page-home a.topic-card,
+  body.page-home a.topic-card .topic-card-title::after,
+  body.page-home a.topic-card .topic-card-arrow {
+    transition: none;
+  }
 }
 
 /* R logo sized like the icon font */
@@ -1939,8 +2259,8 @@ body.page-home svg.icon.r-logo,
 svg.icon.r-logo {
   width: 2rem;
   height: 2rem;
-  margin-left: auto;
-  margin-right: auto;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 /* ---------- Dark mode links ----------------------------------------------- */
@@ -1956,4 +2276,109 @@ html.theme-dark div#content a:hover,
 html.theme-dark div#content a:focus,
 html.theme-dark .breadcrumb-bar .breadcrumb-item a {
   color: #9ecce0 !important;
+}
+
+/* Keep the breadcrumb dropdown above the page content. */
+.breadcrumb-bar {
+  position: relative;
+  z-index: 1010;
+}
+
+/* ---------- Breadcrumb: sibling-page switcher on the last crumb ---------- */
+
+.crumb-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.crumb-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s var(--dn-ease);
+}
+
+.crumb-switch__btn:hover,
+.crumb-switch__btn:focus-visible,
+.crumb-switch.is-open .crumb-switch__btn {
+  opacity: 1;
+  background-color: transparent !important; /* override costum.css's global button hover */
+  border-color: var(--hr-color, rgba(0, 0, 0, 0.1));
+}
+
+.crumb-switch__menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 1015;
+  min-width: 16rem;
+  max-width: min(26rem, calc(100vw - 1.5rem));
+  max-height: min(60vh, 28rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.3rem 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.1));
+  border-radius: 0;
+  box-shadow: 0 10px 28px rgba(20, 27, 30, 0.14);
+}
+
+.crumb-switch__menu[hidden] { display: none; }
+
+.breadcrumb-bar .crumb-switch__menu a {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  color: var(--text-color, #222d32) !important;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.breadcrumb-bar .crumb-switch__menu a:hover,
+.breadcrumb-bar .crumb-switch__menu a:focus {
+  background-color: rgba(0, 0, 0, 0.04);
+  text-decoration: none;
+}
+
+.breadcrumb-bar .crumb-switch__menu a.is-current {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--primary-color, #0372b7);
+}
+
+@media (max-width: 767.98px) {
+  /* last crumb may sit far right on a wrapped line: anchor the menu right */
+  .crumb-switch__menu {
+    left: auto;
+    right: 0;
+    min-width: 14rem;
+  }
+}
+
+html.theme-dark .crumb-switch__menu {
+  background: #1b2327;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+html.theme-dark .breadcrumb-bar .crumb-switch__menu a {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+html.theme-dark .breadcrumb-bar .crumb-switch__menu a:hover,
+html.theme-dark .breadcrumb-bar .crumb-switch__menu a:focus {
+  background-color: rgba(255, 255, 255, 0.06);
 }

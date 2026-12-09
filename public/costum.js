@@ -89,35 +89,98 @@ var block = document.getElementsByClassName('list-inline');
     update();
 })();
 
-// Left ToC sidebar: databases search – filter links (only on /databases/ pages)
+// Scroll only the sidebar, and account for any part below the viewport.
+function revealCurrentDocPage() {
+    var tree = document.getElementById('docs-tree');
+    var current = tree && tree.querySelector('[aria-current="page"]');
+    if (!current) return;
+    var sidebar = tree.parentElement;
+    if (!sidebar.clientHeight) return;
+
+    var bounds = sidebar.getBoundingClientRect();
+    var row = current.parentElement.getBoundingClientRect();
+    if (!row.height) return;
+
+    // The mobile popover can be scaled while it opens.
+    var scale = bounds.height / sidebar.offsetHeight;
+    var innerTop = bounds.top + sidebar.clientTop * scale;
+    var top = Math.max(innerTop, 0);
+    var bottom = Math.min(innerTop + sidebar.clientHeight * scale, window.innerHeight);
+    if (bottom > top && (row.top < top || row.bottom > bottom)) {
+        sidebar.scrollTop += ((row.top + row.bottom) - (top + bottom)) / (2 * scale);
+    }
+}
+
+// Documentation sidebar: expand the current branch and filter the full tree.
 (function() {
-    var input = document.getElementById('toc-databases-search');
-    var listStyled = document.querySelector('#toc-column .list-styled');
-    if (!input || !listStyled) return;
-    function filterTree() {
-        var q = (input.value || '').trim().toLowerCase();
-        function setVisibility(li) {
-            var link = li.querySelector('a');
-            var text = link ? (link.textContent || '').trim().toLowerCase() : '';
-            var selfMatch = q === '' || text.indexOf(q) !== -1;
-            var childMatch = false;
-            var uls = li.querySelectorAll(':scope > ul');
-            for (var i = 0; i < uls.length; i++) {
-                var children = uls[i].children;
-                for (var j = 0; j < children.length; j++) {
-                    if (children[j].tagName === 'LI' && setVisibility(children[j])) childMatch = true;
-                }
+    var tree = document.getElementById('docs-tree');
+    var input = document.getElementById('docs-tree-filter');
+    var empty = document.getElementById('docs-tree-empty');
+    if (!tree || !input || !empty) return;
+
+    function setExpanded(node, expanded) {
+        if (node.branch.hidden === !expanded) return;
+        node.branch.hidden = !expanded;
+        node.toggle.setAttribute('aria-expanded', String(expanded));
+    }
+
+    function readBranch(list) {
+        return Array.prototype.map.call(list.children, function(item) {
+            var branch = item.querySelector(':scope > .docs-tree__children');
+            var toggle = item.querySelector(':scope > .docs-tree__row > .docs-tree__toggle');
+            var link = item.querySelector(':scope > .docs-tree__row > .docs-tree__link');
+            var node = {
+                item: item,
+                title: link.textContent.trim().toLowerCase(),
+                branch: branch,
+                toggle: toggle,
+                children: branch ? readBranch(branch) : [],
+                expanded: toggle && toggle.dataset.startOpen === 'true'
+            };
+            if (toggle) {
+                toggle.hidden = false;
+                toggle.addEventListener('click', function() {
+                    var expanded = node.branch.hidden;
+                    if (!input.value.trim()) node.expanded = expanded;
+                    setExpanded(node, expanded);
+                });
             }
-            li.style.display = (selfMatch || childMatch) ? '' : 'none';
-            return selfMatch || childMatch;
-        }
-        var topLevel = listStyled.children;
-        for (var k = 0; k < topLevel.length; k++) {
-            if (topLevel[k].tagName === 'LI') setVisibility(topLevel[k]);
-        }
+            return node;
+        });
+    }
+
+    function render(nodes, query, parentMatches) {
+        var any = false;
+        nodes.forEach(function(node) {
+            var matches = parentMatches || node.title.indexOf(query) !== -1;
+            var childMatches = render(node.children, query, matches);
+            var visible = matches || childMatches;
+            if (node.item.hidden === visible) node.item.hidden = !visible;
+            any = any || visible;
+            if (node.toggle) setExpanded(node, query ? childMatches : node.expanded);
+        });
+        return any;
+    }
+
+    var nodes = readBranch(tree);
+    var lastQuery;
+    function filterTree() {
+        var query = input.value.trim().toLowerCase();
+        if (query === lastQuery) return;
+        lastQuery = query;
+        var any = render(nodes, query, false);
+        if (empty.hidden !== any) empty.hidden = any;
     }
     input.addEventListener('input', filterTree);
     input.addEventListener('search', filterTree);
+    input.parentElement.hidden = false;
+    filterTree();
+
+    requestAnimationFrame(revealCurrentDocPage);
+    // Recheck after layout and browser scroll restoration, including Back/Forward.
+    window.addEventListener('pageshow', function() {
+        requestAnimationFrame(revealCurrentDocPage);
+    });
 })();
 
 // Left ToC sidebar: show scrollbar only while scrolling (or on hover, via CSS)
@@ -199,19 +262,48 @@ if (document.readyState === 'loading') {
     initOnThisPage();
 }
 
-// Immersive reader: toggle both sidebars (fixed button bottom-right)
+// Immersive reader: remember the sidebar preference across docs pages
 function initImmersiveReader() {
     var btn = document.getElementById('immersive-reader-btn');
     if (!btn) return;
     var icon = btn.querySelector('i');
-    function updateIcon(active) {
+    var storageKey = 'metapsy-immersive-reader';
+    var active = document.body.classList.contains('immersive-reader-active');
+    function apply() {
+        var wasActive = document.body.classList.contains('immersive-reader-active');
+        document.body.classList.toggle('immersive-reader-active', active);
+        btn.setAttribute('aria-pressed', String(active));
         if (icon) icon.className = active ? 'bi-eye-slash' : 'bi-eye';
+        if (wasActive && !active) revealCurrentDocPage();
     }
+    function restore() {
+        try {
+            active = window.localStorage.getItem(storageKey) === 'true';
+        } catch (_) {
+            // Keep the current layout if browser storage is unavailable.
+        }
+        apply();
+    }
+
+    restore();
     btn.addEventListener('click', function() {
-        document.body.classList.toggle('immersive-reader-active');
-        updateIcon(document.body.classList.contains('immersive-reader-active'));
+        active = !active;
+        try {
+            window.localStorage.setItem(storageKey, String(active));
+        } catch (_) {
+            // The toggle still works for the current page.
+        }
+
+        if (typeof document.startViewTransition === 'function' &&
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.startViewTransition(apply);
+        } else {
+            apply();
+        }
     });
-    updateIcon(document.body.classList.contains('immersive-reader-active'));
+    window.addEventListener('pageshow', function(event) {
+        if (event.persisted) restore();
+    });
 }
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initImmersiveReader);
@@ -233,7 +325,7 @@ function initMobileToc() {
         overlay.classList.remove('active');
         overlay.setAttribute('aria-hidden', 'true');
         if (icon) icon.className = 'bi bi-list';
-        btn.setAttribute('aria-label', 'Open table of contents');
+        btn.setAttribute('aria-label', 'Open documentation navigation');
         btn.setAttribute('aria-expanded', 'false');
     }
     function openToc() {
@@ -241,8 +333,9 @@ function initMobileToc() {
         overlay.classList.add('active');
         overlay.setAttribute('aria-hidden', 'false');
         if (icon) icon.className = 'bi bi-x';
-        btn.setAttribute('aria-label', 'Close table of contents');
+        btn.setAttribute('aria-label', 'Close documentation navigation');
         btn.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(revealCurrentDocPage);
     }
     btn.addEventListener('click', function() {
         if (document.body.classList.contains('mobile-toc-open')) {

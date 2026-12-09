@@ -19,14 +19,16 @@
         <!-- topic-item -->
         {{ range (where (where .Site.Pages "Type" "docs") "Params.exclude_topic" "ne" true) }}
           <div class="col-lg-4 col-sm-6 mb-4">
-            <a href="{{ .Permalink }}" class="topic-card px-4 py-5 bg-white text-center d-block h-100">
-              {{ with .Params.icon }}
-                {{ partial "section-icon.html" (dict "icon" . "class" "icon text-primary d-block mb-4") }}
-              {{ end }}
-              <h3 class="mb-3 mt-0">{{ .Title }}</h3>
+            <a href="{{ .Permalink }}" class="topic-card bg-white d-block h-100">
+              <span class="topic-card-title">
+                <h3>{{ .Title }}</h3>
+              </span>
               {{with .Params.description}}
-                <p class="mb-0">{{. | markdownify}}</p>
+                <p class="topic-card-sub mb-0">{{. | markdownify}}</p>
               {{end}}
+              <svg class="topic-card-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M1.5 8h12M9.5 4 13.5 8 9.5 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </a>
           </div>
         {{ end }}

@@ -1,0 +1,27 @@
+{{- $page := .page -}}
+{{- $current := .current -}}
+{{- $label := or $page.Params.menuTitle $page.LinkTitle $page.Title -}}
+{{- $children := where $page.Pages.ByWeight "Params.hidden" "ne" true -}}
+{{- $isCurrent := eq $page.RelPermalink $current.RelPermalink -}}
+{{- $branchID := printf "docs-branch-%s" (md5 $page.RelPermalink) -}}
+<li class="docs-tree__item">
+  <div class="docs-tree__row">
+    <a class="docs-tree__link" href="{{ $page.RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ $label }}</a>
+    {{ if $children }}
+    <button class="docs-tree__toggle" type="button" aria-label="Subpages of {{ $label }}"
+            aria-controls="{{ $branchID }}" aria-expanded="true"
+            data-start-open="{{ or $isCurrent ($page.IsAncestor $current) }}" hidden>
+      <svg class="docs-tree__chevron" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    {{ end }}
+  </div>
+  {{ if $children }}
+  <ul class="docs-tree__children" id="{{ $branchID }}">
+    {{ range $children }}
+      {{ partial "docs-tree-item.html" (dict "page" . "current" $current) }}
+    {{ end }}
+  </ul>
+  {{ end }}
+</li>

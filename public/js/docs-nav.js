@@ -145,7 +145,7 @@
     header.classList.remove("is-hidden");
   });
 
-  // Mobile island: hide on scroll down, show again on scroll up
+  // Mobile island: hide on scroll down, show on scroll up.
   var lastY = window.pageYOffset;
   var ticking = false;
   function onScroll() {
@@ -166,4 +166,38 @@
     }
   }, { passive: true });
   onScroll();
+})();
+
+// Breadcrumb sibling switcher (layouts/partials/breadcrumb.html): the button
+// next to the current page opens a list of the pages on the same level.
+// Escape or a click elsewhere closes it.
+(function () {
+  var wrap = document.querySelector(".crumb-switch");
+  if (!wrap) return;
+  var btn = wrap.querySelector(".crumb-switch__btn");
+  var menu = wrap.querySelector(".crumb-switch__menu");
+
+  function setOpen(open) {
+    menu.hidden = !open;
+    wrap.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      var cur = menu.querySelector(".is-current");
+      if (cur) cur.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+  document.addEventListener("click", function (e) {
+    if (!wrap.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !menu.hidden) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
 })();

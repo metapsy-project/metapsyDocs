@@ -6,6 +6,12 @@
      floating rounded island with a plain menu. -->
 {{- $ext := `<svg class="dnav-foot-arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>` -}}
 <nav class="dnav" id="dnav" aria-label="Main">
+  <!-- light docs pages: soft colour blobs; CSS-only transform drift -->
+  <div class="dnav-blobs" aria-hidden="true">
+    <span class="dnav-blob dnav-blob--1"></span>
+    <span class="dnav-blob dnav-blob--2"></span>
+    <span class="dnav-blob dnav-blob--3"></span>
+  </div>
   <div class="dnav-beam" aria-hidden="true"></div>
   <div class="container dnav-bar">
     <a class="dnav-brand" href="{{ site.BaseURL | relLangURL }}" aria-label="Metapsy Documentation home">

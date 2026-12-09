@@ -1,43 +1,25 @@
 <!-- details page: three-column layout (ToC left, content center, On this page right), single page scroll, sticky sidebars -->
 {{ $toc := .TableOfContents }}
 {{ $hasToc := and .Content (gt (len (plainify $toc)) 0) }}
-{{ $hasSubtopics := gt (len .FirstSection.Pages) 0 }}
-<section class="single section-sm pb-0 two-column-layout three-column-layout{{ if and .Content .TableOfContents }} has-on-this-page{{ end }}{{ if $hasSubtopics }} has-subtopics{{ end }}" id="single-section">
+{{ $sections := where .Site.Home.Sections.ByWeight "Params.hidden" "ne" true }}
+{{ $current := . }}
+<section class="single section-sm pb-0 two-column-layout three-column-layout{{ if and .Content .TableOfContents }} has-on-this-page{{ end }}" id="single-section">
   <div class="two-column-container">
     <div class="row no-gutters two-column-row three-column-row" id="single-row">
-      <aside class="col-12 col-lg-3" id="toc-column" role="navigation" aria-label="Table of contents">
-        {{ if eq .Section "databases" }}
-        <div class="toc-search-wrap">
-          <input type="search" class="toc-search-input" id="toc-databases-search" placeholder="Search databases…" aria-label="Filter databases in this list" autocomplete="off">
+      <aside class="col-12 col-lg-3" id="toc-column" role="navigation" aria-label="Documentation">
+        <div class="toc-search-wrap" hidden>
+          <input type="search" class="toc-search-input" id="docs-tree-filter" placeholder="Filter pages…" aria-label="Filter documentation pages" autocomplete="off">
         </div>
-        {{ end }}
         <div class="sidebar toc-sidebar">
-          <a
-            class="back-btn"
-            href="{{ with .Parent }}{{ .Permalink | relLangURL }}{{ else }}{{ .Site.BaseURL | relLangURL }}{{ end }}"
-            aria-label="back"
-          ></a>
-          <ul class="list-styled">
-            {{ $currentNode := . }}
-            {{ range .Site.Home.Sections.ByWeight }}
-              {{ if eq .FirstSection $currentNode.FirstSection }}
-                <li data-nav-id="{{ .Permalink }}" title="{{ .Title }}" class="sidelist {{ if eq .Permalink $currentNode.Permalink }}active{{ end }}">
-                  <a href="{{ .Permalink }}">{{ or .Params.menuTitle .LinkTitle .Title }}</a>
-                </li>
-                <li class="toc-hr-wrap" aria-hidden="true"><hr class="toc-hr"></li>
-                {{ range .Pages.ByWeight }}
-                  {{ if .Params.hidden }}{{ else }}{{ template "section-tree-nav" dict "sect" . "currentnode" $currentNode "showhidden" false }}{{ end }}
-                {{ end }}
-              {{ end }}
-            {{ end }} {{ if .Content }} {{ if eq .Params.downloadBtn "true"
-            }} 
-            <div>
-              <button class="btn btn-primary btn-block" id="generatePDF">
-                Get Pdf
-              </button>
-            </div>
-            {{ end }} {{ end }}
+          <ul class="docs-tree" id="docs-tree">
+            {{ range $sections }}
+              {{ partial "docs-tree-item.html" (dict "page" . "current" $current) }}
+            {{ end }}
           </ul>
+          <p class="docs-tree__empty" id="docs-tree-empty" role="status" hidden>No matching pages.</p>
+          {{ if and .Content (eq .Params.downloadBtn "true") }}
+            <button type="button" class="btn btn-primary btn-block" id="generatePDF">Get Pdf</button>
+          {{ end }}
         </div>
       </aside>
       <main class="col-12 col-lg-9" id="content-column" role="main">
@@ -48,8 +30,7 @@
           {{ else }}
           <div class="bg-light p-4">
             <ul class="page-list">
-              {{ template "section-tree-nav" dict "sect" . "currentnode"
-              $currentNode }}
+              {{ template "section-tree-nav" dict "sect" . "currentnode" $current }}
             </ul>
           </div>
           {{ end }}
@@ -57,8 +38,8 @@
             Updated on {{ .Lastmod.Format "02 Jan 2006" }}
           </p>
           <nav class="pagination mt-3">
-            {{ $currentNode := . }} {{ template "menu-nextprev" dict "menu"
-            .Site.Home "currentnode" $currentNode }} {{with ($.Scratch.Get "prevPage")}}
+            {{ template "menu-nextprev" dict "menu"
+            .Site.Home "currentnode" $current }} {{with ($.Scratch.Get "prevPage")}}
             <a class="nav nav-prev" href="{{.Permalink }}" aria-label="Previous page"
               ><i class="ti-arrow-left mr-2"></i>
               <span class="d-none d-md-block">{{.Title}}</span></a
@@ -89,7 +70,7 @@
     </div>
   </div>
   <div class="mobile-toc-overlay" id="mobile-toc-overlay" aria-hidden="true"></div>
-  <button type="button" class="mobile-toc-btn" id="mobile-toc-btn" aria-label="Open table of contents" title="Table of contents">
+  <button type="button" class="mobile-toc-btn" id="mobile-toc-btn" aria-label="Open documentation navigation" title="Documentation navigation">
     <i class="bi bi-list" aria-hidden="true"></i>
   </button>
 </section>

@@ -305,7 +305,7 @@ ul.ui-menu.ui-autocomplete {
   overflow: visible !important;
 }
 
-/* Front-page search bar: same border/background as .toc-search-input (databases) */
+/* Front-page search bar: same border/background as .toc-search-input */
 header.banner #search,
 header.banner #search.form-control,
 header.banner .form-control#search,
@@ -579,7 +579,7 @@ footer p.footer-copyright {
     font-size: 0.875rem !important;
 }
 
-/* Immersive reader: fixed button bottom-right, hides both sidebars when active */
+/* Immersive reader: fixed button bottom-right; hides the navbar and sidebars */
 .immersive-reader-btn {
     display: none;
     position: fixed;
@@ -589,7 +589,7 @@ footer p.footer-copyright {
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    border-radius: 0.75rem;
+    border-radius: 0;
     border: 1px solid var(--hr-color, rgba(0,0,0,.1));
     background: var(--body-color);
     color: var(--text-color);
@@ -614,16 +614,22 @@ body:has(#single-section) .immersive-reader-btn {
 .immersive-reader-btn i {
     font-size: 1.25rem;
 }
-body.immersive-reader-active #toc-column,
-body.immersive-reader-active #on-this-page-column {
-    display: none !important;
+@media (min-width: 992px) {
+    body.immersive-reader-active:has(#single-section) > .dnav-header,
+    body.immersive-reader-active #toc-column,
+    body.immersive-reader-active #on-this-page-column {
+        display: none !important;
+    }
 }
 
 /* Breadcrumb bar below navbar */
 .breadcrumb-bar {
-    background-color: var(--body-color);
+    background-color: var(--white-color, #fff);
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--hr-color, rgba(0,0,0,.1));
+}
+html.theme-dark .breadcrumb-bar {
+    border-top: 1px solid var(--hr-color, rgba(255,255,255,.1));
 }
 @media (max-width: 991px) {
     .breadcrumb-bar {
@@ -655,6 +661,7 @@ body.immersive-reader-active #on-this-page-column {
     background: transparent;
     padding: 0;
     font-size: 0.9rem;
+    align-items: baseline; /* Keep links level with the label next to the taller menu button. */
 }
 .breadcrumb-bar .breadcrumb-item a {
     color: var(--primary-color);
@@ -744,16 +751,13 @@ header .navbar {
 }
 #toc-column .sidebar,
 #toc-column .toc-sidebar {
-    padding-left: 0 !important;
-    padding-right: 1rem !important;
-    padding-bottom: 8rem !important;
+    padding: 0 1rem 2rem 1.25rem !important;
+    margin-bottom: 0;
 }
 
-/* Left sidebar: databases search (only on /databases/ pages) */
+/* Documentation tree filter */
 .toc-search-wrap {
-    margin-bottom: 0.75rem;
-    margin-left: 20px;
-    padding-right: 1rem;
+    margin: 0 1rem 0.75rem 1.25rem;
     padding-top: 0.25rem;
     padding-bottom: 0.25rem;
     flex-shrink: 0;
@@ -762,7 +766,7 @@ header .navbar {
     width: 100%;
     padding: 0.4rem 0.5rem;
     font-size: 0.85rem;
-    border: 1px solid rgba(0,0,0,.15);
+    border: 1px solid var(--hr-color, rgba(0,0,0,.15));
     border-radius: 0;
     background: var(--body-color, #fff);
     color: var(--text-color, #333);
@@ -776,42 +780,72 @@ header .navbar {
     border-color: var(--primary-color);
 }
 
-/* Left sidebar: 1rem font size, no list ::before decorators */
-#toc-column .list-styled li a,
-#toc-column .sidelist li a,
-#toc-column li.sidelist > a {
-    font-size: 0.85rem !important;
-}
-#toc-column .list-styled > li:first-child a {
-    font-weight: 600;
-}
-#toc-column .list-styled li.toc-hr-wrap {
+/* Site-wide navigation: page links and disclosure buttons are separate. */
+.docs-tree,
+.docs-tree__children {
     list-style: none;
-    padding: 0;
-    margin: 0.5rem 0;
-}
-#toc-column .list-styled li.toc-hr-wrap .toc-hr {
     margin: 0;
-    border: 0;
-    border-top: 1px solid var(--hr-color, rgba(0,0,0,.1));
+    padding: 0;
 }
-#toc-column .list-styled li::before,
-#toc-column .sidelist li.sidelist::before {
+.docs-tree__children {
+    margin-inline-start: 0.6rem;
+    padding-inline-start: 0.35rem;
+}
+.docs-tree [hidden] {
     display: none !important;
 }
-/* Current/selected page in left ToC: visible background + accent */
-#toc-column li.sidelist.active a,
-#toc-column .sidelist li.sidelist.active a {
-    font-weight: 600;
-    margin-left: 0.5rem;
+.docs-tree__row {
+    display: flex;
+    align-items: center;
 }
-#toc-column li.sidelist.active,
-#toc-column .sidelist li.sidelist.active {
-    background-color: var(--body-color);
-    padding: 0rem;
-    margin-left: 2.6rem;
-    border-radius: 0rem;
-    border-left: 3px solid var(--primary-color);
+#toc-column .docs-tree__link {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.4rem 0.55rem;
+    color: var(--text-color) !important;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.docs-tree > .docs-tree__item > .docs-tree__row > .docs-tree__link:not([aria-current="page"]) {
+    font-weight: 500;
+}
+html:not(.theme-dark) .docs-tree {
+    --docs-tree-active-accent: var(--bs-primary);
+}
+.docs-tree__row:has(> .docs-tree__link[aria-current="page"]) {
+    background: var(--body-color);
+    box-shadow: inset 3px 0 0 var(--docs-tree-active-accent, var(--primary-color));
+}
+.docs-tree__link[aria-current="page"] {
+    font-weight: 600;
+}
+.docs-tree__toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.75rem;
+    min-height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color);
+}
+.docs-tree__link:not([aria-current="page"]):hover,
+.docs-tree__toggle:hover {
+    background-color: var(--hr-color, rgba(0,0,0,.1)) !important;
+}
+.docs-tree__link:focus-visible,
+.docs-tree__toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+}
+.docs-tree__toggle[aria-expanded="true"] .docs-tree__chevron {
+    transform: rotate(90deg);
+}
+.docs-tree__empty {
+    margin: 0.4rem 0.55rem;
+    font-size: 0.85rem;
 }
 
 /* ToC sidebar: no top padding/offset when scrolling (sticky), allow full height and scroll */
@@ -881,10 +915,6 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
 }
-#single-section.has-on-this-page #toc-column .toc-sidebar .list-styled {
-    flex: none;
-}
-
 /* Left ToC sidebar: scrollbar only when scrolling or hovering */
 #toc-column .sidebar,
 #toc-column .toc-sidebar {
@@ -987,12 +1017,12 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
     color: var(--text-color, #636363) !important;
     text-decoration: underline;
 }
-/* On this page: active item (scroll-spy) — same look as left ToC active */
+/* On this page: active heading accent */
 #on-this-page-column .on-this-page-toc li:has(> a.active) {
     background-color: var(--body-color);
     padding: 0.25rem 0 0.25rem 0.5rem;
     border-radius: 0rem;
-    border-left: 3px solid var(--primary-color);
+    border-left: 3px solid var(--bs-info);
 }
 #on-this-page-column .on-this-page-toc a.active {
     font-weight: 600;
@@ -1120,9 +1150,6 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
     }
-    #single-section.two-column-layout #toc-column .toc-sidebar .list-styled {
-        flex: none;
-    }
     #single-section.two-column-layout #content-column {
         flex: 1 1 auto;
         min-width: 0;
@@ -1206,9 +1233,9 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
     #single-section #content #title {
         margin-bottom: 0 !important;
     }
-    /* Mobile TOC button: bottom-left — original primary (charcoal / blue) */
+    /* Mobile documentation menu button: bottom-left */
     .mobile-toc-btn {
-        display: none;
+        display: inline-flex;
         position: fixed;
         bottom: 1.5rem;
         left: 1.5rem;
@@ -1226,9 +1253,6 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
         box-shadow: none;
         font-size: 1.25rem;
         transition: background 0.2s, color 0.2s, opacity 0.2s;
-    }
-    body:has(#single-section.has-subtopics) .mobile-toc-btn {
-        display: inline-flex;
     }
     .mobile-toc-btn:hover {
         opacity: 0.9;
@@ -1294,6 +1318,7 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
         transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s;
     }
     #single-section #toc-column .toc-search-wrap {
+        margin: 0;
         padding: 0.65rem 0.75rem 0.35rem;
         flex: none;
     }
@@ -1304,29 +1329,20 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
         max-height: none;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        padding: 0.5rem 0.65rem 0.75rem;
+        padding: 0 0.75rem 0.75rem !important;
         width: 100%;
         box-sizing: border-box;
+        background: transparent;
     }
-    #single-section #toc-column .back-btn {
-        display: none;
+    #toc-column .docs-tree__link {
+        font-size: 0.875rem;
     }
-    /* popover is just the page links — drop section title + divider */
-    #single-section #toc-column .list-styled > li:first-child,
-    #single-section #toc-column .list-styled > li.toc-hr-wrap {
-        display: none !important;
-    }
-    #single-section #toc-column .list-styled li a,
-    #single-section #toc-column .sidelist li a,
-    #single-section #toc-column li.sidelist > a {
-        font-size: 0.875rem !important;
-        line-height: 1.35;
-        padding-top: 0.28rem;
-        padding-bottom: 0.28rem;
+    .docs-tree__toggle {
+        flex-basis: 2rem;
+        min-height: 2rem;
     }
     #single-section #toc-column .toc-search-input {
-        font-size: 0.85rem !important;
-        padding: 0.4rem 0.5rem;
+        font-size: 1rem;
     }
     body.mobile-toc-open {
         overflow: hidden;
