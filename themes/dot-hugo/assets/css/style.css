@@ -645,77 +645,74 @@ tbody {
   margin-bottom: 0;
 }
 
+/* Notices use a shared neutral surface; the text label identifies the kind. */
 .notices {
-  margin: 2rem 0;
-  position: relative;
+  --notice-bg: #f1f1f1;
+  --notice-border: #dbdbdb;
+  --notice-rule: #a3a3a3;
+  --notice-label: #525252;
+  --notice-text: #454545;
+  margin: 1.5rem 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--notice-border);
+  border-inline-start: 3px solid var(--notice-rule);
+  background-color: var(--notice-bg);
+  color: var(--notice-text);
+  overflow-wrap: anywhere;
 }
+
+.theme-dark .notices {
+  --notice-bg: #2b3337;
+  --notice-border: #485156;
+  --notice-rule: #798488;
+  --notice-label: #d3d8da;
+  --notice-text: #e1e4e6;
+}
+
+.notices::before {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--notice-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.notices.note::before { content: 'Note'; }
+.notices.tip::before { content: 'Tip'; }
+.notices.info::before { content: 'Info'; }
+.notices.warning::before { content: 'Warning'; }
 
 .notices p {
-  padding: 10px;
+  color: inherit;
 }
 
-.notices p::before {
-  position: absolute;
-  top: 2px;
-  color: #fff;
-  font-family: "themify";
-  font-weight: 900;
-  content: "\e717";
-  left: 10px;
+/* Multi-block Markdown can leave empty paragraphs from the shortcode wrapper. */
+.notices > p:empty {
+  display: none;
 }
 
-.notices.note p {
-  border-top: 30px solid #6ab0de;
-  background: #e7f2fa;
+.notices > :last-child,
+.notices > p:has(+ p:empty:last-child) {
+  margin-bottom: 0;
 }
 
-.notices.note p::after {
-  content: 'Note';
-  position: absolute;
-  top: 2px;
-  color: #fff;
-  left: 2rem;
+.notices a:any-link,
+#content .notices a:any-link,
+.theme-dark #content .notices a:any-link {
+  color: inherit !important;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
-
-.notices.tip p {
-  border-top: 30px solid #78C578;
-  background: #E6F9E6;
+.notices a:hover {
+  text-decoration-thickness: 2px;
 }
 
-.notices.tip p::after {
-  content: 'Tip';
-  position: absolute;
-  top: 2px;
-  color: #fff;
-  left: 2rem;
-}
-
-.notices.info p {
-  border-top: 30px solid #F0B37E;
-  background: #FFF2DB;
-}
-
-.notices.info p::after {
-  content: 'Info';
-  position: absolute;
-  top: 2px;
-  color: #fff;
-  left: 2rem;
-}
-
-
-.notices.warning p {
-  border-top: 30px solid #E06F6C;
-  background: #FAE2E2;
-}
-
-.notices.warning p::after {
-  content: 'Warning';
-  position: absolute;
-  top: 2px;
-  color: #fff;
-  left: 2rem;
+.notices a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 /* /single page */
