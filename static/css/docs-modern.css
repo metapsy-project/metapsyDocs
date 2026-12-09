@@ -1694,7 +1694,7 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.5px;
-  color: #111 !important; /* black on the light start page (white in dark mode) */
+  color: var(--heading-color, #111) !important;
   user-select: none;
   justify-content: center;
 }
@@ -2153,7 +2153,7 @@ body.page-home a.topic-card h3 {
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  color: var(--text-color-dark, #242738) !important;
+  color: var(--heading-color, var(--text-color-dark, #242738)) !important;
 }
 
 body.page-home a.topic-card .topic-card-sub {
@@ -2205,7 +2205,7 @@ html:not(.theme-dark) body.page-home a.topic-card:focus .topic-card-title::after
 
 body.page-home a.topic-card:hover h3,
 body.page-home a.topic-card:focus h3 {
-  color: var(--text-color-dark, #242738) !important;
+  color: var(--heading-color, var(--text-color-dark, #242738)) !important;
 }
 
 body.page-home a.topic-card:hover .topic-card-sub,

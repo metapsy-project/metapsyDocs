@@ -79,6 +79,14 @@ h1, h2, h3 {
     font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji", serif !important;
 }
 
+html:not(.theme-dark) {
+    --heading-color: #3d464d;
+}
+
+html:not(.theme-dark) :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--heading-color) !important;
+}
+
 .text-white.mb-3{
     color: var(--header-color) !important;
 }
@@ -94,9 +102,6 @@ body.page-home header.banner .navbar-brand .navbar-brand-name {
     color: #fff !important;
 }
 
-#title {
-    color: var(--bs-primary) !important;
-}
 .theme-dark #title {
     color: #fff !important;
 }
