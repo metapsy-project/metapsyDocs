@@ -18,7 +18,7 @@ The application allows for two files to be uploaded:
 - 📄 **Metapsy Database** (_optional_). A meta-analytic database formatted according to the [Metapsy data standard](/data-preparation/format/) (.xlsx or .csv).
 
 <br>
-<img src="/uploads/database-application.webp" width="500" style="box-shadow: 0px 0px 10px gray; pointer-events: none;">
+<img src="/uploads/database-application.webp" width="500" style="pointer-events: none;">
 <br>
 
 {{< notice warning >}}
@@ -30,7 +30,7 @@ Once at least one file is uploaded, the "<svg xmlns="http://www.w3.org/2000/svg"
 </svg> **Create Ratings**" button will be activated. Clicking this button triggers the [`createRobRatings`](/rob/r-functions) function internally to generate all domain-specific and overall risk of bias ratings (if applicable).
 
 <br>
-<img src="/uploads/popup-database.webp" width="500" style="box-shadow: 0px 0px 10px gray; pointer-events: none;">
+<img src="/uploads/popup-database.webp" width="500" style="pointer-events: none;">
 <br>
 
 After the process is completed, a **popup window** will appear. In this window, you can download the processed risk of bias rating sheet and, if applicable, the Metapsy database with added risk of bias ratings.

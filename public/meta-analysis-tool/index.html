@@ -356,7 +356,7 @@
         <path d="M0 0h24v24H0z" fill="none"/>
         <path fill="#878787" d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></h4><hr>
 <p>The starting page of each meta-analysis tool displays some basic information on the available dataset. To the right, the number of available studies and the <a href="/release/#versioning">dataset version</a> is shown.</p>
-<img src="/uploads/app-1.webp" width="500" style="box-shadow: 0px 0px 10px gray; pointer-events: none;">
+<img src="/uploads/app-1.webp" width="500" style="pointer-events: none;">
 <br>
 <p>The <strong>additional information</strong> section at the bottom contains further links and information on the dataset. It also provides the link to the R <strong>script</strong> that was used to <strong>simplify the data</strong> for the online meta-analysis tool. Most datasets are simplified slightly to reduce the complexity of analyses within the app. A main step conducted in all simplification scripts is to <strong>aggregate</strong> all effect sizes within studies. This is done using the <a href="https://tools.metapsy.org/reference/runmetaanalysis"><code>runMetaAnalysis</code></a> function in <code>metapsyTools</code>, which by default assumes a constant sampling correlation of $\rho$ = 0.6 (i.e., it is assumed that multiple effect sizes collected in the same study are correlated by <em>r</em> = 0.6).</p>
 
@@ -371,7 +371,7 @@
         <path fill="#878787" d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></h4><hr>
 <p>The <strong>data selection pane</strong> can be opened by clicking the &ldquo;Starting Analyzing&rdquo; button. This page shows a table of the provided data, along with the calculated effect sizes (expressed as Hedges' <em>g</em>) and their estimated sampling variances.</p>
 <p>The right sidebar provides a selection of buttons and sliders that can be used to <strong>filter the database</strong> as needed. To open a filter, one has to click the &ldquo;<strong>+</strong>&rdquo; sign to the right of each provided variable. The blue box at the end of the sidebar can be used to <strong>exclude specific studies</strong> within the database.</p>
-<img src="/uploads/app-2.webp" width="250" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-2.webp" width="250">
 <br>
 <p>Once the desired filters have been selected, the <strong><i class="bi bi-card-list"></i> Update Table</strong> button must be clicked to filter the database. The displayed table is then re-rendered and will only contain the studies fulfilling the selected criteria. A line at the very end of the table can be helpful to see how many effect sizes can be pooled using the current filters.</p>
 
@@ -379,7 +379,7 @@
 <div class="notices tip" ><p>Before running the meta-analysis, please make sure to <strong>always</strong> click on &ldquo;Update Table&rdquo; first. Otherwise, your selected filtering criteria will not be implemented by the application.</p></div>
 <p>The &ldquo;Download&rdquo; button in the top-left corner of the table can be used to download the selected dataset as a .csv, Microsoft <em>Excel</em> or PDF file.</p>
 <br>
-<img src="/uploads/app-3.webp" width="200" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-3.webp" width="200">
 <br>
 <p>Once all filters have been applied as desired, the <i class="bi-graph-up"></i> <strong>Run Meta-Analysis</strong> button can be clicked to perform a meta-analysis of the selected data.</p>
 <br>
@@ -391,35 +391,35 @@
 <br>
 <h5 id="main-results">Main Results</h5><p>This section displays the <strong>pooled treatment effects</strong>, its confidence interval and <em>P</em> value. The pooled effect is also expressed as the <strong>number needed to treat</strong> (NNT) to achieve one additional positive outcome (if the effect is negative, the NNT equals the number needed to harm). The NNT is calculated using the method by Furukawa and Leucht (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0019070">2011</a>). A <strong>control group event rate</strong> of CER=0.19 is assumed. This estimate is based on findings by Cuijpers et al. (<a href="https://doi.org/10.1016/j.jad.2014.02.026">2014</a>; 50% symptom reduction).</p>
 <br>
-<img src="/uploads/app-4.webp" width="400" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-4.webp" width="400">
 <br>
 <p>The section also provides summary information on the <strong>number of included studies/effect sizes</strong>, and their sample sizes. On the right side, a graph of the estimated between-study heterogeneity is displayed. Heterogeneity is quantified using the <em>I</em><sup>2</sup> value. Please note that, while <em>I</em><sup>2</sup> is commonly used in meta-analyses, it is <strong>not an absolute measure of heterogeneity</strong> (Borenstein et al., <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/jrsm.1230">2017</a>), and its value depends on the size of the included studies.</p>
 <p>Additionally, it is therefore also important to inspect the 95% <strong>prediction intervals</strong>, which are provided on the left side. These prediction intervals show the range of effect sizes to be expected in future studies, given the current evidence. These prediction intervals are a direct reflection of the <strong>between-study heterogeneity variance τ<sup>2</sup></strong>, but are much easier to interpret than the latter (Inthout et al., <a href="https://bmjopen.bmj.com/content/6/7/e010247.abstract">2016</a>). If the 95% prediction interval does not contain zero, we can be quite confident that the effect of the treatment is robust across the various settings and contexts included in our meta-analysis.</p>
 <br>
 <h5 id="plots">Plots</h5><p>By default, two plots are generated to provide a summary of the results: a <strong>forest plot</strong>, and a <strong>drapery plot</strong>. All forest plots are sorted by effect size, which can help spot specific studies with very extreme effects. The plot provides the effect size for each study, as well as the <strong>weight</strong> assigned to it. At the bottom, the summary effect size is displayed along with the prediction interval.</p>
 <br>
-<img src="/uploads/app-5.webp" width="400" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-5.webp" width="400">
 <br>
 <p>Drapery plots (Rücker &amp; Schwarzer, <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/jrsm.1410">2020</a>) are a less commonly used but highly helpful method to visualize a pooled effect. These plots show <strong>how the prediction and confidence intervals change</strong> for different <strong>significance thresholds</strong>. The shaded blue area in the plot displays the prediction region for a future study, while the solid blue line gives the <em>P</em>-value function of the pooled effect (see e.g. Amrhein &amp; Greenland, <a href="https://journals.sagepub.com/doi/10.1177/02683962221105904">2022</a>).</p>
 <br>
 <h5 id="outliers">Outliers</h5><p>The &ldquo;outliers&rdquo; section displays a <strong>recalculated pooled effect</strong> when <strong>potential outliers are removed</strong>. This can be seen as a sensitivity analysis when studies with very extreme effects are excluded. Typically, removing outliers will lead to a pooled effect estimate that is less heterogeneous.</p>
 <p>Outliers are identified as studies for which the 95% confidence interval lies outside the confidence interval of the pooled effect (Harrer et al., 2021, chap. <a href="https://bookdown.org/MathiasHarrer/Doing_Meta_Analysis_in_R/heterogeneity.html#basic-outlier">5.4.1</a>). This <strong>“brute force” algorithm</strong> is easy to compute and therefore used within the application to enhance the speed. However, <strong>more sophisticated outlier and influence diagnostics</strong> may typically be <strong>preferred</strong>, and these analyses can be conducted with the <code>metapsyTools</code> package (see <a href="https://tools.metapsy.org/reference/runmetaanalysis#:~:text=without%20influential%20cases"><code>influence</code></a> model).</p>
 <br>
-<img src="/uploads/app-6.webp" width="300" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-6.webp" width="300">
 <br>
 <p>The right side of the section displays a <strong>Baujat plot</strong>, which visualizes studies' overall heterogeneity contribution against their influence on the overall result. This plot is based on a full influence analysis based on the &ldquo;leave-one-out method&rdquo; (Viechtbauer &amp; Cheung, <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/jrsm.11">2010</a>). Studies in the right and top-right corners may be potential outliers or influential cases. Using the <a href="/meta-analysis-tool/#data-selection">&ldquo;exclude studies&rdquo; filter</a> in the study selection pane, it is possible to run a meta-analysis in which these studies are excluded specifically.</p>
 <br>
 <h5 id="publication-bias">Publication Bias</h5><p>The publication bias section displays the results of two methods: <strong>Egger&rsquo;s (<a href="https://www.bmj.com/content/315/7109/629.full">1997</a>) regression test</strong> and <strong><em>P</em>-curve</strong> (Simonsohn, Nelson &amp; Simmons, <a href="https://psycnet.apa.org/record/2013-25331-001">2014</a>).</p>
 <p>Egger&rsquo;s regression test is shown on the left side. This method tests for <strong>asymmetry of the funnel plot</strong>, which is displayed on top. The funnel plot has been <strong>contour-enhanced</strong> by providing shaded blue areas for different significance regions: if statistical significance (i.e., <em>P</em> values below 0.05) serves as a selection mechanism concerning which studies are published, we would expect an excess of effects in the regions shaded in dark blue, but fewer studies in the white part of the plot, in which effects are not significant. Overall, a <strong>&ldquo;lop-sided&rdquo; (asymmetric) distribution of effects</strong> along the funnel indicates small-study effects (i.e., an excess of small studies with high effects) that <strong><em>can</em> be indicative of publication bias</strong> (but does not have to).</p>
 <br>
-<img src="/uploads/app-7.webp" width="350" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-7.webp" width="350">
 <br>
 <p>If Egger&rsquo;s test of the intercept is significant, the funnel plot displays substantial asymmetry, and effects might be exaggerated due to publication bias. It is important to note that the <strong>power of this test</strong> depends heavily on the <strong>number of included studies</strong>. When there are few studies (say, below 10), a non-significant result should be interpreted cautiously. Overall, a non-significant finding of Egger&rsquo;s test does not automatically indicate that no publication bias is present.</p>
 <p>The right side of the section shows a <strong><em>P</em>-curve</strong>. If there is a true effect and no selective publication, we would expect this curve to be <strong>right-skewed</strong>, with many highly significant findings, and fewer <em>P</em> values in the [0.3, 0.5) range. The <em>P</em>-curve method employs <strong>tests of flatness and right-skewness</strong>, which can be used to gauge if evidential evidence is present or absent. Please note that these two indicators are <strong>independent</strong>: it is also possible for <em>P</em>-curve to indicate that evidential evidence is neither present nor absent (for example because the analysis does not have sufficient power). More guidance on this method is provided in Harrer et al., 2021, <a href="https://bookdown.org/MathiasHarrer/Doing_Meta_Analysis_in_R/pub-bias.html#p-curve">chapter 9.2.2</a>.</p>
 <br>
 <h5 id="risk-of-bias">Risk of Bias</h5><p>This section displays a summary plot of the <strong>risk of bias judgments</strong> for all included studies. It also gives the number and percentage of studies with an overall low risk of bias, and high risk of bias. Please note that the type of risk of bias rating applied in each database varies, as does the version of the RoB tool (version 1 or 2). Further details are provided in the <a href="/databases">documentation entry</a> of each database.</p>
 <br>
-<img src="/uploads/app-8.webp" width="400" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-8.webp" width="400">
 <br>
 <br>
 <h5 id="moderator-analysis">Moderator Analysis</h5><p>This section gives the results of <strong>moderator and subgroup analyses</strong> conducted as part of the meta-analysis. The <strong>&ldquo;meta-regression&rdquo;</strong> table displays the results of continuous moderators (e.g., publication year), while the <strong>&ldquo;subgroup analysis&rdquo;</strong> table is reserved for categorical moderators. In each table, <em>P</em> values are given on the right for the overall test of moderation. For the subgroup analyses, an additional <em>P</em> value is provided for the subgroup-specific effect estimate. <strong>Significant effects</strong> are shaded in <strong>light green</strong>. The &ldquo;k&rdquo; column shows the number of effect sizes in each subgroup, and teal-colored bars indicate the size of each subgroup. The &ldquo;g&rdquo; column shows the subgroup-conditional effect estimate, expressed as Hedges' <em>g</em>. Here, blue bars indicate the size of the pooled effect. The size of this bar is determined with reference to all estimates within the table.</p>
@@ -435,13 +435,13 @@
 <div class="container-fluid">
 <div class="row">
     <div class="col-lg-4">
-        <img src="/uploads/rep-1.webp" width="200" style="box-shadow: 0px 0px 10px gray;">
+        <img src="/uploads/rep-1.webp" width="200">
     </div>
     <div class="col-lg-4">
-        <img src="/uploads/rep-2.webp" width="200" style="box-shadow: 0px 0px 10px gray;">
+        <img src="/uploads/rep-2.webp" width="200">
     </div>
     <div class="col-lg-4">
-        <img src="/uploads/rep-3.webp" width="200" style="box-shadow: 0px 0px 10px gray;">
+        <img src="/uploads/rep-3.webp" width="200">
     </div>
 </div>
 </div>

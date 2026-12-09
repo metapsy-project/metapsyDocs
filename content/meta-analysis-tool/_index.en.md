@@ -20,7 +20,7 @@ The Metapsy meta-analysis tool has been developed to make the available datasets
 
 The starting page of each meta-analysis tool displays some basic information on the available dataset. To the right, the number of available studies and the [dataset version](/release/#versioning) is shown. 
 
-<img src="/uploads/app-1.webp" width="500" style="box-shadow: 0px 0px 10px gray; pointer-events: none;">
+<img src="/uploads/app-1.webp" width="500" style="pointer-events: none;">
 <br>
 
 The **additional information** section at the bottom contains further links and information on the dataset. It also provides the link to the R **script** that was used to **simplify the data** for the online meta-analysis tool. Most datasets are simplified slightly to reduce the complexity of analyses within the app. A main step conducted in all simplification scripts is to **aggregate** all effect sizes within studies. This is done using the [`runMetaAnalysis`](https://tools.metapsy.org/reference/runmetaanalysis) function in `metapsyTools`, which by default assumes a constant sampling correlation of $\rho$ = 0.6 (i.e., it is assumed that multiple effect sizes collected in the same study are correlated by _r_ = 0.6). 
@@ -42,7 +42,7 @@ The **data selection pane** can be opened by clicking the "Starting Analyzing" b
 
 The right sidebar provides a selection of buttons and sliders that can be used to **filter the database** as needed. To open a filter, one has to click the "**+**" sign to the right of each provided variable. The blue box at the end of the sidebar can be used to **exclude specific studies** within the database. 
 
-<img src="/uploads/app-2.webp" width="250" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-2.webp" width="250">
 <br>
 
 Once the desired filters have been selected, the **<i class="bi bi-card-list"></i> Update Table** button must be clicked to filter the database. The displayed table is then re-rendered and will only contain the studies fulfilling the selected criteria. A line at the very end of the table can be helpful to see how many effect sizes can be pooled using the current filters.
@@ -54,7 +54,7 @@ Before running the meta-analysis, please make sure to **always** click on "Updat
 The "Download" button in the top-left corner of the table can be used to download the selected dataset as a .csv, Microsoft _Excel_ or PDF file. 
 
 <br>
-<img src="/uploads/app-3.webp" width="200" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-3.webp" width="200">
 <br>
 
 Once all filters have been applied as desired, the <i class="bi-graph-up"></i> **Run Meta-Analysis** button can be clicked to perform a meta-analysis of the selected data. 
@@ -73,7 +73,7 @@ This pane shows the results of the meta-analysis, which are organized into seven
 This section displays the **pooled treatment effects**, its confidence interval and _P_ value. The pooled effect is also expressed as the **number needed to treat** (NNT) to achieve one additional positive outcome (if the effect is negative, the NNT equals the number needed to harm). The NNT is calculated using the method by Furukawa and Leucht ([2011](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0019070)). A **control group event rate** of CER=0.19 is assumed. This estimate is based on findings by Cuijpers et al. ([2014](https://doi.org/10.1016/j.jad.2014.02.026); 50% symptom reduction). 
 
 <br>
-<img src="/uploads/app-4.webp" width="400" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-4.webp" width="400">
 <br>
 
 The section also provides summary information on the **number of included studies/effect sizes**, and their sample sizes. On the right side, a graph of the estimated between-study heterogeneity is displayed. Heterogeneity is quantified using the _I_<sup>2</sup> value. Please note that, while _I_<sup>2</sup> is commonly used in meta-analyses, it is **not an absolute measure of heterogeneity** (Borenstein et al., [2017](https://onlinelibrary.wiley.com/doi/full/10.1002/jrsm.1230)), and its value depends on the size of the included studies. 
@@ -87,7 +87,7 @@ Additionally, it is therefore also important to inspect the 95% **prediction int
 By default, two plots are generated to provide a summary of the results: a **forest plot**, and a **drapery plot**. All forest plots are sorted by effect size, which can help spot specific studies with very extreme effects. The plot provides the effect size for each study, as well as the **weight** assigned to it. At the bottom, the summary effect size is displayed along with the prediction interval.
 
 <br>
-<img src="/uploads/app-5.webp" width="400" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-5.webp" width="400">
 <br>
 
 Drapery plots (Rücker & Schwarzer, [2020](https://onlinelibrary.wiley.com/doi/full/10.1002/jrsm.1410)) are a less commonly used but highly helpful method to visualize a pooled effect. These plots show **how the prediction and confidence intervals change** for different **significance thresholds**. The shaded blue area in the plot displays the prediction region for a future study, while the solid blue line gives the _P_-value function of the pooled effect (see e.g. Amrhein & Greenland, [2022](https://journals.sagepub.com/doi/10.1177/02683962221105904)).
@@ -101,7 +101,7 @@ The "outliers" section displays a **recalculated pooled effect** when **potentia
 Outliers are identified as studies for which the 95% confidence interval lies outside the confidence interval of the pooled effect (Harrer et al., 2021, chap. [5.4.1](https://bookdown.org/MathiasHarrer/Doing_Meta_Analysis_in_R/heterogeneity.html#basic-outlier)). This **“brute force” algorithm** is easy to compute and therefore used within the application to enhance the speed. However, **more sophisticated outlier and influence diagnostics** may typically be **preferred**, and these analyses can be conducted with the `metapsyTools` package (see [`influence`](https://tools.metapsy.org/reference/runmetaanalysis#:~:text=without%20influential%20cases) model). 
 
 <br>
-<img src="/uploads/app-6.webp" width="300" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-6.webp" width="300">
 <br>
 
 The right side of the section displays a **Baujat plot**, which visualizes studies' overall heterogeneity contribution against their influence on the overall result. This plot is based on a full influence analysis based on the "leave-one-out method" (Viechtbauer & Cheung, [2010](https://onlinelibrary.wiley.com/doi/full/10.1002/jrsm.11)). Studies in the right and top-right corners may be potential outliers or influential cases. Using the ["exclude studies" filter](/meta-analysis-tool/#data-selection) in the study selection pane, it is possible to run a meta-analysis in which these studies are excluded specifically. 
@@ -115,7 +115,7 @@ The publication bias section displays the results of two methods: **Egger's ([19
 Egger's regression test is shown on the left side. This method tests for **asymmetry of the funnel plot**, which is displayed on top. The funnel plot has been **contour-enhanced** by providing shaded blue areas for different significance regions: if statistical significance (i.e., _P_ values below 0.05) serves as a selection mechanism concerning which studies are published, we would expect an excess of effects in the regions shaded in dark blue, but fewer studies in the white part of the plot, in which effects are not significant. Overall, a **"lop-sided" (asymmetric) distribution of effects** along the funnel indicates small-study effects (i.e., an excess of small studies with high effects) that **_can_ be indicative of publication bias** (but does not have to). 
 
 <br>
-<img src="/uploads/app-7.webp" width="350" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-7.webp" width="350">
 <br>
 
 If Egger's test of the intercept is significant, the funnel plot displays substantial asymmetry, and effects might be exaggerated due to publication bias. It is important to note that the **power of this test** depends heavily on the **number of included studies**. When there are few studies (say, below 10), a non-significant result should be interpreted cautiously. Overall, a non-significant finding of Egger's test does not automatically indicate that no publication bias is present. 
@@ -129,7 +129,7 @@ The right side of the section shows a **_P_-curve**. If there is a true effect a
 This section displays a summary plot of the **risk of bias judgments** for all included studies. It also gives the number and percentage of studies with an overall low risk of bias, and high risk of bias. Please note that the type of risk of bias rating applied in each database varies, as does the version of the RoB tool (version 1 or 2). Further details are provided in the [documentation entry](/databases) of each database. 
 
 <br>
-<img src="/uploads/app-8.webp" width="400" style="box-shadow: 0px 0px 10px gray;">
+<img src="/uploads/app-8.webp" width="400">
 <br>
 
 <br>
@@ -162,13 +162,13 @@ Each generated report is provided with a distinct **tracking ID**, and the **dat
 <div class="container-fluid">
 <div class="row">
     <div class="col-lg-4">
-        <img src="/uploads/rep-1.webp" width="200" style="box-shadow: 0px 0px 10px gray;">
+        <img src="/uploads/rep-1.webp" width="200">
     </div>
     <div class="col-lg-4">
-        <img src="/uploads/rep-2.webp" width="200" style="box-shadow: 0px 0px 10px gray;">
+        <img src="/uploads/rep-2.webp" width="200">
     </div>
     <div class="col-lg-4">
-        <img src="/uploads/rep-3.webp" width="200" style="box-shadow: 0px 0px 10px gray;">
+        <img src="/uploads/rep-3.webp" width="200">
     </div>
 </div>
 </div>

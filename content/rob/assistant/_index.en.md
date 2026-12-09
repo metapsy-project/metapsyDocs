@@ -22,7 +22,7 @@ The Risk of Bias Assistant can be found at [metapsy.org/rob/assistant](https://w
 In a full-width browser window, the Risk of Bias Assistant consists of three columns. The **left column** displays the current progress in the rating. The five risk of bias domains (Randomization Process, Intervention Deviations, Missing Data, Outcome Measurement, Selection of Results) serve as subsections.
 
 <br>
-<img src="/uploads/rob-assistant.webp" width="500" style="box-shadow: 0px 0px 10px gray; pointer-events: none;">
+<img src="/uploads/rob-assistant.webp" width="500" style="pointer-events: none;">
 <br>
 
 By default, these sections are **locked** when a new risk of bias rating is started. As you answer the required signaling questions and/or data fields, new sections are unlocked step by step.
@@ -36,7 +36,7 @@ In the top-left area, you can also find the **Cite this tool** button. When clic
 The **center column** shows the currently active signaling question and/or data field for which user input is needed. For example, on the starting page, it is possible (but not required) to enter the **name of the study** and the rated **outcome**.
 
 <br>
-<img src="/uploads/rob-assistant-study.webp" width="370" style="box-shadow: 0px 0px 10px gray; pointer-events: none;">
+<img src="/uploads/rob-assistant-study.webp" width="370" style="pointer-events: none;">
 <br>
 
 The **right column** shows an <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle mb-0" viewBox="0 0 16 16">
@@ -78,7 +78,7 @@ Depending on your selections, the assistant may **"skip" one or several signalin
 Once all signaling questions have been answered, the assistant will unlock the **"Assessment"** page, which provides the rating for each domain as well as the overall risk of bias assessment.
 
 <br>
-<img src="/uploads/rob-assessment.webp" width="270" style="box-shadow: 0px 0px 10px gray; pointer-events: none;" class="user-select-none">
+<img src="/uploads/rob-assessment.webp" width="270" style="pointer-events: none;" class="user-select-none">
 <br>
 
 By clicking on one of the domains, you can expand the **specific rating for each signaling question**. Using the "<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil mb-0" viewBox="0 0 16 16">
@@ -86,7 +86,7 @@ By clicking on one of the domains, you can expand the **specific rating for each
 </svg> **Edit**" button, you can return to the original page of the question to revise your rating.
 
 <br>
-<img src="/uploads/rob-assessment-2.webp" width="340" style="box-shadow: 0px 0px 10px gray; pointer-events: none;" class="user-select-none">
+<img src="/uploads/rob-assessment-2.webp" width="340" style="pointer-events: none;" class="user-select-none">
 <br>
 
 At the bottom of the assessment page, you can find three options to **download/copy the generated rating**:
