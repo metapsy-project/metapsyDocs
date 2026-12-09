@@ -647,7 +647,6 @@ tbody {
 
 /* Notices use a shared neutral surface; the text label identifies the kind. */
 .notices {
-  --notice-bg: #f1f1f1;
   --notice-border: #dbdbdb;
   --notice-rule: #a3a3a3;
   --notice-label: #525252;
@@ -657,13 +656,12 @@ tbody {
   padding: 0.875rem 1rem;
   border: 1px solid var(--notice-border);
   border-inline-start: 3px solid var(--notice-rule);
-  background-color: var(--notice-bg);
+  background-color: var(--body-color, #fff); /* Match the TOC search input. */
   color: var(--notice-text);
   overflow-wrap: anywhere;
 }
 
 .theme-dark .notices {
-  --notice-bg: #2b3337;
   --notice-border: #485156;
   --notice-rule: #798488;
   --notice-label: #d3d8da;
