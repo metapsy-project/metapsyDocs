@@ -825,7 +825,7 @@ html:not(.theme-dark) .docs-tree {
 }
 .docs-tree__row:has(> .docs-tree__link[aria-current="page"]) {
     background: var(--body-color);
-    box-shadow: inset 3px 0 0 var(--docs-tree-active-accent, var(--primary-color));
+    box-shadow: inset 2px 0 0 var(--docs-tree-active-accent, var(--primary-color));
 }
 .docs-tree__link[aria-current="page"] {
     font-weight: 600;
@@ -1032,7 +1032,7 @@ body.toc-header-past #single-section.has-on-this-page #toc-column {
     background-color: var(--body-color);
     padding: 0.25rem 0 0.25rem 0.5rem;
     border-radius: 0rem;
-    border-left: 3px solid var(--bs-info);
+    border-left: 2px solid var(--bs-info);
 }
 #on-this-page-column .on-this-page-toc a.active {
     font-weight: 600;
