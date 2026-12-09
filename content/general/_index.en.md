@@ -50,7 +50,7 @@ Overall, the Metapsy project tries to make meta-analytic psychotherapy research 
 
 ***
 
-<img src="/uploads/mard2.png" width="100%" style="border-radius: 5px; border: 3px solid white; margin-top: 30px; margin-bottom: 30px;">
+<img class="docs-diagram" src="/uploads/mard2.png" width="3987" height="2051" alt="The MARD framework combines comprehensive, up-to-date evidence with transparent, reusable research methods.">
 
 Metapsy aims to serve as a centralized hub for **meta-analytic research domains** (MARDs; <a href="https://docs.metapsy.org/uploads/ebmental-2022-300509.pdf" target="_blank">Cuijpers, Miguel, Papola, Harrer & Karyotaki, 2022</a>).
 

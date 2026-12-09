@@ -65,6 +65,16 @@ body {
 }
 
 
+/* These diagrams use dark ink on a partially transparent canvas. */
+.content img.docs-diagram {
+    width: 100%;
+    height: auto;
+    margin: 30px auto;
+    border: 3px solid #fff;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
 h1, h2, h3 {
     font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji", serif !important;
 }
