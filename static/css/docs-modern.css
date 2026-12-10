@@ -27,6 +27,7 @@
   --dn-gradient: linear-gradient(90deg, rgb(94, 186, 189), rgb(3, 114, 183));
   --dn-gradient-rotated: linear-gradient(45deg, rgb(94, 186, 189), rgb(3, 114, 183));
   --dn-bar-h: 88px; /* + 10px beam = the docs' original 98px header */
+  --dn-top-h: 10px; /* what sits above the bar: the beam; 768px+ the 28px strip */
 }
 
 /* ---------- Header wrapper ---------------------------------------------- */
@@ -148,11 +149,18 @@ html:not(.theme-dark) .dnav-menu {
   color: var(--dn-dark);
 }
 
+html:not(.theme-dark) .dnav-menu {
+  /* sit on the white bar's bottom edge (covers the header hairline) */
+  margin-top: -1px;
+}
+
 html:not(.theme-dark) .dnav-menu-inner {
   background-color: #fff;
   border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.08));
+  border-top: 0; /* continuous with the bar, same as dark mode */
   border-radius: 0;
   box-shadow: 0 1rem 2.5rem -0.75rem rgba(34, 45, 50, 0.18);
+  margin-top: 0;
 }
 
 html:not(.theme-dark) .dnav .dnav-feature {
@@ -295,17 +303,17 @@ body:not(.page-home) .dnav-blobs {
   animation: dnav-blob-drift-3 16s ease-in-out infinite alternate;
 }
 
-/* dark bar: same positions, kept soft so they don't compete with the nav */
+/* dark bar: same motion, much quieter so they don't compete with the type */
 html.theme-dark .dnav-blob--1 {
-  background: radial-gradient(closest-side, rgba(3, 114, 183, 0.16), transparent);
+  background: radial-gradient(closest-side, rgba(3, 114, 183, 0.07), transparent);
 }
 
 html.theme-dark .dnav-blob--2 {
-  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.12), transparent);
+  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.05), transparent);
 }
 
 html.theme-dark .dnav-blob--3 {
-  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.1), rgba(3, 114, 183, 0.04) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.045), rgba(3, 114, 183, 0.02) 55%, transparent);
 }
 
 @keyframes dnav-blob-drift-1 {
@@ -1602,7 +1610,7 @@ html.theme-dark .dnav-feature-icon .r-logo {
   flex-direction: column;
   min-height: 30rem;
   /* room for the overlay navbar (beam + bar) plus title breathing space */
-  padding: calc(var(--dn-bar-h) + 10px) 0 0;
+  padding: calc(var(--dn-bar-h) + var(--dn-top-h)) 0 0;
   margin-bottom: calc(var(--dhero-search-h) / 2); /* room for the bar's lower half */
   /* fill comes from body.page-home so the overhang gap stays seamless */
   background: transparent;
@@ -1659,7 +1667,7 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
     to bottom,
     transparent 0,
     transparent 3.5rem,
-    #000 calc(var(--dn-bar-h) + 6px + 1.25rem),
+    #000 calc(var(--dn-bar-h) + var(--dn-top-h) - 4px + 1.25rem),
     #000 calc(100% - 3.5rem),
     transparent 100%
   );
@@ -1667,7 +1675,7 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
     to bottom,
     transparent 0,
     transparent 3.5rem,
-    #000 calc(var(--dn-bar-h) + 6px + 1.25rem),
+    #000 calc(var(--dn-bar-h) + var(--dn-top-h) - 4px + 1.25rem),
     #000 calc(100% - 3.5rem),
     transparent 100%
   );
@@ -1705,7 +1713,7 @@ html:not(.theme-dark) .dhero .hero-fx__glow--2 {
 
 /* desktop: subtitle tucked under the title; search near the bottom of the hero */
 @media (min-width: 768px) {
-  .dhero { padding-top: calc(var(--dn-bar-h) + 10px); }
+  .dhero { padding-top: calc(var(--dn-bar-h) + var(--dn-top-h)); }
   .dhero .dhero-title { margin-bottom: 0.35rem; }
 }
 
@@ -2278,10 +2286,10 @@ html.theme-dark .breadcrumb-bar .breadcrumb-item a {
   color: #9ecce0 !important;
 }
 
-/* Keep the breadcrumb dropdown above the page content. */
+/* Breadcrumb scrolls away with the page (not sticky / fixed). The sibling
+   switcher menu still layers correctly via .crumb-switch { position: relative }. */
 .breadcrumb-bar {
-  position: relative;
-  z-index: 1010;
+  position: static;
 }
 
 /* ---------- Breadcrumb: sibling-page switcher on the last crumb ---------- */
@@ -2381,4 +2389,268 @@ html.theme-dark .breadcrumb-bar .crumb-switch__menu a {
 html.theme-dark .breadcrumb-bar .crumb-switch__menu a:hover,
 html.theme-dark .breadcrumb-bar .crumb-switch__menu a:focus {
   background-color: rgba(255, 255, 255, 0.06);
+}
+
+
+/* ---------- Top strip (768px+) --------------------------------------------
+   As on metapsy.org (css/styles.css there, "Top strip"): a 28px strip in
+   place of the beam. Left: the newest evidence summary on metapsy.org
+   (dismissible; docs-nav.js keeps it current from metapsy.org's feed).
+   Right: metapsy.org, GitHub and the theme switch, which leave the bar on
+   these widths. Phones keep the beamless island with the buttons in its menu. */
+
+.dnav-strip {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --dn-top-h: 28px;
+  }
+
+  .dnav-beam {
+    display: none;
+  }
+
+  .dnav-strip {
+    position: relative;
+    z-index: 2;
+    display: block;
+    height: var(--dn-top-h);
+    overflow: hidden;
+    overflow: clip; /* hidden still scrolls when a button gets focus (the drifting light overhangs) */
+    color: rgba(255, 255, 255, 0.9);
+    background-color: #1e4d58;
+    background-image: linear-gradient(100deg, #20555c 0%, #1f5068 50%, #1d466c 100%);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  /* soft light drifting slowly across */
+  .dnav-strip::before {
+    content: "";
+    position: absolute;
+    top: -200%;
+    bottom: -200%;
+    left: 0;
+    width: 45%;
+    background-image: radial-gradient(closest-side, rgba(132, 205, 206, 0.26), rgba(132, 205, 206, 0));
+    animation: dnav-strip-drift 18s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  /* fine grain */
+  .dnav-strip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .dnav-strip-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 100%;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  /* announcement (left) */
+  .dnav-news {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .dnav-strip.is-news-off .dnav-news {
+    display: none;
+  }
+
+  .dnav-strip .dnav-news-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .dnav-strip .dnav-news-link:hover,
+  .dnav-strip .dnav-news-link:focus {
+    color: #fff !important;
+  }
+
+  .dnav-news-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dnav-news-kicker {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .dnav-news-go {
+    display: inline-flex;
+    flex: none;
+    margin-left: -0.25rem;
+    opacity: 0.7;
+    transition: transform 0.25s var(--dn-ease), opacity 0.25s var(--dn-ease);
+  }
+
+  .dnav-strip .dnav-news-link:hover .dnav-news-go,
+  .dnav-strip .dnav-news-link:focus-visible .dnav-news-go {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+
+  .dnav-strip .dnav-news-close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: color 0.2s var(--dn-ease);
+  }
+
+  .dnav-strip .dnav-news-close:hover {
+    color: #fff;
+  }
+
+  /* links (right) */
+  .dnav-strip .dnav-quick {
+    display: flex;
+    align-items: center;
+    margin: 0 0 0 auto !important;
+    padding: 0;
+    list-style: none;
+    font-size: inherit !important;
+  }
+
+  .dnav-quick li {
+    display: flex;
+    align-items: center;
+  }
+
+  /* middot between links (empty alt text keeps screen readers quiet) */
+  .dnav-quick li + li::before {
+    content: "\00B7";
+    content: "\00B7" / "";
+    margin: 0 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .dnav-strip .dnav-quick a,
+  .dnav-strip .dnav-quick-theme {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: color 0.2s var(--dn-ease);
+  }
+
+  .dnav-strip .dnav-quick a:hover,
+  .dnav-strip .dnav-quick a:focus,
+  .dnav-strip .dnav-quick-theme:hover,
+  .dnav-strip .dnav-quick-theme:focus {
+    color: #fff !important;
+  }
+
+  .dnav-quick i {
+    font-size: 0.8rem;
+    line-height: 1;
+  }
+
+  /* GitHub: the organisation name, set as code */
+  .dnav-strip .dnav-quick-code {
+    padding: 0;
+    background: none;
+    font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.6875rem;
+    color: inherit;
+  }
+
+  /* costum.css turns every hovered button blue and the GitHub icon cyan:
+     in the strip, hover only brightens to white */
+  .dnav-strip .dnav-quick i,
+  .dnav-strip .dnav-quick i:hover {
+    color: inherit !important;
+  }
+
+  .dnav-strip button.dnav-quick-theme:hover,
+  .dnav-strip button.dnav-news-close:hover {
+    background-color: transparent !important;
+  }
+
+  /* the hexagon, in white. The PNG has empty space below the shape (it
+     fills rows 1-105 of 128), so it is sized for the shape to be as tall as
+     the icons (~12px) and moved down to centre the shape, not the image */
+  .dnav-strip .dnav-quick-logo {
+    display: block;
+    width: auto !important;
+    height: 0.92rem !important;
+    transform: translateY(0.08rem);
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+    transition: opacity 0.2s var(--dn-ease);
+  }
+
+  /* Zenodo's "ze" mark (static/images/zenodo-mark.png, white on
+     transparent, cropped to the letters): lower-case letters, so a little
+     shorter than the icons */
+  .dnav-strip .dnav-quick-zenodo {
+    display: block;
+    width: auto !important;
+    height: 0.7rem !important;
+    opacity: 0.7;
+    transition: opacity 0.2s var(--dn-ease);
+  }
+
+  .dnav-strip .dnav-quick a:hover .dnav-quick-zenodo,
+  .dnav-strip .dnav-quick a:focus .dnav-quick-zenodo,
+  .dnav-strip .dnav-quick a:hover .dnav-quick-logo,
+  .dnav-strip .dnav-quick a:focus .dnav-quick-logo {
+    opacity: 1;
+  }
+
+  .dnav-strip a:focus-visible,
+  .dnav-strip button:focus-visible {
+    outline: 2px solid #84cdce;
+    outline-offset: 2px;
+  }
+
+  /* the strip has metapsy.org / GitHub / theme: the bar keeps Topics and search */
+  .dnav-actions > .dnav-action:not(#dnav-search-open) {
+    display: none !important;
+  }
+}
+
+@keyframes dnav-strip-drift {
+  from { transform: translateX(-30%); }
+  to   { transform: translateX(190%); }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .dnav-strip::before {
+    animation: none;
+    transform: translateX(60%);
+  }
 }

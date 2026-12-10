@@ -14,3 +14,11 @@
   X-XSS-Protection = "1; mode=block"
   Referrer-Policy = "same-origin"
   Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+# Newest evidence summary for the top strip (static/js/docs-nav.js): metapsy.org's
+# feed, proxied so the browser can read it same-origin (that site sends no CORS header).
+[[redirects]]
+  from = "/metapsy-feed.xml"
+  to = "https://www.metapsy.org/patients/feed.xml"
+  status = 200
+  force = true

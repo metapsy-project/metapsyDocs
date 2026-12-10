@@ -1,5 +1,5 @@
 <!-- Navbar in the style of metapsy.org (styles: static/css/docs-modern.css,
-     behaviour: static/js/docs-nav.js). Gradient beam on top, dark bar with
+     behaviour: static/js/docs-nav.js). Gradient strip on top (768px+), dark bar with
      the metapsy.org brand (hexagon + METAPSY in Lexend Tera); "Topics" opens a panel built like the metapsy.org menus
      (a tile per section, footer row). Home / GitHub / theme sit right of a
      divider; on hover their label rolls out and the icons move along. Below 768px the bar is a
@@ -12,7 +12,29 @@
     <span class="dnav-blob dnav-blob--2"></span>
     <span class="dnav-blob dnav-blob--3"></span>
   </div>
-  <div class="dnav-beam" aria-hidden="true"></div>
+  {{- /* Strip above the bar (768px+), as on metapsy.org: newest evidence
+       summary on the left (dismissible; kept current by docs-nav.js from
+       metapsy.org's feed), metapsy.org / GitHub / Zenodo / theme (icon only) on the right.
+       Phones keep the plain island (the buttons stay in its menu). */ -}}
+  <div class="dnav-strip">
+    <div class="container dnav-strip-inner">
+      {{ with site.Params.news }}
+      <div class="dnav-news" data-news-id="{{ .url }}">
+        <a class="dnav-news-link" href="{{ .url }}" target="_blank" rel="noopener">
+          <span class="dnav-news-label"><span class="dnav-news-kicker">New evidence summary</span>&nbsp;&nbsp;<span class="dnav-news-title">{{ .label }}</span></span>
+          <span class="dnav-news-go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <button class="dnav-news-close" type="button" aria-label="Dismiss announcement"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      </div>
+      {{ end }}
+      <ul class="dnav-quick" aria-label="Metapsy links">
+        <li><a href="https://www.metapsy.org" target="_blank" rel="noopener"><img class="dnav-quick-logo" src="/images/metapsy-hexagon.png" alt="" width="10" height="12" decoding="async" />metapsy.org</a></li>
+        <li><a href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="metapsy-project on GitHub"><i class="bi-github" aria-hidden="true"></i><code class="dnav-quick-code">metapsy-project</code></a></li>
+        <li><a href="https://zenodo.org/communities/metapsy/" target="_blank" rel="noopener" aria-label="Metapsy on Zenodo"><img class="dnav-quick-zenodo" src="/images/zenodo-mark.png" alt="" width="15" height="11" decoding="async" />Zenodo</a></li>
+        <li><button type="button" class="dnav-quick-theme" title="Switch between light and dark mode" onclick="toggleTheme(); return false;" aria-label="Switch between light and dark mode"><i class="bi-brightness-high dnav-mode-light" aria-hidden="true"></i><i class="bi-moon dnav-mode-dark" aria-hidden="true"></i></button></li>
+      </ul>
+    </div>
+  </div>
   <div class="container dnav-bar">
     <a class="dnav-brand" href="{{ site.BaseURL | relLangURL }}" aria-label="Metapsy Documentation home">
       <span class="dnav-logo">

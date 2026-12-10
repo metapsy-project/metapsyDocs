@@ -590,7 +590,7 @@ footer p.footer-copyright {
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    border-radius: 0;
+    border-radius: 0 !important; /* square on desktop; button is hidden on mobile */
     border: 1px solid var(--hr-color, rgba(0,0,0,.1));
     background: var(--body-color);
     color: var(--text-color);

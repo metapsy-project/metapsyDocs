@@ -148,11 +148,18 @@ html:not(.theme-dark) .dnav-menu {
   color: var(--dn-dark);
 }
 
+html:not(.theme-dark) .dnav-menu {
+  /* sit on the white bar's bottom edge (covers the header hairline) */
+  margin-top: -1px;
+}
+
 html:not(.theme-dark) .dnav-menu-inner {
   background-color: #fff;
   border: 1px solid var(--hr-color, rgba(0, 0, 0, 0.08));
+  border-top: 0; /* continuous with the bar, same as dark mode */
   border-radius: 0;
   box-shadow: 0 1rem 2.5rem -0.75rem rgba(34, 45, 50, 0.18);
+  margin-top: 0;
 }
 
 html:not(.theme-dark) .dnav .dnav-feature {
@@ -295,17 +302,17 @@ body:not(.page-home) .dnav-blobs {
   animation: dnav-blob-drift-3 16s ease-in-out infinite alternate;
 }
 
-/* dark bar: same positions, kept soft so they don't compete with the nav */
+/* dark bar: same motion, much quieter so they don't compete with the type */
 html.theme-dark .dnav-blob--1 {
-  background: radial-gradient(closest-side, rgba(3, 114, 183, 0.16), transparent);
+  background: radial-gradient(closest-side, rgba(3, 114, 183, 0.07), transparent);
 }
 
 html.theme-dark .dnav-blob--2 {
-  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.12), transparent);
+  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.05), transparent);
 }
 
 html.theme-dark .dnav-blob--3 {
-  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.1), rgba(3, 114, 183, 0.04) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(94, 186, 189, 0.045), rgba(3, 114, 183, 0.02) 55%, transparent);
 }
 
 @keyframes dnav-blob-drift-1 {
@@ -2278,10 +2285,10 @@ html.theme-dark .breadcrumb-bar .breadcrumb-item a {
   color: #9ecce0 !important;
 }
 
-/* Keep the breadcrumb dropdown above the page content. */
+/* Breadcrumb scrolls away with the page (not sticky / fixed). The sibling
+   switcher menu still layers correctly via .crumb-switch { position: relative }. */
 .breadcrumb-bar {
-  position: relative;
-  z-index: 1010;
+  position: static;
 }
 
 /* ---------- Breadcrumb: sibling-page switcher on the last crumb ---------- */

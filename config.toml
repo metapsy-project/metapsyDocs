@@ -51,6 +51,13 @@ light_color = "#f8f9fa"
 contact_form_action = "#" # contact form works with : https://formspree.io
 
 
+# Top strip, left: the newest evidence summary on metapsy.org. In the browser
+# static/js/docs-nav.js reads metapsy.org's feed and shows the newest one;
+# this is what shows until then (or if the feed can't be reached).
+[params.news]
+label = 'Is "response" a sufficient outcome for psychotherapy?'
+url = "https://www.metapsy.org/patients/response-as-outcome"
+
 ############################## social links ##############################
 # [[params.social]]
 # icon = "ti-facebook" # themify icon pack : https://themify.me/themify-icons

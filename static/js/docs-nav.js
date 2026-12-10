@@ -201,3 +201,69 @@
     }
   });
 })();
+
+// Top strip (layouts/partials/navigation.html, 768px+): the announcement on
+// the left shows the newest evidence summary on metapsy.org. The page ships
+// the one named in config.toml ([params.news]); here it is swapped for the
+// newest item of metapsy.org's feed, read through the same-origin proxy in
+// netlify.toml (/metapsy-feed.xml) and kept for the visit in sessionStorage.
+// The close button hides it until a newer summary appears.
+(function () {
+  var strip = document.querySelector(".dnav-strip");
+  var news = strip && strip.querySelector(".dnav-news");
+  if (!news) return;
+  var KEY = "metapsy-news-dismissed";
+  var CACHE = "metapsy-news-latest";
+  var link = news.querySelector(".dnav-news-link");
+  var title = news.querySelector(".dnav-news-title");
+
+  function store(kind, k, v) {
+    try {
+      var s = window[kind];
+      if (v === undefined) return s.getItem(k);
+      s.setItem(k, v);
+    } catch (e) { /* storage off: just don't remember */ }
+    return null;
+  }
+
+  function sync() {
+    var id = news.getAttribute("data-news-id");
+    strip.classList.toggle("is-news-off", !!id && store("localStorage", KEY) === id);
+  }
+
+  function show(item) {
+    if (!item || !item.title || !/^https:\/\/(www\.)?metapsy\.org\//.test(item.url)) return;
+    title.textContent = item.title;
+    link.href = item.url;
+    news.setAttribute("data-news-id", item.url);
+    sync();
+  }
+
+  sync();
+  news.querySelector(".dnav-news-close").addEventListener("click", function () {
+    store("localStorage", KEY, news.getAttribute("data-news-id") || "");
+    sync();
+  });
+
+  // phones never show the strip
+  if (window.matchMedia("(max-width: 767.98px)").matches || !window.fetch || !window.DOMParser) return;
+  var cached = store("sessionStorage", CACHE);
+  if (cached) {
+    try { show(JSON.parse(cached)); return; } catch (e) { /* refetch */ }
+  }
+  fetch("/metapsy-feed.xml", { credentials: "omit" })
+    .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+    .then(function (xml) {
+      var doc = new DOMParser().parseFromString(xml, "application/xml");
+      var first = doc.querySelector("item");
+      if (!first) return;
+      var get = function (tag) {
+        var el = first.querySelector(tag);
+        return el ? el.textContent.trim() : "";
+      };
+      var item = { title: get("title"), url: get("link").replace(/\.html$/, "") };
+      store("sessionStorage", CACHE, JSON.stringify(item));
+      show(item);
+    })
+    .catch(function () { /* keep the config.toml fallback */ });
+})();
