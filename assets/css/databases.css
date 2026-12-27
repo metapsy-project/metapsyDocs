@@ -105,11 +105,6 @@
 @media (prefers-reduced-motion: reduce) { .db-tiles i { animation: none; } }
 body.immersive-reader-active .db-tiles { display: none; }
 @media print { .db-tiles { display: none; } }
-#content .db-back:any-link {
-  display: inline-block;
-  margin-bottom: 0.6rem;
-  font-size: 0.875rem;
-}
 #content .db-head #title {
   margin: 0;
   color: var(--title-text) !important;
@@ -170,7 +165,7 @@ body.immersive-reader-active .db-tiles { display: none; }
 .db-contact strong { font-weight: 600; }
 #content .db-contact a:any-link { color: var(--article-link) !important; font-weight: 500; text-decoration: none !important; }
 .db-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem; }
-#content .db-actions :is(a:any-link, button) {
+#content :is(.db-actions :is(a:any-link, button), a.db-back:any-link) {
   padding: 0.5rem 0.9rem;
   border: 0;
   border-radius: var(--r-pill);
@@ -183,7 +178,14 @@ body.immersive-reader-active .db-tiles { display: none; }
   white-space: nowrap;
   cursor: pointer;
 }
-#content .db-actions a:any-link:hover { background: color-mix(in srgb, var(--db-ink) 10%, transparent); }
+#content :is(.db-actions a, a.db-back):any-link:hover { background: color-mix(in srgb, var(--db-ink) 10%, transparent); }
+/* The way back, above the title: its text starts where the title does. */
+#content a.db-back:any-link {
+  display: block;
+  width: fit-content;
+  margin: -0.3rem 0 0.35rem -0.75rem;
+  padding: 0.3rem 0.75rem;
+}
 #content .db-actions button.db-download {
   margin-left: 0.25rem;
   padding-inline: 1.1rem;
