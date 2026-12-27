@@ -169,7 +169,7 @@
 }
 .page-home a.topic-card {
   position: relative;
-  padding: 1.2rem 1.25rem 2.5rem; /* below: room for the arrow */
+  padding: 1.05rem 1.25rem 1.15rem;
   border-radius: var(--r-md);
   background: var(--title-box); /* as the page titles */
   text-decoration: none;
@@ -202,11 +202,11 @@
   color: var(--home-copy);
   line-height: 1.45;
 }
-/* the arrow slides into the corner */
+/* the arrow slides in at the end of the title line */
 .topic-card-arrow {
   position: absolute;
-  right: 1.1rem;
-  bottom: 0.95rem;
+  top: 1.25rem;
+  right: 1.25rem;
   width: 1rem;
   height: 1rem;
   color: var(--home-copy);
