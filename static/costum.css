@@ -845,7 +845,9 @@ header .navbar {
 
 #single-section.two-column-layout .two-column-container {
     width: 100%;
-    max-width: 1560px;
+    /* the article (#content) and the two side columns at their widest: on wide
+       windows the side columns stay next to the text */
+    max-width: calc(51rem + 2 * 16.75rem);
     margin: 0 auto;
 }
 #single-section.two-column-layout .two-column-row {
