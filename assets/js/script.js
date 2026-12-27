@@ -88,6 +88,36 @@ if (generatePDF) {
   });
 }
 
+// Copy buttons for the code blocks
+if (navigator.clipboard) document.querySelectorAll('.highlight').forEach(function (block) {
+  var code = block.querySelector('pre code');
+  if (!code) return;
+  var button = document.createElement('button');
+  var timer;
+  function show(copied) {
+    button.classList.toggle('copied', copied);
+    button.title = copied ? 'Copied' : 'Copy code';
+    button.setAttribute('aria-label', button.title);
+    button.innerHTML = '<i class="bi ' + (copied ? 'bi-check' : 'bi-clipboard') + '" aria-hidden="true"></i>';
+  }
+  button.type = 'button';
+  button.className = 'code-copy';
+  button.setAttribute('aria-live', 'polite');
+  button.dataset.html2canvasIgnore = ''; // not in the PDF export
+  button.addEventListener('click', function () {
+    navigator.clipboard.writeText(code.textContent.trimEnd()).then(function () {
+      show(true);
+      clearTimeout(timer);
+      timer = setTimeout(show, 2000, false);
+    }, function () {
+      // Copying is blocked: select the code for Ctrl/Cmd + C instead.
+      window.getSelection().selectAllChildren(code);
+    });
+  });
+  show(false);
+  block.appendChild(button);
+});
+
 // Citation copy function
 function copyCitation(citationId, button) {
   var citationDiv = document.getElementById(citationId);

@@ -1599,9 +1599,6 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
 @media (min-width: 992px) {
   body:not(.page-home) .dnav { width: 88%; } /* room on both sides on every screen */
 }
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  #single-section #content.p-lg-5 { padding: 2rem !important; }
-}
 @media (min-width: 768px) and (max-width: 991.98px) {
   body:not(.page-home) .dnav-brand-sub,
   .dnav-search-label, #dnav-search-open kbd { display: none; }
@@ -1700,6 +1697,18 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
 }
 @media (max-width: 991.98px) {
   #content { max-width: 47rem; }
+}
+/* The same space on the left, right and top of the text: 5rem from 1280px on,
+   less on narrower screens. The three columns stop growing once the text is
+   45rem wide, so that the side gaps do not grow either. */
+@media (min-width: 992px) {
+  #single-section { --text-gap: clamp(2rem, 2rem + (100vw - 62rem) / 6, 5rem); }
+  #single-section.two-column-layout .two-column-container { max-width: 88.5rem; } /* 2 × 16.75rem sidebar + 45rem text + 2 × 5rem gap */
+  #single-section.two-column-layout #content-column { max-width: 55rem; }
+  #single-section #content.p-lg-5 {
+    max-width: 55rem;
+    padding: var(--text-gap) var(--text-gap) 3rem !important;
+  }
 }
 #content :is(h1,h2,h3,h4,h5,h6)[id] { scroll-margin-top: calc(var(--docs-header-height) + 1.5rem); }
 #content #title {
@@ -1810,12 +1819,67 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   #content .content .table-compact table { font-size: 0.75rem; }
   #content .content .table-compact :is(th, td) { padding: 0.3rem 0.4rem !important; }
 }
+/* Code colors for both modes. Hugo writes the class names (markup.highlight in config.toml). */
+#content {
+  --code-bg: #f5f8fa;
+  --code-line: var(--article-rule);
+  --code-text: #2b3b47;
+  --code-comment: #5f6f7b;
+  --code-keyword: #a02c5a;
+  --code-name: #0a5f94;
+  --code-string: #2a6b3c;
+  --code-number: #7442a8;
+}
+.theme-dark #content {
+  --code-bg: #272822;
+  --code-line: transparent;
+  --code-text: #f8f8f2;
+  --code-comment: #75715e;
+  --code-keyword: #f92672;
+  --code-name: #a6e22e;
+  --code-string: #e6db74;
+  --code-number: #ae81ff;
+}
+.highlight :is(.c, .c1, .cm) { color: var(--code-comment); }
+.highlight :is(.k, .kn, .kd, .kr, .o, .ow, .nt) { color: var(--code-keyword); }
+.highlight :is(.nf, .nb, .nx) { color: var(--code-name); }
+.highlight :is(.s, .s1, .s2, .se) { color: var(--code-string); }
+.highlight :is(.m, .mi, .mf, .kc) { color: var(--code-number); }
+/* Copy button (assets/js/script.js). It stays in place when long lines scroll. */
+#content .highlight { position: relative; margin-bottom: 1rem; }
+#content .highlight pre { margin: 0; padding-right: 3.25rem; }
+#content .highlight .code-copy {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  color: var(--code-text);
+  background: var(--code-bg);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+#content .highlight .code-copy i { margin: 0; line-height: 1; opacity: 0.7; }
+#content .highlight .code-copy:is(:hover, :focus-visible, .copied) { border-color: color-mix(in srgb, currentColor 25%, transparent); }
+#content .highlight .code-copy:is(:hover, :focus-visible, .copied) i { opacity: 1; }
+#content .highlight .code-copy.copied { color: var(--code-name); }
+@media print { #content .highlight .code-copy { display: none; } }
 /* Code blocks: the inline code style above must not paint over the highlighting. */
 #content .content pre {
   padding: 0.9rem 1rem;
-  border: 0;
+  border: 1px solid var(--code-line);
   border-radius: var(--r-sm);
+  color: var(--code-text);
+  background: var(--code-bg);
   overflow-x: auto;
+  tab-size: 4;
   white-space: pre !important;
 }
 #content .content pre code {

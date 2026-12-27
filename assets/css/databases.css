@@ -5,7 +5,6 @@
   --db-ink: #075f85;
   --db-button: #0372b7;
   --db-button-hover: #02609b;
-  padding-top: 2.25rem !important;
 }
 .theme-dark #single-section:is(.database-index,.database-entry) #content {
   --db-soft: var(--dm-raised);

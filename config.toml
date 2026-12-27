@@ -13,6 +13,11 @@ disableLanguages = ["fr"]
 [markup.goldmark.renderer]
 unsafe = true
 
+# Code blocks get class names instead of fixed colors; the light and dark
+# colors are in static/css/docs-modern.css
+[markup.highlight]
+noClasses = false
+
 # Table of contents for "On this page" (h2–h4)
 [markup.tableOfContents]
 startLevel = 2
