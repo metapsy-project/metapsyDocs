@@ -1,15 +1,5 @@
 <nav class="dnav" id="dnav" aria-label="Main">
   <div class="container dnav-bar">
-    {{ if .IsHome }}
-    <div class="dnav-partners">
-      <a class="dnav-partner" href="https://vu.nl/en" target="_blank" rel="noopener">
-        <img src="/images/partner-vu.webp" alt="Vrije Universiteit Amsterdam" width="43" height="18" decoding="async" />
-      </a>
-      <span class="dnav-partner">
-        <img src="/images/partner-who-cc.webp" alt="WHO Collaborating Centre for Research and Dissemination of Psychological Interventions" width="163" height="32" decoding="async" />
-      </span>
-    </div>
-    {{ end }}
     <a class="dnav-brand" href="{{ site.BaseURL | relLangURL }}" aria-label="Metapsy Documentation home">
       <span class="dnav-logo">
         <img src="/images/metapsy-hexagon.png" alt="" width="25" height="30" decoding="async" />
@@ -19,6 +9,14 @@
     </a>
 
     {{ if .IsHome }}
+    <div class="dnav-partners">
+      <a class="dnav-partner" href="https://vu.nl/en" target="_blank" rel="noopener">
+        <img src="/images/partner-vu.webp" alt="Vrije Universiteit Amsterdam" width="43" height="18" decoding="async" />
+      </a>
+      <span class="dnav-partner">
+        <img src="/images/partner-who-cc.webp" alt="WHO Collaborating Centre for Research and Dissemination of Psychological Interventions" width="163" height="32" decoding="async" />
+      </span>
+    </div>
     {{ partial "theme-switch.html" . }}
     {{ else }}
     <button type="button" class="mobile-toc-btn" id="mobile-toc-btn" aria-label="Open documentation navigation" aria-controls="docs-navigation" aria-expanded="false">
