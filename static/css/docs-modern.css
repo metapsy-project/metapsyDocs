@@ -1536,7 +1536,7 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
     max-width: var(--bar-w);
     margin-inline: auto;
     border: 1px solid var(--hr-color);
-    border-radius: var(--r-pill);
+    border-radius: var(--r-lg); /* as the title boxes */
     background: var(--white-color);
     box-shadow: 0 0.5rem 1.4rem -0.6rem rgba(27, 50, 68, 0.2);
     pointer-events: auto;
@@ -1723,7 +1723,7 @@ html body.page-home .site-header .dnav-header .dnav {
   margin-inline: auto;
   overflow: visible;
   border: 1px solid var(--bar-line);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-lg);
   /* a little of the hero shows through */
   background: color-mix(in srgb, var(--bar-fill) 40%, transparent);
   -webkit-backdrop-filter: blur(4px);
@@ -1746,7 +1746,6 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
 @media (max-width: 767.98px) {
   body.page-home { --bar-h: 3.5rem; --bar-gap: 0.5rem; }
   body.page-home .site-header .dnav-header { padding-inline: 0.6rem; }
-  html body.page-home .site-header .dnav-header .dnav { border-radius: var(--r-lg); }
   body.page-home .dnav-bar { padding-inline: 1rem 0.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
