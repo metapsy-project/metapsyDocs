@@ -68,7 +68,7 @@
 
 .page-home .dhero-title {
   width: fit-content;
-  margin: 0 auto 1.75rem;
+  margin: 0 auto 0.75rem;
   font-size: clamp(1.75rem, 1.2rem + 1.65vw, 2.625rem);
   color: var(--home-heading) !important;
   font-weight: 650;
@@ -241,7 +241,6 @@
   .hero-flow { --fade: linear-gradient(#000 88%, transparent); }
   .page-home .dhero-title {
     font-size: clamp(1.5625rem, 8vw, 1.875rem);
-    margin-bottom: 1.375rem;
   }
   .dhero #search { height: 3rem; }
   .page-home .home-topics { max-width: 37rem; padding: 0.5rem 1.25rem 2rem; }
