@@ -6,6 +6,10 @@
   --db-button: #0372b7;
   --db-button-hover: #02609b;
 }
+@media (min-width: 992px) {
+  /* Entries start with the small back link: center it on the first sidebar rows. */
+  #single-section.database-entry #content { padding-top: calc(var(--text-top) + 5px) !important; }
+}
 .theme-dark #single-section:is(.database-index,.database-entry) #content {
   --db-soft: var(--dm-raised);
   --db-ink: var(--dm-link);

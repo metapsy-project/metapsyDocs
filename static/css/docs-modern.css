@@ -1599,6 +1599,9 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
 @media (min-width: 992px) {
   body:not(.page-home) .dnav { width: 88%; } /* room on both sides on every screen */
 }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #single-section #content.p-lg-5 { padding: 2rem !important; }
+}
 @media (min-width: 768px) and (max-width: 991.98px) {
   body:not(.page-home) .dnav-brand-sub,
   .dnav-search-label, #dnav-search-open kbd { display: none; }
@@ -1698,17 +1701,12 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
 @media (max-width: 991.98px) {
   #content { max-width: 47rem; }
 }
-/* The same space on the left, right and top of the text: 5rem from 1280px on,
-   less on narrower screens. The three columns stop growing once the text is
-   45rem wide, so that the side gaps do not grow either. */
+/* The page title and the first rows of both sidebars start on one line. */
 @media (min-width: 992px) {
-  #single-section { --text-gap: clamp(2rem, 2rem + (100vw - 62rem) / 6, 5rem); }
-  #single-section.two-column-layout .two-column-container { max-width: 88.5rem; } /* 2 × 16.75rem sidebar + 45rem text + 2 × 5rem gap */
-  #single-section.two-column-layout #content-column { max-width: 55rem; }
-  #single-section #content.p-lg-5 {
-    max-width: 55rem;
-    padding: var(--text-gap) var(--text-gap) 3rem !important;
-  }
+  #single-section { --text-top: 3.5rem; }
+  #single-section #content.p-lg-5 { padding-top: var(--text-top) !important; }
+  /* A margin, so that the sidebars still move up to the bar on scroll. */
+  :is(.docs-sidebar, .on-this-page-sidebar) { margin-top: calc(var(--text-top) - 1rem); }
 }
 #content :is(h1,h2,h3,h4,h5,h6)[id] { scroll-margin-top: calc(var(--docs-header-height) + 1.5rem); }
 #content #title {
