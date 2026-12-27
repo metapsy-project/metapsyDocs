@@ -206,6 +206,10 @@ Shows a thumbnail, and only loads the YouTube player once it is clicked.
 
 To keep pages small, the site only includes the [Themify icons](https://themify.me/themify-icons) (`ti-...`) that are actually used. After adding a new one, run `python3 scripts/subset-icons.py` and commit the changed files.
 
+### Page Summaries
+
+The star button in the navigation bar opens a short summary of the current page. The texts are stored in `data/summaries.yaml`, with the path of the page as the key (e.g. `/databases/ocd-psyctr/`). They were written by Claude (AI). Update a summary when the content of its page changes, and add one for each new page. Pages without an entry do not show the button.
+
 ### Media Upload
 
 Using the `Media` menu in the CMS, you can upload images, PDFs, files etc. After the upload, files are saved in the `images/uploads` folder. So, if you want to use e.g. `sample.pdf` in a documentation entry, you have to use `images/uploads/sample.pdf` as the URL. 

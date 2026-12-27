@@ -711,7 +711,7 @@ html.theme-dark .dnav-search-pop__kbd {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: 50%;
   background: transparent;
   color: #6c7a83;
   cursor: pointer;
@@ -720,7 +720,7 @@ html.theme-dark .dnav-search-pop__kbd {
 .dnav-search-pop__close:hover,
 .dnav-search-pop__close:focus-visible {
   color: #24323a;
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.06) !important; /* over the global blue button:hover */
   outline: none;
 }
 
@@ -731,7 +731,7 @@ html.theme-dark .dnav-search-pop__close {
 html.theme-dark .dnav-search-pop__close:hover,
 html.theme-dark .dnav-search-pop__close:focus-visible {
   color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.08) !important;
 }
 
 body.dnav-search-open {
@@ -1478,12 +1478,18 @@ svg.icon.r-logo {
   }
 }
 
-/* Reading pages: a compact bar that floats over the page, as on mobile. */
+/* From tablets on, the bar is as wide as the topic boxes on the start page. */
+@media (min-width: 768px) { :root { --bar-w: 690px; } }
+@media (min-width: 992px) { :root { --bar-w: 930px; } }
+@media (min-width: 1200px) { :root { --bar-w: 1110px; } }
+
+/* Reading pages: a free-standing bar over the page, as on the start page. */
 .site-header { display: contents; }
-body:not(.page-home) { background: var(--white-color) !important; } /* no band behind the floating bar */
+body:not(.page-home) { background: var(--white-color) !important; } /* no band behind the bar */
 /* Scrolled text fades out behind the bar, so none shows in the gap above it.
    (On phones .site-header has no box, so the fade sits on .dnav-header.) */
-body:not(.page-home) :is(.site-header, .dnav-header)::before {
+body:not(.page-home) :is(.site-header, .dnav-header)::before,
+body.page-home .dnav-header::before {
   content: "";
   position: absolute;
   inset: -1px 0 0; /* 1px extra: rounding can leave a hairline at the screen edge */
@@ -1491,6 +1497,9 @@ body:not(.page-home) :is(.site-header, .dnav-header)::before {
   background: linear-gradient(var(--white-color) 50%, transparent);
   pointer-events: none;
 }
+/* The start page needs it only once the hero has scrolled under the bar. */
+body.page-home .dnav-header::before { opacity: 0; transition: opacity 0.2s var(--dn-ease); }
+body.page-home .dnav-header.is-scrolled::before { opacity: 1; }
 /* An open page list or menu dims the page, the fade would glow through. */
 body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::before { opacity: 0; }
 @media (min-width: 768px) {
@@ -1499,7 +1508,7 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
 .dnav-search-label, #dnav-search-open kbd { display: none; }
 
 @media (min-width: 768px) {
-  :root { --docs-header-height: 5rem; } /* gap above + bar + a little air */
+  :root { --docs-header-height: 4.25rem; } /* the bar reaches a little below it */
 
   body:not(.page-home) .site-header {
     position: sticky;
@@ -1507,13 +1516,13 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
     z-index: 1030;
     display: block;
     height: var(--docs-header-height);
-    padding: 0.75rem 1.25rem 0;
+    padding: 1.125rem 1.25rem 0;
     pointer-events: none; /* the page stays clickable beside the bar */
     transition: transform 0.32s var(--dn-ease);
   }
   /* Out of the way while reading on; stays for keyboard users inside it. */
   body:not(.page-home) .site-header:has(.is-hidden):not(:has(:focus-visible)) {
-    transform: translateY(-120%);
+    transform: translateY(-155%);
   }
 
   body:not(.page-home) .dnav-header {
@@ -1524,25 +1533,23 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
   }
 
   body:not(.page-home) .dnav {
-    max-width: 80rem;
+    max-width: var(--bar-w);
     margin-inline: auto;
     border: 1px solid var(--hr-color);
     border-radius: var(--r-pill);
-    background: color-mix(in srgb, var(--white-color) 88%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
+    background: var(--white-color);
     box-shadow: 0 0.5rem 1.4rem -0.6rem rgba(27, 50, 68, 0.2);
     pointer-events: auto;
   }
   html.theme-dark body:not(.page-home) .dnav {
     border-color: var(--dm-line);
-    background: color-mix(in srgb, var(--dn-dark2) 90%, transparent);
+    background: var(--dn-dark2);
     box-shadow: none;
   }
 
   body:not(.page-home) .dnav-bar {
     max-width: none;
-    padding-inline: 1.6rem 0.625rem; /* right: as much as above and below the buttons */
+    padding-inline: 2.25rem 0.625rem; /* right: as much as above and below the buttons */
   }
 
   /* The list opens just below the bar; the padding keeps the hover alive. */
@@ -1550,7 +1557,10 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
 
   body:not(.page-home) .dnav-brand { gap: 0.7rem; }
   body:not(.page-home) .dnav-logo { font-size: 1.05rem; }
-  body:not(.page-home) .dnav-actions { margin-left: 0; }
+  /* 40px buttons side by side, so that the search field, the icons and the end
+     of the bar are all about 1.35rem apart */
+  body:not(.page-home) .dnav-actions { gap: 0; margin-left: 0; }
+  .dnav #dnav-search-open { margin-right: 0.6875rem; }
 
   /* Light/dark switch: a round button with a soft highlight, no label box */
   .dnav #mode-switch-inner.dnav-action {
@@ -1596,17 +1606,6 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
 @media (prefers-reduced-motion: reduce) {
   body:not(.page-home) .site-header { transition: none; }
 }
-@media (min-width: 992px) {
-  body:not(.page-home) .dnav { width: 88%; } /* room on both sides on every screen */
-}
-/* At the top of a page, the bar floats halfway between the strip and the text.
-   The negative margin keeps the page in place; on scroll, the bar moves up. */
-@media (min-width: 768px) {
-  body:not(.page-home) .site-header { --bar-drop: 1rem; margin-block: var(--bar-drop) calc(-1 * var(--bar-drop)); }
-}
-@media (min-width: 992px) {
-  body:not(.page-home) .site-header { --bar-drop: 1.875rem; }
-}
 @media (min-width: 992px) and (max-width: 1199.98px) {
   #single-section #content.p-lg-5 { padding: 2rem !important; }
 }
@@ -1616,31 +1615,102 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
   .dnav #dnav-search-open { width: 2.5rem; justify-content: center; padding: 0 !important; }
 }
 @media (max-width: 767.98px) {
+  body .dnav :is(.dnav-bar, .dnav-brand) { min-height: 3.5rem; }
+  .dnav .dnav-bar { max-width: none; } /* not the narrower Bootstrap container */
   .dnav .mobile-toc-btn { margin-left: auto; }
   .dnav .mobile-toc-btn + .dnav-toggler { margin-left: 0.35rem; }
 }
 
 
-/* Start page: the bar hangs from the top edge like a notch, over the hero. It
+/* Star button and the page summary it opens, below the right end of the bar */
+body:not(:has(#page-summary)) #dnav-summary-open { display: none !important; }
+.dnav-summary {
+  position: absolute;
+  z-index: 2;
+  top: 4.75rem;
+  right: 0.6rem;
+  left: 0.6rem;
+  padding: 1rem 1.15rem 0.9rem;
+  border: 1px solid var(--hr-color);
+  border-radius: var(--r-lg);
+  background: var(--white-color);
+  box-shadow: 0 12px 30px rgba(27, 50, 68, 0.14);
+  color: #404e5b;
+  pointer-events: auto;
+}
+.dnav-action-ico .dnav-stars { width: 1.25rem; height: 1.25rem; }
+.dnav-summary[hidden] { display: none; }
+.dnav-summary:focus { outline: 0; }
+.dnav-summary p { margin: 0; }
+.dnav-summary .dnav-summary-head { color: #1b4b66; font-size: 0.9375rem !important; font-weight: 650; line-height: 1.4 !important; }
+.dnav-summary .dnav-summary-text { margin-top: 0.4rem; font-size: 0.9375rem !important; line-height: 1.55 !important; text-wrap: pretty; }
+.dnav-summary .dnav-summary-note { margin-top: 0.7rem; color: #596c7b; font-size: 0.75rem !important; line-height: 1.4 !important; }
+.dnav-summary .dnav-summary-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.7rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #596c7b;
+}
+.dnav-summary .dnav-summary-close:hover { background: rgba(0, 0, 0, 0.06) !important; }
+.dnav-summary-close:focus-visible { outline: 2px solid rgb(94, 186, 189); outline-offset: 1px; }
+html.theme-dark .dnav-summary {
+  border-color: var(--dm-line);
+  background: var(--dn-dark2);
+  box-shadow: none;
+  color: var(--dm-text);
+}
+html.theme-dark .dnav-summary .dnav-summary-head { color: var(--dm-title); }
+html.theme-dark .dnav-summary :is(.dnav-summary-note, .dnav-summary-close) { color: var(--dm-muted); }
+html.theme-dark .dnav-summary .dnav-summary-close:hover { background: rgba(255, 255, 255, 0.08) !important; }
+@media (min-width: 768px) {
+  .dnav-summary {
+    top: 5.5rem;
+    right: calc(50% - var(--bar-w) / 2);
+    left: auto;
+    width: 25rem;
+  }
+  .dnav #dnav-summary-open.dnav-action { width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+  html.theme-dark .dnav #dnav-summary-open.dnav-action:is(:hover, :focus-visible) {
+    color: #fff !important;
+    background-color: rgba(255, 255, 255, 0.09) !important;
+  }
+  #dnav-summary-open .dnav-action-tip { border-radius: var(--r-sm); }
+  #dnav-summary-open[aria-expanded="true"] .dnav-action-tip { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dnav-summary:not([hidden]) { animation: dnav-summary-in 0.18s var(--dn-ease); }
+}
+@keyframes dnav-summary-in { from { opacity: 0; transform: translateY(-4px); } }
+@media print { .dnav-summary { display: none; } }
+
+/* Start page: the same free-standing bar, over the hero. It
    carries the logos and the light/dark switch, and is as wide as the bar on
    the other pages. */
 body.page-home {
-  --notch-h: 4.5rem;
-  --notch-fill: var(--white-color);
-  --notch-line: var(--hr-color);
+  --bar-h: 3.75rem;
+  --bar-gap: 1.125rem;
+  --bar-fill: var(--white-color);
+  --bar-line: var(--hr-color);
 }
 html.theme-dark body.page-home {
-  --notch-fill: var(--dn-dark2);
-  --notch-line: var(--dm-line);
+  --bar-fill: var(--dn-dark2);
+  --bar-line: var(--dm-line);
 }
-body.page-home .dnav-strip { z-index: 1031; } /* keeps the notch's shadow off the strip */
 body.page-home .site-header .dnav-header {
   position: sticky;
   top: 0;
   z-index: 1030;
-  height: var(--notch-h);
-  margin-bottom: calc(-1 * var(--notch-h)); /* the hero begins behind it */
-  padding: 0 1.25rem;
+  height: calc(var(--bar-gap) + var(--bar-h));
+  margin-bottom: calc(-1 * (var(--bar-gap) + var(--bar-h))); /* the hero begins behind it */
+  padding: var(--bar-gap) 1.25rem 0;
   overflow: visible;
   pointer-events: none;
   transition: transform 0.32s var(--dn-ease);
@@ -1649,22 +1719,23 @@ body.page-home .site-header .dnav-header.is-hidden:not(:has(:focus-visible)) {
   transform: translateY(-140%);
 }
 html body.page-home .site-header .dnav-header .dnav {
-  max-width: 80rem;
+  max-width: var(--bar-w);
   margin-inline: auto;
   overflow: visible;
-  border: 1px solid var(--notch-line);
-  border-top: 0;
-  border-radius: 0 0 1.75rem 1.75rem;
-  background: var(--notch-fill);
-  box-shadow: none;
-  filter: drop-shadow(0 0.5rem 0.6rem rgba(27, 50, 68, 0.07));
+  border: 1px solid var(--bar-line);
+  border-radius: var(--r-pill);
+  /* a little of the hero shows through */
+  background: color-mix(in srgb, var(--bar-fill) 40%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0.5rem 1.4rem -0.6rem rgba(27, 50, 68, 0.2);
   pointer-events: auto;
 }
-html.theme-dark body.page-home .site-header .dnav-header .dnav { filter: none; }
+html.theme-dark body.page-home .site-header .dnav-header .dnav { box-shadow: none; }
 body.page-home .dnav-bar {
   max-width: none;
-  min-height: var(--notch-h);
-  padding-inline: 1.6rem 0.625rem;
+  min-height: var(--bar-h);
+  padding-inline: 2.25rem 1.5rem;
 }
 body.page-home .dnav #mode-switch-inner.dnav-action {
   width: 2.5rem;
@@ -1673,13 +1744,10 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   border-radius: 50%;
 }
 @media (max-width: 767.98px) {
-  body.page-home { --notch-h: 3.875rem; }
+  body.page-home { --bar-h: 3.5rem; --bar-gap: 0.5rem; }
   body.page-home .site-header .dnav-header { padding-inline: 0.6rem; }
-  html body.page-home .site-header .dnav-header .dnav { border-radius: 0 0 1.25rem 1.25rem; }
-  body.page-home .dnav-bar { padding-inline: 1rem 0.4rem; }
-}
-@media (min-width: 992px) {
-  body.page-home .dnav { width: 88%; }
+  html body.page-home .site-header .dnav-header .dnav { border-radius: var(--r-lg); }
+  body.page-home .dnav-bar { padding-inline: 1rem 0.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.page-home .site-header .dnav-header { transition: none; }
@@ -1694,6 +1762,8 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   --article-link: #00699d;
   --article-muted: #596c7b;
   --article-panel: #f3f7fa;
+  --title-box: #e9f2f7;
+  --title-text: #1b4b66;
   --article-code: #19556c;
   --article-rule: #dce5eb;
 }
@@ -1703,18 +1773,20 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   --article-link: var(--dm-link);
   --article-muted: var(--dm-muted);
   --article-panel: var(--dm-raised);
+  --title-box: var(--dm-raised);
+  --title-text: var(--dm-title);
   --article-code: var(--dm-title);
   --article-rule: var(--dm-line);
 }
 @media (max-width: 991.98px) {
   #content { max-width: 47rem; }
 }
-/* The page title and the first rows of both sidebars start on one line. */
+/* Space above the text and above the sidebars. The text gets 28px more, which
+   the sidebars have inside: the title box starts level with their first lines. */
 @media (min-width: 992px) {
-  #single-section { --text-top: 3.5rem; }
-  #single-section #content.p-lg-5 { padding-top: var(--text-top) !important; }
+  #single-section #content.p-lg-5 { padding-top: 3.5rem !important; }
   /* A margin, so that the sidebars still move up to the bar on scroll. */
-  :is(.docs-sidebar, .on-this-page-sidebar) { margin-top: calc(var(--text-top) - 1rem); }
+  :is(.docs-sidebar, .on-this-page-sidebar) { margin-top: 1.75rem; }
 }
 #content :is(h1,h2,h3,h4,h5,h6)[id] { scroll-margin-top: calc(var(--docs-header-height) + 1.5rem); }
 #content #title {
@@ -1867,7 +1939,7 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   border: 1px solid transparent;
   border-radius: var(--r-sm);
   color: var(--code-text);
-  background: var(--code-bg);
+  background: var(--code-bg) !important; /* over the global blue button:hover */
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
@@ -2058,15 +2130,28 @@ html .docs-footer .docs-footer-inner a:is(:hover,:focus-visible) {
 /* Some entry images and Bootstrap components carry their own corner styles. */
 #content :is(img, .btn, .card, kbd, code, .form-control),
 #content .notices::before { border-radius: 0 !important; }
-/* Title images span the column (width="100%") and close with rounded corners. */
-/* Pages without a hero image get the hairline under the title instead. */
-#content:not(:has(
+/* Page titles sit in a tinted box. A title image follows without a gap, and
+   the two share one outline. */
+#content > #title {
+  margin: 0 0 1.5rem !important;
+  padding: 1.25rem 1.5rem;
+  color: var(--title-text) !important;
+  background: var(--title-box);
+  border-radius: var(--r-lg);
+  font-size: clamp(1.4375rem, 1.2rem + 0.65vw, 1.75rem);
+  animation: none; /* the box and its image stay together */
+}
+#content:has(
   > .content > img[width="100%"]:is(:first-child, hr:first-child + img),
   > .content > a:is(:first-child, hr:first-child + a) > img[width="100%"] /* image wrapped in its zoom link */
-)) #title {
-  padding-bottom: 0.9rem !important;
-  border-bottom: 1px solid var(--hr-color);
+) > #title {
+  margin-bottom: 0 !important;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
 }
+@media (max-width: 767.98px) {
+  #content > #title { padding: 1rem 1.125rem; }
+}
+/* Title images span the column (width="100%") and close with rounded corners. */
 #content img[width="100%"] {
   /* The photos are 3:1; crop them to a slimmer banner. */
   height: auto;

@@ -1,0 +1,105 @@
+# Short page summaries, opened with the star button in the navigation bar.
+# Written by Claude (AI) from the page texts. The key is the path of the page.
+# Update a summary when its page changes; without an entry, a page has no button.
+
+# General Information
+/general/: >-
+  Metapsy provides open, regularly updated databases of clinical trials on psychological interventions for mental health problems. The project is led by Vrije Universiteit Amsterdam. This page explains what all databases have in common and introduces meta-analytic research domains (MARDs): living systematic reviews that cover an entire research field instead of a single question.
+/general/getting-started/: >-
+  A guide to the right part of Metapsy for your purpose, from a quick look at treatment effects to your own analysis in R. It also lists what to check before you use a database, such as its scope and last search date, explains how to cite Metapsy, and defines key terms.
+/general/components/: >-
+  An overview of how the parts of Metapsy fit together. Databases are converted into a common format, stored on GitHub, released with a DOI via Zenodo, and documented here. They can then be analyzed in R or in the browser, or accessed through an API. Separate tools support risk of bias ratings.
+/general/contribute/: >-
+  The people behind Metapsy: the core maintenance team, the principal investigators who curate the databases, the advisory board, the lived experience panel, and further contributors. The last section explains how you can join the project or add an existing database.
+
+# Data Preparation
+/data-preparation/: >-
+  How Metapsy databases are prepared before their release, mainly for teams who develop or maintain one. There are three steps: format the data according to the Metapsy data standard, add the metadata, and upload all files to a GitHub repository.
+/data-preparation/format/: >-
+  The Metapsy data standard, which all released databases follow. Each row contains one comparison between two trial arms for one outcome, so a study can have several rows. The page describes the standard variables for study design and effect sizes, the naming rules, and the file type (.csv with semicolons as separators and commas as decimal marks).
+/data-preparation/metadata/: >-
+  The files that describe a database, such as its authors, last search date, search string, inclusion criteria, references, and variable descriptions. They are stored in the metadata folder of each repository and are used to generate the documentation entry. The page explains each file and shows examples.
+/data-preparation/upload/: >-
+  How to collect the data and metadata in a GitHub repository, starting from a template. The page shows the required folder structure and the naming rule for repositories, and ends with a checklist to go through before the release.
+
+# Data Release
+/release/: >-
+  How a database becomes a permanent, citable version. Each release is published on GitHub with a version number (MAJOR.MINOR.PATCH), archived in Zenodo, and given a DOI. The first number stands for the year in which an update was first released, not for the date of the last search. To report which data you analyzed, use the version DOI.
+
+# R Packages & API
+/r-packages/: >-
+  The ways to work with Metapsy data in code. In R, metapsyData loads the databases and metapsyTools runs the meta-analyses. For other programming languages, there is an API that returns the data as JSON. The table shows which option fits your purpose.
+/r-packages/r-packages/: >-
+  How to use the two Metapsy packages in R. With metapsyData, you list and download databases; with metapsyTools, you select comparisons, pool effects, and run subgroup analyses. The page includes a worked example on depression in inpatients. A web-based data validator checks and formats your own dataset without programming.
+/r-packages/api/: >-
+  How to retrieve released databases as JSON, without authentication. There are two requests: list_data returns all available databases, and get_data returns the data and metadata of one database in the version you choose. The page includes an example in Python. In R, the metapsyData package is recommended instead.
+
+# Meta-Analysis Tool
+/meta-analysis-tool/: >-
+  A guide to running a meta-analysis of a Metapsy database in your browser, without programming. You filter the studies, click "Update Table", and run the analysis. The page explains the results, including pooled effects, heterogeneity, outliers, publication bias, risk of bias, and moderators. Most datasets are simplified slightly for the tool, so results can differ from analyses of the full database.
+
+# Risk of Bias
+/rob/: >-
+  Metapsy's risk of bias tool adapts Cochrane's RoB 2 to trials of psychological interventions. You can rate studies step by step with the online assistant, or use the Excel version if you have many studies. The page also covers the online handbook, how versions are handled, and the available downloads.
+/rob/assistant/: >-
+  How to rate a study with the online Risk of Bias Assistant. It guides you through the signaling questions, skips those that are not needed, and calculates the ratings for each domain and overall. You can download the result as an Excel file or copy it. Save it before you rate a new study, because this deletes the current rating.
+/rob/db-application/: >-
+  A web application for teams who maintain a database. You upload an Excel or .csv file with your risk of bias answers, and it generates the domain and overall ratings. If you also upload a Metapsy database, the ratings are added to it. Study names must be spelled exactly the same in both files.
+/rob/r-functions/: >-
+  Two metapsyTools functions for rating risk of bias in large databases. createRobRatings generates the domain and overall ratings from your extraction sheet. checkRobDiscrepancies compares the sheets of two raters and reports their disagreements and Cohen's kappa.
+
+# Databases
+/databases/: >-
+  All publicly released Metapsy databases, which you can search or browse by topic. Each entry describes the scope, variables, and included studies, and how to cite and download the data. The page also explains the shorthand you need to load a database in R or through the API, and why you should report the exact version you used.
+/databases/adhd-psyctr/: >-
+  Randomized trials on behavioral parent or teacher training for children and adolescents with ADHD, compared with active controls, usual treatment, or no treatment or a waitlist. Outcomes include ADHD symptoms and behavioral problems.
+/databases/bodily-distress-psyctr/: >-
+  Randomized trials on psychological interventions for adults with bodily distress. They compare cognitive behavioral or acceptance- and mindfulness-based interventions with control conditions. Outcomes include somatic symptoms, depression, anxiety, health anxiety, and perceived health.
+/databases/borderline-psyctr/: >-
+  Randomized trials on psychotherapy for borderline personality disorder, including dialectical behavior, schema, and mentalization-based therapy. Comparators range from usual treatment to other active interventions. Outcomes are the overall severity of the disorder and suicidal behavior at post-test.
+/databases/depression-anxiety-transdiagnostic/: >-
+  Trials on psychological interventions that target depression and anxiety together. They include people with depression, anxiety, or both, and compare psychotherapy with usual care, a waitlist, and other control conditions. Both outcomes are measured at post-test.
+/databases/depression-childadol-psyctr/: >-
+  Randomized trials on psychotherapy for depression in children and adolescents, compared with usual care, a waitlist, and other control conditions. Depression is rated by the participants, clinicians, or parents.
+/databases/depression-inpatients/: >-
+  Trials on psychotherapy for inpatients with depression, compared with control conditions or with other psychotherapies. A study can contribute several types of outcome data, so select the comparison, outcome type, and time point you need before pooling.
+/databases/depression-perinatal-psyctr/: >-
+  Trials on non-pharmacological interventions for depression during pregnancy and after birth. Besides psychotherapy, they cover psychosocial, physical activity, lifestyle, nutrition, and music therapy interventions. All are compared with control conditions, at post-test and follow-up.
+/databases/depression-psiloctr/: >-
+  A living database of trials on psilocybin-assisted therapy for adults with depressive symptoms, developed by the Sypres Collaboration. Comparators include placebo, a waitlist, and other psilocybin arms. Outcomes are symptom scores, response, and remission at post-test and, if available, long-term follow-up.
+/databases/depression-psyctr/: >-
+  Trials on psychotherapy for adults with depression, compared with usual care, a waitlist, and other control conditions. They cover cognitive behavioral therapy, behavioral activation, interpersonal psychotherapy, and several other types. Each study contributes one type of effect size data at post-test.
+/databases/depression-selfguided-psyctr/: >-
+  Randomized trials on interventions that adults with depressive symptoms work through on their own, such as self-help books, online programs, or apps. Technical support and encouragement were allowed, but not therapeutic guidance. Outcomes include depressive symptoms, quality of life, and well-being.
+/databases/ed-digital-psyctr/: >-
+  Trials on digital interventions for people with elevated eating disorder symptoms, delivered by computer, phone, or tablet, with or without support. They are compared with controls such as a waitlist or usual care. Outcomes include overall symptoms, binge eating, abstinence, and quality of life.
+/databases/ed-psyctr/: >-
+  Trials on cognitive behavioral therapy for adults with bulimia nervosa, anorexia nervosa, or binge eating disorder, in individual, group, or guided self-help format. It is compared with a waitlist, usual treatment, and other controls. The outcome is eating disorder symptoms at post-test.
+/databases/gad-psyctr/: >-
+  Trials on psychotherapy for adults with generalized anxiety disorder, including cognitive behavioral therapy, third-wave therapies, and applied relaxation. Comparators include usual care, a waitlist, and placebo. Outcomes are GAD symptoms, general anxiety, worry, and global severity at post-test.
+/databases/gambling-psyctr/: >-
+  Randomized trials on psychological interventions for problem gambling and gambling disorder, compared with assessment only, usual care, or a waitlist. Gambling outcomes are severity, frequency, intensity, and duration; others include anxiety, depression, and quality of life. This database continues the earlier gambling-cbt database.
+/databases/grief-psyctr/: >-
+  Randomized trials on psychological interventions for prolonged grief in all age groups, from children to older adults. They are compared with a waitlist, usual care, and other inactive controls. The outcome is grief symptoms at post-test.
+/databases/insomnia-psyctr/: >-
+  Randomized trials on psychological treatments for adults with chronic insomnia, including people with other mental or physical conditions. Outcomes are insomnia severity, sleep diary measures, and remission, after treatment and 3 to 12 months later.
+/databases/ocd-psyctr/: >-
+  Trials on psychotherapy for adults with obsessive-compulsive disorder, compared with control conditions. The outcome is OCD symptoms at post-test.
+/databases/panic-psyctr/: >-
+  Trials on psychotherapy for adults with panic disorder, with or without agoraphobia. They cover cognitive behavioral, psychodynamic, third-wave, and other therapies. Comparators range from a waitlist and usual treatment to placebo and medication.
+/databases/peer-support/: >-
+  Randomized trials on peer support for people with mental illness, in groups or individually. It is compared with usual care, a waitlist, and other controls. Outcomes are clinical, personal, and functional recovery at post-test.
+/databases/psychosis-psyctr/: >-
+  Randomized trials on psychological interventions for adults with schizophrenia or a related psychotic disorder, such as cognitive behavioral therapy, cognitive remediation, and family therapy. Outcomes are total, positive, and negative symptoms at post-test.
+/databases/ptsd-mdmactr/: >-
+  A living database of trials that compare MDMA-assisted therapy with placebo in adults with post-traumatic stress disorder, developed by the Sypres Collaboration. Outcomes are symptom scores, response, and remission at post-test and, if available, long-term follow-up.
+/databases/ptsd-psyctr/: >-
+  Randomized trials on psychological interventions for post-traumatic stress disorder, both trauma-focused and non-trauma-focused. The outcome is PTSD symptoms at post-test. The data come from a more extensive database by the U.S. National Center for PTSD.
+/databases/sad-psyctr/: >-
+  Randomized trials on psychotherapy for adults with social anxiety disorder, compared with usual care, a waitlist, and other inactive controls. All validated social anxiety measures of a study are included, so one study can contribute several effect sizes.
+/databases/suicide-psyctr/: >-
+  Trials on the effects of psychotherapy on suicide-related outcomes, compared with control conditions. They cover suicidal ideation, suicide attempts, and deaths by suicide at post-test. Suicidal ideation and suicide attempts are different outcomes and should be analyzed separately.
+/databases/total-response/: >-
+  Response rates in psychotherapy and control groups, combined from eight Metapsy databases, including depression, panic disorder, PTSD, and OCD. It provides response rates and relative risks at post-test. The Metapsy effect explorer presents these results interactively.
+/databases/depression-psyctr/adm-ipd-v1.0-0/: >-
+  Lists of the studies that were excluded at full-text screening, with the reasons. They belong to an individual participant data meta-analysis that compares combined treatment with pharmacotherapy alone for adult depression. One list covers the Metapsy depression database, the other the meta-analysis itself. Both can be downloaded as JSON.

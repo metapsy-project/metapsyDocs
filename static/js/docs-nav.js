@@ -2,6 +2,7 @@
 // - burger opens / closes the mobile panel, with the topics already expanded
 // - "Topics" opens on hover (desktop) and on click / keyboard (everywhere);
 //   it stays open while the pointer moves from "Topics" towards the panel
+// - the star button opens a short summary of the page
 // - Escape or a click elsewhere closes what is open
 // - the floating bar hides while scrolling down, returns on scroll up
 (function () {
@@ -173,8 +174,42 @@
     }
   });
 
+  // Star button: a short summary of the page (layouts/partials/page-summary.html)
+  var stars = nav.querySelector("#dnav-summary-open");
+  var summary = document.getElementById("page-summary");
+  function setSummary(open) {
+    if (!stars || !summary) return;
+    summary.hidden = !open;
+    stars.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (stars && summary) {
+    stars.addEventListener("click", function () {
+      var open = summary.hidden;
+      if (mobile.matches) setMenu(false);
+      closeDropdowns();
+      setSummary(open);
+      if (open) summary.focus({ preventScroll: true });
+    });
+    summary.querySelector(".dnav-summary-close").addEventListener("click", function () {
+      setSummary(false);
+      (mobile.matches ? toggler : stars).focus({ preventScroll: true });
+    });
+    document.addEventListener("click", function (e) {
+      if (!summary.contains(e.target) && !stars.contains(e.target)) setSummary(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || summary.hidden) return;
+      setSummary(false);
+      (mobile.matches ? toggler : stars).focus({ preventScroll: true });
+    });
+    dropdowns.forEach(function (dd) {
+      dd.addEventListener("mouseenter", function () { if (!mobile.matches) setSummary(false); });
+    });
+  }
+
   mobile.addEventListener && mobile.addEventListener("change", function () {
     setMenu(false);
+    setSummary(false);
     header.classList.remove("is-hidden");
   });
 
@@ -186,6 +221,7 @@
     var y = window.pageYOffset;
     var inUse = nav.classList.contains("is-menu-open") ||
       nav.querySelector(".dnav-dropdown.is-open") ||
+      (summary && !summary.hidden) ||
       document.body.classList.contains("mobile-toc-open");
     header.classList.toggle("is-scrolled", y > 4);
     if (inUse || y <= 80) {

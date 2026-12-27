@@ -6,10 +6,6 @@
   --db-button: #0372b7;
   --db-button-hover: #02609b;
 }
-@media (min-width: 992px) {
-  /* Entries start with the small back link: center it on the first sidebar rows. */
-  #single-section.database-entry #content { padding-top: calc(var(--text-top) + 5px) !important; }
-}
 .theme-dark #single-section:is(.database-index,.database-entry) #content {
   --db-soft: var(--dm-raised);
   --db-ink: var(--dm-link);
@@ -77,7 +73,16 @@
 #content .db-empty { padding: 1rem 1.2rem; font-size: 0.96875rem !important; }
 
 /* Entry header */
-.db-title { position: relative; isolation: isolate; }
+/* The same tinted title box as on the other pages */
+.db-title {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.25rem 1.5rem 1.375rem;
+  border-radius: var(--r-lg);
+  background: var(--title-box);
+}
+@media (max-width: 767.98px) { .db-title { padding: 1rem 1.125rem 1.125rem; } }
 /* The floating tiles of the metapsy.org start page, top right behind the title */
 .db-tiles {
   position: absolute;
@@ -90,7 +95,7 @@
 }
 .db-tiles i {
   position: absolute;
-  background: var(--db-soft); /* same tint as the summary box below */
+  background: color-mix(in srgb, var(--title-text) 5%, transparent); /* a shade darker than the box */
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   animation: db-tile-wave 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
@@ -105,12 +110,18 @@ body.immersive-reader-active .db-tiles { display: none; }
   margin-bottom: 0.6rem;
   font-size: 0.875rem;
 }
-#content .db-head #title { margin: 0; font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); scroll-margin-top: 10rem; }
+#content .db-head #title {
+  margin: 0;
+  color: var(--title-text) !important;
+  font-size: clamp(1.4375rem, 1.2rem + 0.65vw, 1.75rem);
+  scroll-margin-top: 10rem;
+  animation: none;
+}
 #content .db-head #title > span {
   display: block;
   margin-top: 0.3rem;
   color: var(--text-color);
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.4;
@@ -119,9 +130,9 @@ body.immersive-reader-active .db-tiles { display: none; }
   color: var(--article-muted);
   font-size: 0.9375rem !important;
   line-height: 1.6;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 }
-.db-authors > span { white-space: nowrap; }
+.db-authors > span { display: inline-block; } /* a name breaks only if it is wider than the line */
 #content .db-authors a:any-link { color: inherit !important; text-decoration: none; }
 #content .db-authors a:any-link:hover { color: var(--db-ink) !important; }
 #content .db-authors img { opacity: 0.75; vertical-align: -0.1em; }

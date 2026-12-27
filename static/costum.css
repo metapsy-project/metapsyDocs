@@ -1103,7 +1103,7 @@ header .navbar {
         flex-direction: column;
         position: fixed;
         right: 1.25rem;
-        top: 4.25rem;
+        top: 4.75rem;
         width: min(21rem, calc(100vw - 2.5rem));
         height: min(70vh, 28rem);
         height: min(calc(100dvh - 6.5rem), 28rem);
@@ -1120,7 +1120,7 @@ header .navbar {
         transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
     }
     @media (min-width: 768px) {
-        .docs-navigation { left: 1.25rem; right: auto; top: 6.875rem; }
+        .docs-navigation { left: calc(50vw - var(--bar-w) / 2); right: auto; top: 7.125rem; } /* below the left end of the bar */
     }
     body.mobile-toc-open .docs-navigation {
         opacity: 1;
