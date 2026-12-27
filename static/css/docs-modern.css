@@ -1799,6 +1799,10 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   font-size: 0.9em !important;
 }
 #content .content a code { color: inherit !important; }
+/* Dark mode tables: the theme only has fixed light colors for these. */
+.theme-dark :is(table, th, td) { border-color: var(--dm-line); }
+.theme-dark thead { background: var(--dm-hover); }
+.theme-dark thead th { color: var(--dm-title); }
 /* Compact tables for long lists, e.g. the contributors. */
 #content .content .table-compact table { font-size: 0.8125rem; line-height: 1.4; }
 #content .content .table-compact :is(th, td) { padding: 0.3rem 0.6rem !important; font-size: inherit !important; word-break: normal !important; overflow-wrap: normal !important; }
