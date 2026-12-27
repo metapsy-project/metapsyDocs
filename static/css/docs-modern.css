@@ -1599,6 +1599,14 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
 @media (min-width: 992px) {
   body:not(.page-home) .dnav { width: 88%; } /* room on both sides on every screen */
 }
+/* At the top of a page, the bar floats halfway between the strip and the text.
+   The negative margin keeps the page in place; on scroll, the bar moves up. */
+@media (min-width: 768px) {
+  body:not(.page-home) .site-header { --bar-drop: 1rem; margin-block: var(--bar-drop) calc(-1 * var(--bar-drop)); }
+}
+@media (min-width: 992px) {
+  body:not(.page-home) .site-header { --bar-drop: 1.875rem; }
+}
 @media (min-width: 992px) and (max-width: 1199.98px) {
   #single-section #content.p-lg-5 { padding: 2rem !important; }
 }
