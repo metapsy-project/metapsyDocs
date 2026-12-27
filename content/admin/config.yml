@@ -39,6 +39,21 @@ collections:
       - label: Title
         name: title
         widget: string
+      - label: Zenodo concept DOI
+        name: database_doi
+        widget: string
+        required: false
+        hint: Use the DOI for all versions on a database entry. Leave this blank on the catalog and supporting pages.
+      - label: Affiliated institutions
+        name: affiliations
+        widget: string
+        required: false
+        hint: Shown in the Metadata section of a database entry, separated by commas.
+      - label: Online meta-analysis tool (URL)
+        name: tool_url
+        widget: string
+        required: false
+        hint: Adds the "Analyze online" button to a database entry.
       - label: Body
         name: body
         widget: markdown

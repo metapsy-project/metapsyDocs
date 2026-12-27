@@ -11,9 +11,9 @@ weight: 1
 ---
 - - -
 
-All released Metapsy databases follow a uniform data formatting standard. This includes both the meta-analytic datasets per se, as well as the meta-data provided for the data. Database repositories themselves also follow a predefined folder structure.
+All released Metapsy databases follow a uniform data formatting standard. This standard applies to the datasets, their [metadata](/data-preparation/metadata/), and the [folder structure](/data-preparation/upload/) of the repositories.
 
-All database objects (datasets, metadata) are provided in a **machine-readable format** (.csv, .json, .txt). This ensures interoperability with other Metapsy software components (e.g. the automatized [database documentation](/databases), [`metapsyData`](https://data.metapsy.org/), the [Metapsy API](https://docs.metapsy.org/r-packages/api/)), as well as external software and programming languages in general.
+All database objects (datasets, metadata) are provided in a **machine-readable format** (.csv, .json, .txt). This ensures that they work with other Metapsy components (e.g. the [database documentation](/databases/), [`metapsyData`](https://data.metapsy.org/), and the [Metapsy API](/r-packages/api/)), as well as with external software and programming languages.
 
 Collectively, we refer to this set of data formatting and storage rules as the **Metapsy data standard**.
 
@@ -27,15 +27,33 @@ An example repository following the Metapsy data standard can be found [here](ht
 
 - - -
 
-As part of the release, larger databases are typically first partitioned into smaller **"scientific use files"** (SUFs) that concentrate on a particular research field (e.g., all depression trials that compared psychotherapy with control groups). These SUFs are always provided as "rectangular", **wide-format** datasets.
+Before the release, larger databases are typically first partitioned into smaller **"scientific use files"** (SUFs) that concentrate on a particular research field (e.g. all depression trials that compared psychotherapy with control groups). These SUFs are always provided as "rectangular", **wide-format** datasets.
 
-This means that each row in a dataset corresponds with the results of one trial arm comparison (e.g. cognitive-behavioral therapy versus waitlist) in one study.
+This means that each row contains the results of one trial arm comparison (e.g. cognitive-behavioral therapy versus waitlist) for one outcome in one study.
 
-Metapsy databases only contain evidence from randomized-controlled trials (RCTs). If an RCT only contained two groups and only one relevant outcome, this means that the trial will only contribute one row to the dataset.
+Metapsy databases only contain evidence from randomized controlled trials (RCTs). An RCT with two groups and one relevant outcome contributes one row to the dataset. There are two main reasons why a trial can contribute more than one row:
 
-It is also possible for RCTs included in a database to provide more than one row; for example because the study was a **multi-arm trial**. In a multi-arm trial with $a$ arms, there are $\frac{a!}{2!(a-2)!}$ unique trial arm comparisons. Therefore, typically, there will be one row for each unique trial arm comparison included in the data.
+* **Multi-arm trials**. In a multi-arm trial with $a$ arms, there are $\frac{a!}{2!(a-2)!}$ unique trial arm comparisons. Typically, there is one row for each unique comparison included in the data.
+* **Multiple outcomes**. If a trial reported several relevant outcomes, instruments, or measurement points, each of them is stored in a separate row.
 
-It is also possible that one trial included more than one relevant outcome. In this case, one trial also provides more than one row in the database, with each row representing the results for a different outcome.
+Effect sizes from the same trial are not independent of each other. This needs to be considered when the data are pooled (e.g. by aggregating effect sizes within studies).
+
+<br>
+
+#### Example
+
+- - -
+
+The rows below show a fictional trial that compared face-to-face and Internet-based CBT with a waitlist. Because the trial has three arms, there are three unique comparisons, and therefore three rows:
+
+```text
+study         condition_arm1   condition_arm2   multi_arm1   multi_arm2
+Smith, 2011   cbt              wlc              f2f          wl
+Smith, 2011   cbt              wlc              Internet     wl
+Smith, 2011   cbt              cbt              f2f          Internet
+```
+
+The first two rows have the same `condition_arm1` and `condition_arm2`. Only the `multi_arm1` variable makes it possible to tell them apart. In a dataset that is restricted to comparisons with control groups, the third row would not be included.
 
 <br>
 
@@ -43,9 +61,20 @@ It is also possible that one trial included more than one relevant outcome. In t
 
 - - -
 
-There are several variables which are included in every Metapsy database. These variables are required, for example, to **uniquely identify** each comparison. They are also necessary to run meta-analyses of the databases later on (e.g. using [`metapsyTools`](https://tools.metapsy.org); in particular, the variable information below allows to calculate variance-covariance matrices that approximate the dependence structure in the data).
+Several variables are part of the Metapsy data standard. They are required to **uniquely identify** each comparison, and to run meta-analyses later on. For example, [`metapsyTools`](https://tools.metapsy.org) uses them to calculate variance-covariance matrices that approximate the dependence structure in the data.
 
-We differentiate between standard (I.) study design, (II.) effect size data, and (III.) `metapsyTools` variables. Apart from these standard variables, additional (often database-specific) variables are included.
+We differentiate between (I) study design variables, (II) effect size data variables, and (III) `metapsyTools` variables. Databases also include (IV) additional, often database-specific variables.
+
+By default, the [`checkDataFormat`](https://tools.metapsy.org/reference/checkdataformat) function in `metapsyTools` checks if the following columns are included:
+
+| Group | Checked columns |
+| --- | --- |
+| Study design (text) | `study`, `condition_arm1`, `condition_arm2`, `multi_arm1`, `multi_arm2`, `outcome_type`, `instrument`, `time`, `rating` |
+| Study design (numeric) | `time_weeks` |
+| Continuous outcomes (numeric) | `mean_arm1`, `mean_arm2`, `sd_arm1`, `sd_arm2`, `n_arm1`, `n_arm2` |
+| Dichotomous outcomes (numeric) | `event_arm1`, `event_arm2`, `totaln_arm1`, `totaln_arm2` |
+
+These columns must exist in the dataset, but individual cells can be empty (`NA`) if a value is not available or does not apply.
 
 <br>
 
@@ -56,14 +85,14 @@ We differentiate between standard (I.) study design, (II.) effect size data, and
 * **`study`**: The study name, formatted as "last name of the first author", "year" (e.g. `"Smith, 2011"`).
 * **`condition_arm1`**: Condition in the first trial arm. The condition name is standardized to ensure comparability across trials (e.g. `cbt` for all trial arms that employed cognitive-behavioral psychotherapy).
 * **`condition_arm2`**: Condition in the second trial arm. The condition name is standardized to ensure comparability across trials (e.g. `wlc` for all trial arms that employed a waitlist control group).
-* **`multi_arm1`**: In multiarm trials, this variable provides a specification of the type of treatment used in the first arm. This variable is set to `NA` (missing) when the study was not a multiarm trial. For example, if a multiarm trial employed two types of CBT interventions, face-to-face and Internet-based, this variable would be set to `f2f` and `Internet`, respectively.
-* **`multi_arm2`**: In multiarm trials, this variable provides a specification of the type of treatment used in the second arm. This variable is set to `NA` (missing) when the study was not a multiarm trial. For example, if a multiarm trial employed two types of control groups, waitlist and placebo, this variable would be set to `wl` and `plac`, respectively. Typically, multiarm trials employ two or more active treatments (e.g. CBT and problem-solving therapy), which are compared to the same control group (e.g. a waitlist). This means that values in `multi_arm2` do not differ (e.g. they are always `wl` for this specific multiarm trial); nevertheless, the variable should be specified in the dataset.
-* **`outcome_type`**: This variable encodes the type of outcome that builds the basis of the comparison, e.g. `response`, `remission` or `deterioration`. This is variable is particularly relevant for dichotomous effect size data, because it indicates what the event counts refer to. The `msd` factor level is typically used for outcomes expressed in means and standard deviations.
+* **`multi_arm1`**: In multi-arm trials, this variable specifies the type of treatment used in the first arm. It is set to `NA` (missing) when the study was not a multi-arm trial. For example, if a multi-arm trial included two types of CBT, face-to-face and Internet-based, this variable would be set to `f2f` and `Internet`, respectively.
+* **`multi_arm2`**: In multi-arm trials, this variable specifies the type of treatment used in the second arm. It is set to `NA` (missing) when the study was not a multi-arm trial. For example, if a multi-arm trial included two types of control groups, waitlist and placebo, this variable would be set to `wl` and `plac`, respectively. Multi-arm trials often compare two or more active treatments (e.g. CBT and problem-solving therapy) with the same control group (e.g. a waitlist). The value of `multi_arm2` is then the same in all rows (e.g. `wl`), but should still be specified.
+* **`outcome_type`**: This variable encodes the type of outcome that forms the basis of the comparison, e.g. `response`, `remission` or `deterioration`. This variable is particularly relevant for dichotomous effect size data, because it indicates what the event counts refer to. The `msd` factor level is typically used for outcomes expressed in means and standard deviations.
 * **`instrument`**: This variable describes the instrument through which the relevant outcome was measured.
 * **`time`**: The measurement point at which the outcome was obtained (e.g. `post` or `follow-up`).
 * **`time_weeks`**: The measurement point at which the outcome was obtained, in weeks after randomization (set to `NA` if this information was not available).
 * **`rating`**: This variable encodes if the measured outcome was self-reported (`"self-report"`) or clinician-rated (`"clinician"`).
-* **`full_ref`**: A full reference to the main or relevant publication. 
+* **`full_ref`**: The full reference of the main or relevant publication.
 
 <br>
 
@@ -71,11 +100,11 @@ We differentiate between standard (I.) study design, (II.) effect size data, and
 
 - - -
 
-Each Metapsy database also contains variables in which the (raw or pre-calculated) effect size data is stored. In each row, one of the following variable groups (a) to (e) is specified, depending on the type of outcome data reported in the paper. The rest of the variable groups will contain `NA` in that row.
+Each Metapsy database also contains variables in which the (raw or pre-calculated) effect size data is stored. In each row, one of the variable groups (a) to (e) is filled in, depending on the type of outcome data reported in the paper. The other groups contain `NA` in that row.
 
 <br>
 
-**(a)** Continuous Outcome Data
+**(a)** Continuous outcome data
 
 * **`mean_arm1`**: Mean of the outcome in the first arm at the measured time point.
 * **`mean_arm2`**: Mean of the outcome in the second arm at the measured time point.
@@ -86,10 +115,10 @@ Each Metapsy database also contains variables in which the (raw or pre-calculate
 
 <br>
 
-**(b)** Within-Group Change Data
+**(b)** Within-group change data
 
-* **`mean_change_arm1`**: Mean score change between baseline and the  measured time point in the first arm.
-* **`mean_change_arm2`**: Mean score change between baseline and the  measured time point in the second arm.
+* **`mean_change_arm1`**: Mean score change between baseline and the measured time point in the first arm.
+* **`mean_change_arm2`**: Mean score change between baseline and the measured time point in the second arm.
 * **`sd_change_arm1`**: Standard deviation of the mean change in the first arm.
 * **`sd_change_arm2`**: Standard deviation of the mean change in the second arm.
 * **`n_change_arm1`**: Sample size in the first trial arm.
@@ -97,7 +126,7 @@ Each Metapsy database also contains variables in which the (raw or pre-calculate
 
 <br>
 
-**(c)** Dichotomous Outcome Data (Response, Remission, Deterioration, ...)
+**(c)** Dichotomous outcome data (response, remission, deterioration, ...)
 
 * **`event_arm1`**: Number of events (responders, remission, deterioration cases) in the first trial arm.
 * **`event_arm2`**: Number of events (responders, remission, deterioration cases) in the second trial arm.
@@ -108,7 +137,7 @@ Each Metapsy database also contains variables in which the (raw or pre-calculate
 
 **(d)** Pre-calculated Hedges' $g$
 
-* **`precalc_g`**: The pre-calculated value of Hedges' $g$ (small-sample bias corrected standardized mean difference; [Hedges, 1981](https://journals.sagepub.com/doi/10.3102/10769986006002107)).
+* **`precalc_g`**: The pre-calculated value of Hedges' $g$ (a standardized mean difference, corrected for small-sample bias; [Hedges, 1981](https://journals.sagepub.com/doi/10.3102/10769986006002107)).
 * **`precalc_g_se`**: Standard error of $g$, viz. $\sqrt{V_g}$.
 
 <br>
@@ -138,11 +167,11 @@ The Metapsy database standard includes nine additional variables that all start 
 
 <br>
 
-**IV. Additional Variables** [🎒](https://emojipedia.org/backpack/)
+**IV. Additional Variables** 🎒
 
 - - -
 
-Metapsy databases also contain additional variables. These are used, for example, to collect subject-specific information that is not relevant for all indications. Nevertheless, there are several formatting rules that all variables/columns follow:
+Metapsy databases also contain additional variables. These store, for example, study characteristics (e.g. country, treatment format, or mean age), risk of bias ratings, and information that is only relevant for a specific indication. All additional variables should be explained in the [variable description](/data-preparation/metadata/). They follow the same formatting rules as all other variables:
 
 * <strong style="color: green;">✓</strong> All variable names are in [`snake_case`](https://en.wikipedia.org/wiki/Snake_case?oldformat=true).
 * <strong style="color: green;">✓</strong> Variable names start with a standard letter (`_` is not allowed, `.` is only allowed for `metapsyTools` variables).
@@ -158,14 +187,27 @@ Metapsy databases also contain additional variables. These are used, for example
 - - -
 
 {{< notice tip >}}
-If you are a contributor to the Metapsy intitiative, it is usually sufficient to prepare the data in **MS Excel sheets** as a first step. Members of the maintenance team can help you with the transformation to .csv files, which is only needed once datasets are [released publically](/release/). Excel sheets are also sufficient if you want to perform a meta-analysis using [`metapsyTools`](https://tools.metapsy.org/articles/web/get-started#the-analysis-module). An example of an Excel sheet following the Metapsy data format can be downloaded [here](/uploads/example-metapsy-formatted-dataset.xlsx).
+If you are a contributor to the Metapsy initiative, it is usually sufficient to prepare the data in **MS Excel sheets** as a first step. Members of the maintenance team can help you convert them to .csv files, which is only needed once datasets are [publicly released](/release/). Excel sheets are also sufficient if you want to perform a meta-analysis using [`metapsyTools`](https://tools.metapsy.org/articles/web/get-started#the-analysis-module). An example of an Excel sheet following the Metapsy data format can be downloaded [here](/uploads/example-metapsy-formatted-dataset.xlsx).
 {{</notice>}}
 
-Finalized datasets are saved as **comma-separated values** (.csv) files. Importantly, in our case, .csv files *always* use a **semicolon** as a separator (to allow for commas in text fields). Decimals are separated using commas (e.g. `1,02` instead of `1.02`). This is typically how MS Excel exports sheets as .csv by default (with "continental European" settings). 
-A﻿nother method to create the .csv files in the correct format is to export the dataset from R using the  <tt>[write.csv2](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/write.table.html)</tt> function.
+Finalized datasets are saved as **comma-separated values** (.csv) files. Importantly, in our case, .csv files *always* use a **semicolon** as a separator (to allow for commas in text fields). Decimals are separated using commas (e.g. `1,02` instead of `1.02`). This is how MS Excel typically exports .csv files with "continental European" regional settings.
 
-An example can be seen below.
+Another way to create .csv files in the correct format is to export the dataset from R using the [`write.csv2`](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/write.table.html) function:
 
-<img src="/uploads/carbon.svg" alt="codechunk" width="550" >
+```r
+# Save a dataset in the Metapsy format
+write.csv2(data, "data.csv", row.names = FALSE)
+
+# Import it again
+data <- read.csv2("data.csv")
+```
+
+The resulting file looks like this:
+
+```text
+"study";"condition_arm1";"condition_arm2";"time";"mean_arm1";"mean_arm2"
+"Smith, 2011";"cbt";"wlc";"post";8,2;12,5
+"Jones, 2015";"pst";"cau";"post";9,7;NA
+```
 
 <br>

@@ -1,100 +1,61 @@
 ---
+database_doi: "10.5281/zenodo.15714852"
 keywords: []
 title: "Depression: Psilocybin-Assisted Therapy vs. Control"
 weight: 1
 url: databases/depression-psiloctr/
 hidden: false
+affiliations: "University of Pennsylvania, Johns Hopkins University, Vanderbilt University, University of Rochester"
+tool_url: "https://www.metapsy.org/sypres/psilocybin-depression"
 ---
-{{< zenodo-authors doi="10.5281/zenodo.15714852" >}}
+## General Description
 
-***
+The `depression-psiloctr` dataset is a [meta-analytic research domain](/general/#mard) (MARD) on psilocybin-assisted therapy for adults with depressive symptoms within the [Metapsy project](https://www.metapsy.org/).
 
-{{< contact-header >}}
+This living database was developed by the [Sypres](https://sypres.io/) (Synthesis of Psychedelic Research Studies) Collaboration. Its methodology is described in a [published article](https://sypres.io/assets/pdfs/natmh2025.pdf).
 
-<br>
+The dataset covers:
 
-#### General Description
+* **Population**: Adults with depressive symptoms, including major depressive disorder and treatment-resistant depression.
+* **Interventions**: Psilocybin, including psilocybin combined with mindfulness-based stress reduction.
+* **Comparators**: Placebo, waitlist, niacin, nicotinamide, mindfulness-based stress reduction, and other psilocybin arms.
+* **Outcomes**: Depression, rated by clinicians or the participants, and reported as symptom scores, response, or remission.
+* **Time points**: Post-test and, if available, long-term follow-up.
+* **Risk of bias**: Overall rating per study using RoB 2.
 
-The `data-depression-psiloctr` dataset is a meta-analytic research domain ([MARD](https://docs.metapsy.org/uploads/ebmental-2022-300509.pdf)) 
-on psilocybin-assisted therapies for adults with depressive symptoms. 
-This MARD is part of the  [Metapsy project](https://www.metapsy.org/). 
-The date of the last search update is provided [here](https://github.com/metapsy-project/data-depression-psiloctr/blob/master/metadata/last_search.txt). 
-This dataset includes **psilocybin-assisted therapy vs. control ('psy vs ctr')** comparisons. Effect sizes are provided for outcomes at post-test and long-term follow-ups, if available. 
+The dataset follows the [Metapsy data standard](/data-preparation/format/). Two researchers independently extracted all information. Risk of bias was rated with version 2 of the Cochrane risk of bias tool (RoB 2).
 
-This living database has been developed by the [**Sypres**](https://sypres.io/) (Synthesis of Psychedelic Research Studies) Collaboration. Further information on Sypres and its underlying methodology can be found in this  [published article](https://sypres.io/assets/pdfs/natmh2025.pdf).
+## Metadata
 
-The dataset follows the [Metapsy data standard](https://docs.metapsy.org/data-preparation/format/). All included information has been independently extracted two researchers. Risk of bias ratings were conducted using the Cochrane Collaboration Risk of Bias Tool (version 2). 
+{{< database-metadata >}}
+{{< zenodo-search-string text="View search string" >}}
+{{< /database-metadata >}}
 
+## Variable Description
 
-<br>
+{{< zenodo-variable-description >}}
 
-#### Affiliated Institutions
+## Study References
 
-University of Pennsylvania, Johns Hopkins University, Vanderbilt University, University of Rochester
+{{< zenodo-references >}}
 
-<br>
+## Database Flowchart
 
-#### Online Meta-Analysis Tool
+{{< zenodo-flowchart note="Studies in the `depression-psiloctr` dataset were extracted from the larger Sypres collaboration database. The study flow of this database is shown below." >}}
 
-A simplified version of this database can be analyzed at [metapsy.org/sypres/psilocybin-depression](https://www.metapsy.org/sypres/psilocybin-depression).
+## Citation
 
-<br>
-
-#### Metadata
-
-* <a href="https://data.metapsy.org" target="_blank">metapsyData</a> Shorthand: {{< zenodo-shorthand doi="10.5281/zenodo.15714852" >}}
-* Number of Studies: {{< zenodo-number-studies doi="10.5281/zenodo.15714852" >}}
-* Latest Version: {{< zenodo-version doi="10.5281/zenodo.15714852" >}}
-* Last updated: {{< zenodo-last-updated doi="10.5281/zenodo.15714852" >}}
-* Last search: {{< zenodo-last-search doi="10.5281/zenodo.15714852" type="last-search" >}}
-* Search String (Latest Version): {{< zenodo-search-string doi="10.5281/zenodo.15714852" text="↗" >}}
-* Data Repository (Latest Version): {{< zenodo-github-release doi="10.5281/zenodo.15714852" text="↗" >}}
-* Preregistration (Research Domain): {{< zenodo-registration doi="10.5281/zenodo.15714852" text="↗" >}}
-* {{< license >}}
-* Database DOI: {{< zenodo-badge doi="10.5281/zenodo.15714852" >}}
-
-<br>
-
-{{< zenodo-all-versions doi="10.5281/zenodo.15714852" >}}
-
-<br>
-
-#### Variable Description
-
-{{< zenodo-variable-description doi="10.5281/zenodo.15714852" >}}
-
-<br>
-
-#### Study References
-
-{{< zenodo-references doi="10.5281/zenodo.15714852" >}}
-
-<br>
-
-#### Database Flowchart
-
-Studies in the `depression-psiloctr` dataset were extracted from the larger Sypres collaboration database. The study flow of this database can be found below.
-
-{{< zenodo-flowchart doi="10.5281/zenodo.15714852" >}}
-
-
-<br>
-
-#### Citation
-
-<div class="citation" id="citation-depression-psiloctr" style='background-color: var(--body-color); padding: 20px 20px 20px 20px; font-size: 80%; -webkit-filter: grayscale(100%); filter: grayscale(100%); position: relative;'>
-<button class="citation-copy-btn" onclick="copyCitation('citation-depression-psiloctr', this)" title="Copy citation to clipboard" style="position: absolute; top: 10px; right: 10px;">
-<i class="bi bi-clipboard" style="padding-top: 0.5rem;"></i>
-</button>
+<div class="citation" id="citation-depression-psiloctr">
+<button type="button" class="citation-copy-btn" onclick="copyCitation('citation-depression-psiloctr', this)" title="Copy citation to clipboard" aria-label="Copy citation to clipboard"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
 <div class="citation-scroll">
 <ul class="citation-list">
 <li>
-{{< zenodo-authors doi="10.5281/zenodo.15714852" >}}
-{{< zenodo-last-updated-year doi="10.5281/zenodo.15714852" >}}.
+{{< database-field "authors" >}}
+{{< database-field "year" >}}.
 <i>Sypres database of depression trials comparing psilocybin-assisted therapy with control conditions. Part of the Metapsy project </i>
-(Version {{< zenodo-version doi="10.5281/zenodo.15714852" >}}).
+(Version {{< database-field "version" >}}).
 URL docs.metapsy.org/databases/depression-psiloctr.
-DOI {{< zenodo-doi doi="10.5281/zenodo.15714852" >}}.
+DOI {{< database-field "doi" >}}.
 </li>
 <li class="citation-additional">
 Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kuper, P., ... & Cuijpers, P. (2025). Effectiveness of psychotherapy: Synthesis of a “meta-analytic research domain” across world regions and 12 mental health problems. <i>Psychological Bulletin</i>, 151(5), 600. DOI <a href="https://doi.org/10.1037/bul0000465" target="_blank" rel="noopener">https://doi.org/10.1037/bul0000465</a>.
@@ -103,10 +64,6 @@ Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kupe
 </div>
 </div>
 
-<br>
+## Download
 
-#### Download
-
-{{< zenodo-download doi="10.5281/zenodo.15714852" >}}
-
-<br></br>
+{{< zenodo-download >}}

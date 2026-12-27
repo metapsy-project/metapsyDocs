@@ -1,95 +1,63 @@
 ---
+database_doi: "10.5281/zenodo.7243836"
 keywords: []
 title: "Depression & Anxiety: Transdiagnostic Psychotherapy"
 weight: 1
 url: databases/depression-anxiety-transdiagnostic
+affiliations: "Vrije Universiteit Amsterdam, Technical University Munich"
+tool_url: "https://www.metapsy.org/database/transdiagnostic-depression-anxiety"
 ---
-{{< zenodo-authors doi="10.5281/zenodo.7243836" >}}
+## General Description
 
-***
+The `depression-anxiety-transdiagnostic` dataset is part of the [meta-analytic research domain](/general/#mard) (MARD) on psychotherapy for depression and anxiety within the [Metapsy project](https://www.metapsy.org/). It contains study information and effect size data from trials on transdiagnostic psychological interventions, which target depression and anxiety together.
 
-{{< contact-header >}}
+The dataset covers:
 
-<br>
+* **Population**: People with depression and/or anxiety.
+* **Interventions**: Cognitive behavioral therapy, behavioral activation, problem-solving therapy, interpersonal psychotherapy, psychodynamic therapy, life review therapy, and other psychotherapies.
+* **Comparators**: Care as usual, waitlist, pharmacological treatment, supportive counseling, and other control conditions.
+* **Outcomes**: Depression and anxiety.
+* **Time points**: Post-test.
+* **Risk of bias**: Four criteria (sequence generation, allocation concealment, blinding of assessors, and intention-to-treat analysis) and a sum score from 0 (high risk) to 4 (low risk).
 
-#### General Description
+Each study contributes one type of effect size data. Means and standard deviations at post-test take priority, followed by change scores, binary outcomes, and other statistics.
 
-The `depression-anxiety-transdiagnostic` dataset is part of the meta-analytic research domain ([MARD](https://docs.metapsy.org/uploads/ebmental-2022-300509.pdf)) on psychotherapy for depression/anxiety. This MARD is part of the [Metapsy project](https://www.metapsy.org/). The dataset contains study information and effect size data of transdiagnostic psychological interventions for depression and anxiety.
+The dataset follows the [Metapsy data standard](/data-preparation/format/). Two researchers independently extracted all information. Risk of bias was rated with version 1 of the Cochrane risk of bias tool.
 
-This dataset includes psychotherapy vs. control (`psy vs ctr`) comparisons. Effect sizes are provided for depression and anxiety outcomes at post-test.
-It includes one type of effect size calculation per study, giving priority to means and standard deviations at post-test, followed by change scores, binary outcomes, and other statistics.
+## Metadata
 
-The dataset follows the [Metapsy data standard](https://docs.metapsy.org/data-preparation/format/). All included information has been independently extracted two researchers. Risk of bias ratings were conducted using the Cochrane Collaboration Risk of Bias Tool (Version 1).
+{{< database-metadata >}}
+{{< zenodo-search-string text="View search string" >}}
+{{< /database-metadata >}}
 
-<br>
+## Variable Description
 
-#### Affiliated Institutions
+{{< zenodo-variable-description >}}
 
-Vrije Universiteit Amsterdam, Technical University Munich
+## Study References
 
-<br>
+{{< zenodo-references >}}
 
-#### Online Meta-Analysis Tool
+## Database Flowchart
 
-A simplified version of this database can be analyzed at [metapsy.org/database/transdiagnostic-depression-anxiety](https://www.metapsy.org/database/transdiagnostic-depression-anxiety).
+{{< zenodo-flowchart note="Studies in the `depression-anxiety-transdiagnostic` dataset were extracted from the larger “depression psychotherapy” database. The study flow of this database is shown below. Next to the searches in the bibliographic databases, we also checked the references of earlier meta-analyses on the topic to identify additional studies." >}}
 
-<br>
+## Further Information
 
-#### Metadata
+* [Protocol of the Metapsy depression database](/uploads/protocol.pdf)
+* [Definitions of the types of psychotherapy included in the Metapsy depression domain](/uploads/psychotherapies.pdf)
+* [A paper summarizing the main results of the Metapsy depression domain](/uploads/summary_metapsy.pdf)
+* [Published meta-analyses based on the depression database (as of July 2019)](/uploads/published_meta_analyses.pdf)
+* [Published individual participant data meta-analyses based on the depression database (as of July 2019)](/uploads/ipd_ma.pdf)
 
-* <a href="https://data.metapsy.org" target="_blank">metapsyData</a> Shorthand: {{< zenodo-shorthand doi="10.5281/zenodo.7243836" >}}
-* Number of Studies: {{< zenodo-number-studies doi="10.5281/zenodo.7243836" >}}
-* Latest Version: {{< zenodo-version doi="10.5281/zenodo.7243836" >}}
-* Last updated: {{< zenodo-last-updated doi="10.5281/zenodo.7243836" >}}
-* Last search: {{< zenodo-last-search doi="10.5281/zenodo.7243836" type="last-search" >}}
-* Search String (Latest Version): {{< zenodo-search-string doi="10.5281/zenodo.7243836" text="↗" >}}
-* Data Repository (Latest Version): {{< zenodo-github-release doi="10.5281/zenodo.7243836" text="↗" >}}
-* Preregistration (Research Domain): {{< zenodo-registration doi="10.5281/zenodo.7243836" text="↗" >}}
-* {{< license >}}
-* Database DOI: {{< zenodo-badge doi="10.5281/zenodo.7243836" >}}
+## Citation
 
-<br>
-
-{{< zenodo-all-versions doi="10.5281/zenodo.7243836" >}}
-
-<br>
-
-#### Variable Description
-
-{{< zenodo-variable-description doi="10.5281/zenodo.7243836" >}}
-
-<br>
-
-#### Study References
-
-{{< zenodo-references doi="10.5281/zenodo.7243836" >}}
-
-<br>
-
-#### Database Flowchart
-
-Studies in the "depression-anxiety-transdiagnostic" dataset were extracted from the larger "depression psychotherapy" database. The study flow of this database can be found below. Next to the searches in the bibliographic databases, we also checked the references of earlier meta-analyses on the topic to identify additional studies.
-
-{{< zenodo-flowchart doi="10.5281/zenodo.7243836" >}}
-
-<br>
-
-#### Further Information
-
-<ul> <li>The full protocol of the METAPSY project <a href="/uploads/protocol.pdf" target="_blank">↗</a></li> <li>Definitions of types of psychotherapies that are included in the Metapsy depression domain<a href="/uploads/psychotherapies.pdf" target="_blank"> ↗</a></li> <li>A paper summarizing main results of the Metapsy depression domain<a href="/uploads/summary_metapsy.pdf" target="_blank"> ↗</a></li> <li>Published meta-analyses using the database<a href="/uploads/published_meta_analyses.pdf" target="_blank"> ↗</a></li> <li>Published 'individual participant data'  meta-analyses, based on the database<a href="/uploads/ipd_ma.pdf" target="_blank"> ↗</a></li> </ul>
-
-<br>
-
-#### Citation
-
-<div class="citation" id="citation-depression-anxiety-transdiagnostic" style='background-color: var(--body-color); padding: 20px 20px 20px 20px; font-size: 80%; -webkit-filter: grayscale(100%); filter: grayscale(100%); position: relative;'>
-<button class="citation-copy-btn" onclick="copyCitation('citation-depression-anxiety-transdiagnostic', this)" title="Copy citation to clipboard" style="position: absolute; top: 10px; right: 10px;">
-<i class="bi bi-clipboard" style="padding-top: 0.5rem;"></i>
-</button>
+<div class="citation" id="citation-depression-anxiety-transdiagnostic">
+<button type="button" class="citation-copy-btn" onclick="copyCitation('citation-depression-anxiety-transdiagnostic', this)" title="Copy citation to clipboard" aria-label="Copy citation to clipboard"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
 <div class="citation-scroll">
 <ul class="citation-list">
 <li>
-{{< zenodo-authors doi="10.5281/zenodo.7243836" >}} {{< zenodo-last-updated-year doi="10.5281/zenodo.7243836" >}}. <i>Database of transdiagnostic psychotherapy trials for depression and anxiety. Part of the Metapsy project </i> (Version {{< zenodo-version doi="10.5281/zenodo.7243836" >}}). URL docs.metapsy.org/databases/depression-anxiety-transdiagnostic. DOI {{< zenodo-doi doi="10.5281/zenodo.7243836" >}}.
+{{< database-field "authors" >}} {{< database-field "year" >}}. <i>Database of transdiagnostic psychotherapy trials for depression and anxiety. Part of the Metapsy project </i> (Version {{< database-field "version" >}}). URL docs.metapsy.org/databases/depression-anxiety-transdiagnostic. DOI {{< database-field "doi" >}}.
 </li>
 <li class="citation-additional">
 Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kuper, P., ... & Cuijpers, P. (2025). Effectiveness of psychotherapy: Synthesis of a “meta-analytic research domain” across world regions and 12 mental health problems. <i>Psychological Bulletin</i>, 151(5), 600. DOI <a href="https://doi.org/10.1037/bul0000465" target="_blank" rel="noopener">https://doi.org/10.1037/bul0000465</a>.
@@ -98,10 +66,6 @@ Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kupe
 </div>
 </div>
 
-<br>
+## Download
 
-#### Download
-
-{{< zenodo-download doi="10.5281/zenodo.7243836" >}}
-
-<br></br>
+{{< zenodo-download >}}

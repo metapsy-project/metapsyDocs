@@ -11,14 +11,14 @@ The Metapsy risk of bias database application is designed for **developers and m
 The Risk of Bias database application can be found at [metapsy.org/rob/database-app](https://www.metapsy.org/rob/database-app/).
 {{</notice>}}
 
-The application allows for two files to be uploaded:
+You can upload two files:
 
 - 📄 **Risk of Bias Ratings**. This is an MS Excel (.xlsx) or .csv file containing risk of bias ratings for one or multiple studies. The file must strictly follow the Metapsy [RoB extraction sheet template](https://www.metapsy.org/assets/files/rob-template.xlsx), but the first five rows should be removed. An example dataset can be found [here](https://www.metapsy.org/assets/files/rob_data.xlsx).
 
 - 📄 **Metapsy Database** (_optional_). A meta-analytic database formatted according to the [Metapsy data standard](/data-preparation/format/) (.xlsx or .csv).
 
 <br>
-<img src="/uploads/database-application.webp" width="500" style="pointer-events: none;">
+<img loading="lazy" decoding="async" src="/uploads/database-application.webp" alt="Upload page of the risk of bias database application." width="500" height="282" style="pointer-events: none;">
 <br>
 
 {{< notice warning >}}
@@ -30,7 +30,7 @@ Once at least one file is uploaded, the "<svg xmlns="http://www.w3.org/2000/svg"
 </svg> **Create Ratings**" button will be activated. Clicking this button triggers the [`createRobRatings`](/rob/r-functions) function internally to generate all domain-specific and overall risk of bias ratings (if applicable).
 
 <br>
-<img src="/uploads/popup-database.webp" width="500" style="pointer-events: none;">
+<img loading="lazy" decoding="async" src="/uploads/popup-database.webp" alt="Popup window with download options for the processed files." width="500" height="131" style="pointer-events: none;">
 <br>
 
 After the process is completed, a **popup window** will appear. In this window, you can download the processed risk of bias rating sheet and, if applicable, the Metapsy database with added risk of bias ratings.

@@ -1,99 +1,61 @@
 ---
+database_doi: "10.5281/zenodo.12726122"
 keywords: []
 title: "Social Anxiety Disorder: Psychotherapy vs. Control"
 weight: 1
 url: databases/sad-psyctr/
 hidden: false
+affiliations: "Vrije Universiteit Amsterdam"
+tool_url: "https://www.metapsy.org/database/sad"
 ---
-{{< zenodo-authors doi="10.5281/zenodo.12726122" >}}
+## General Description
 
-***
+The `sad-psyctr` dataset is a [meta-analytic research domain](/general/#mard) (MARD) within the [Metapsy project](https://www.metapsy.org/). It contains study information and effect size data from randomized trials on psychological interventions for social anxiety disorder. A larger version of this dataset is described in the published [meta-analysis](https://www.sciencedirect.com/science/article/pii/S0887618524000574?via%3Dihub).
 
-{{< contact-header >}}
+The dataset covers:
 
-<br>
+* **Population**: Adults with social anxiety disorder.
+* **Interventions**: Cognitive behavioral therapy, third-wave therapies, exposure therapy, and other psychotherapies.
+* **Comparators**: Care as usual, waitlist, and other inactive controls.
+* **Outcomes**: All validated social anxiety measures reported in a study, including clinician-rated instruments and self-report questionnaires (e.g. the Social Phobia Scale, Social Interaction Anxiety Scale, or Liebowitz Social Anxiety Scale).
+* **Time points**: Post-test.
+* **Risk of bias**: Rated by domain and overall using RoB 2.
 
-#### General Description
+Each study contributes one type of effect size data, with priority given to means and standard deviations at post-test. Because all validated measures are included, a study can still contribute several effect sizes.
 
-The `sad-psyctr` dataset is a meta-analytic research domain [MARD](https://docs.metapsy.org/uploads/ebmental-2022-300509.pdf) which is part of the  [Metapsy project](https://www.metapsy.org/). The dataset contains study information and effect size data of randomized trials on psychological interventions for social anxiety disorder. The date of the last search update is provided [here](https://github.com/metapsy-project/data-sad-psyctr/blob/main/metadata/last_search.txt). More details about a larger version of this dataset can be accessed in the published [meta-analysis](https://www.sciencedirect.com/science/article/pii/S0887618524000574?via%3Dihub).
+The dataset follows the [Metapsy data standard](/data-preparation/format/). Two researchers independently extracted all information. Two independent reviewers also assessed the risk of bias, using version 2 of the Cochrane risk of bias tool (RoB 2).
 
-This dataset includes psychological interventions vs. control (`psy vs ctr`) comparisons. Effect sizes are provided for all validated social anxiety measures reported in a study at post-treatment, including clinician-rated instruments and self-report questionnaires (e.g., Social Phobia Scale, Social Interaction Anxiety Scale, Liebowitz Social Anxiety Scale, etc.). It includes one type of effect size calculation per study, giving priority to means and standard deviations at post-test. 
-All data has been extracted by two independent reviewers.
-Risk of bias assessments were performed by two independent reviewers using the Cochrane Risk of Bias tool (version 2).
+## Metadata
 
-The dataset follows the [Metapsy data standard](https://docs.metapsy.org/data-preparation/format/).
+{{< database-metadata >}}
+{{< zenodo-search-string text="View search string" >}}
+{{< /database-metadata >}}
 
+## Variable Description
 
+{{< zenodo-variable-description >}}
 
-<br>
+## Study References
 
-#### Affiliated Institutions
+{{< zenodo-references >}}
 
-Vrije Universiteit Amsterdam
+## Database Flowchart
 
-<br>
+{{< zenodo-flowchart note="Studies in the `sad-psyctr` dataset were extracted from the “psychological interventions for social anxiety disorder” database. The study flow of this database is shown below." >}}
 
-#### Online Meta-Analysis Tool
+## Citation
 
-A simplified version of this database can be analyzed at [metapsy.org/database/ocd](https://www.metapsy.org/database/ocd).
-
-<br>
-
-#### Metadata
-
-* <a href="https://data.metapsy.org" target="_blank">metapsyData</a> Shorthand: {{< zenodo-shorthand doi="10.5281/zenodo.12726122" >}}
-* Number of Studies: {{< zenodo-number-studies doi="10.5281/zenodo.12726122" >}}
-* Latest Version: {{< zenodo-version doi="10.5281/zenodo.12726122" >}}
-* Last updated: {{< zenodo-last-updated doi="10.5281/zenodo.12726122" >}}
-* Last search: {{< zenodo-last-search doi="10.5281/zenodo.12726122" type="last-search" >}}
-* Search String (Latest Version): {{< zenodo-search-string doi="10.5281/zenodo.12726122" text="↗" >}}
-* Data Repository (Latest Version): {{< zenodo-github-release doi="10.5281/zenodo.12726122" text="↗" >}}
-* Preregistration (Research Domain): {{< zenodo-registration doi="10.5281/zenodo.12726122" text="↗" >}}
-* {{< license >}}
-* Database DOI: {{< zenodo-badge doi="10.5281/zenodo.12726122" >}}
-
-<br>
-
-{{< zenodo-all-versions doi="10.5281/zenodo.12726122" >}}
-
-<br>
-
-#### Variable Description
-
-{{< zenodo-variable-description doi="10.5281/zenodo.12726122" >}}
-
-<br>
-
-#### Study References
-
-{{< zenodo-references doi="10.5281/zenodo.12726122" >}}
-
-<br>
-
-#### Database Flowchart
-
-Studies in the `sad-psyctr` dataset were extracted from the "psychological interventions for social anxiety disorder" database. The study flow of this database can be found below.
-
-{{< zenodo-flowchart doi="10.5281/zenodo.12726122" >}}
-
-
-<br>
-
-#### Citation
-
-<div class="citation" id="citation-sad-psyctr" style='background-color: var(--body-color); padding: 20px 20px 20px 20px; font-size: 80%; -webkit-filter: grayscale(100%); filter: grayscale(100%); position: relative;'>
-<button class="citation-copy-btn" onclick="copyCitation('citation-sad-psyctr', this)" title="Copy citation to clipboard" style="position: absolute; top: 10px; right: 10px;">
-<i class="bi bi-clipboard" style="padding-top: 0.5rem;"></i>
-</button>
+<div class="citation" id="citation-sad-psyctr">
+<button type="button" class="citation-copy-btn" onclick="copyCitation('citation-sad-psyctr', this)" title="Copy citation to clipboard" aria-label="Copy citation to clipboard"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
 <div class="citation-scroll">
 <ul class="citation-list">
 <li>
-{{< zenodo-authors doi="10.5281/zenodo.12726122" >}}
-{{< zenodo-last-updated-year doi="10.5281/zenodo.12726122" >}}.
+{{< database-field "authors" >}}
+{{< database-field "year" >}}.
 <i>Database of social anxiety disorder trials comparing psychological interventions with control conditions. Part of the Metapsy project </i>
-(Version {{< zenodo-version doi="10.5281/zenodo.12726122" >}}).
+(Version {{< database-field "version" >}}).
 URL docs.metapsy.org/databases/sad-psyctr.
-DOI {{< zenodo-doi doi="10.5281/zenodo.12726122" >}}.
+DOI {{< database-field "doi" >}}.
 </li>
 <li class="citation-additional">
 Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kuper, P., ... & Cuijpers, P. (2025). Effectiveness of psychotherapy: Synthesis of a “meta-analytic research domain” across world regions and 12 mental health problems. <i>Psychological Bulletin</i>, 151(5), 600. DOI <a href="https://doi.org/10.1037/bul0000465" target="_blank" rel="noopener">https://doi.org/10.1037/bul0000465</a>.
@@ -102,10 +64,6 @@ Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kupe
 </div>
 </div>
 
-<br>
+## Download
 
-#### Download
-
-{{< zenodo-download doi="10.5281/zenodo.12726122" >}}
-
-<br></br>
+{{< zenodo-download >}}

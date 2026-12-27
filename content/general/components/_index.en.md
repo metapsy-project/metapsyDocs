@@ -1,24 +1,26 @@
 +++
 keywords = ["about", "overview", "components"]
 title = "Components"
-weight = 1
+weight = 2
 
 +++
 ***
 
-Metapsy consists of a collection of software tools and websites. Together, this infrastructure provides an integrated meta-analysis workflow.
+Metapsy consists of several databases, software tools, and websites. Together, they form an integrated workflow that runs from data extraction to the finished meta-analysis.
 
-<img class="docs-diagram" src="/uploads/metapsy-flow.png" width="4000" height="2250" alt="Metapsy databases are standardized, published through GitHub and Zenodo, documented online, and available for analysis in R or on the web.">
+<img class="docs-diagram" src="/uploads/metapsy-flow.webp" width="2000" height="1125" alt="Metapsy databases are standardized, published through GitHub and Zenodo, documented online, and available for analysis in R or on the web.">
 
-**Components of the Metapsy data flow:**
+The data flow involves the following steps and components:
 
-* Meta-analytic databases are maintained and regularly updated by specialized university-based research teams.
-* Updated or newly created databases are then transformed into a consistent format ([Metapsy data format](https://docs.metapsy.org/data-preparation/format/)).
-* Each database is then pushed to its own Github repository, hosted by the [metapsy-project](https://github.com/metapsy-project "metapsy-project") account.
-* Database repositories are then officially released using [Zenodo](https://zenodo.org/). At this step, a unique version number and digital object identifier (DOI) is created.
-* The [database documentation](/databases) hosted on this website is automatically updated with each new release. The documentation entry contains metadata and additional information for each database.
-* The [`metapsyData` R package](https://data.metapsy.org) allows to access all Metapsy databases directly in an R environment. JSON-encoded exports can be retrieved using the [Metapsy API](https://docs.metapsy.org/r-packages/api/).
-* The [`metapsyTools` R package](https://tools.metapsy.org) provides helper functions that allow to conveniently run state-of-the-art meta-analyses using Metapsy data, or data prepared in the same format.
-* The released databases can also be analyzed using a user-friendly [meta-analysis tool](https://www.metapsy.org). The application provides a graphical user interface that allows running meta-analyses of the data online.
+* **Databases.** Meta-analytic databases are maintained and regularly updated by specialized university-based research teams.
+* **Data format.** New or updated databases are converted into the consistent [Metapsy data format](/data-preparation/format/).
+* **GitHub repositories.** Each database is stored in its own GitHub repository, hosted by the [metapsy-project](https://github.com/metapsy-project "metapsy-project") account.
+* **Release.** Databases are officially [released](/release/) via GitHub and [Zenodo](https://zenodo.org/). Each release receives a unique version number and digital object identifier (DOI).
+* **Documentation.** Each database has a [documentation entry](/databases/) on this website, which is refreshed from Zenodo after new releases. The entry contains metadata and additional information for each database.
+* **Data access.** The [`metapsyData` R package](https://data.metapsy.org) loads all released Metapsy databases directly into R. JSON exports are available through the [Metapsy API](/r-packages/api/).
+* **Analysis in R.** The [`metapsyTools` R package](https://tools.metapsy.org) provides functions to run state-of-the-art meta-analyses with Metapsy data, or with data prepared in the same format.
+* **Analysis online.** Released databases can also be analyzed in the browser with the [online meta-analysis tool](/meta-analysis-tool/), which requires no programming skills.
+
+* **Risk of bias.** The [Metapsy risk of bias tools](/rob/) support standardized risk of bias ratings in psychological intervention trials.
 
 <br></br>

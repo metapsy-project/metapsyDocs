@@ -1,101 +1,63 @@
 ---
+database_doi: "10.5281/zenodo.23977511"
 keywords: []
 title: "Insomnia: Psychotherapy vs. Control"
 weight: 1
 url: databases/insomnia-psyctr/
 hidden: false
+affiliations: "Kyoto University, Vrije Universiteit Amsterdam"
+tool_url: "https://www.metapsy.org/database/insomnia"
 ---
-{{< zenodo-authors doi="10.5281/zenodo.23977511" >}}
+## General Description
 
-***
+The `insomnia-psyctr` dataset is a [meta-analytic research domain](/general/#mard) (MARD) within the [Metapsy project](https://www.metapsy.org/). It contains study information and effect size data from randomized trials that compared psychological treatments with control conditions in adults with chronic insomnia.
 
-{{< contact-header >}}
+The dataset covers:
 
-<br>
+* **Population**: Adults with chronic insomnia, including people with psychiatric or physical comorbidities.
+* **Interventions**: Cognitive behavioral therapy for insomnia (`cbt`), behavioral therapy (`bt`), cognitive or third-wave therapy (`ct`), and relaxation (`re`), in any delivery format.
+* **Comparators**: Waitlist (`wl`), no treatment (`nt`), placebo or attention control (`plb`), and psychoeducation or sleep hygiene education (`pe`).
+* **Outcomes**: Insomnia severity (e.g. ISI, PSQI), sleep diary measures (sleep efficiency, total sleep time, sleep onset latency, and wake after sleep onset), and remission.
+* **Time points**: Post-treatment and long-term follow-up (3 to 12 months).
+* **Risk of bias**: Rated by domain and overall using RoB 2.
 
-#### General Description
+The dataset follows the [Metapsy data standard](/data-preparation/format/).
 
-The `insomnia-psyctr` dataset is a meta-analytic research domain (MARD; see the [MARD framework paper](https://docs.metapsy.org/uploads/ebmental-2022-300509.pdf)) within the [Metapsy project](https://www.metapsy.org/). It includes study information and effect sizes from randomized trials of psychological treatments versus control conditions in adults with chronic insomnia. The date of the last search is available [here](https://github.com/metapsy-project/data-insomnia-psyctr/blob/master/metadata/last_search.txt).
+## Metadata
 
-Treatments cover cognitive behavioural therapy for insomnia (CBT-I) and related approaches, coded as CBT-I (`cbt`), behavioural therapy (`bt`), cognitive or third-wave therapy (`ct`), and relaxation (`re`), in any delivery format. Controls are waitlist (`wl`), no treatment (`nt`), placebo or attention control (`plb`), and psychoeducation or sleep hygiene (`pe`). Outcomes include insomnia severity (e.g. ISI, PSQI) at post-treatment and long-term follow-up (3–12 months), sleep diary measures (sleep efficiency, total sleep time, sleep onset latency, wake after sleep onset), and remission.
+{{< database-metadata >}}
+{{< zenodo-search-string text="View search string" >}}
+{{< /database-metadata >}}
 
-The dataset follows the [Metapsy data standard](https://docs.metapsy.org/data-preparation/format/).
+## Inclusion Criteria
 
-<br>
+{{< zenodo-inclusion-criteria >}}
 
-#### Affiliated Institutions
+## Variable Description
 
-Kyoto University, Vrije Universiteit Amsterdam
+{{< zenodo-variable-description >}}
 
-<br>
+## Study References
 
-#### Online Meta-Analysis Tool
+{{< zenodo-references >}}
 
-A simplified version of this database can be analyzed at [metapsy.org/database/insomnia](https://www.metapsy.org/database/insomnia).
+## Database Flowchart
 
-<br>
+{{< zenodo-flowchart note="The study flow of the `insomnia-psyctr` database is shown below." >}}
 
-#### Metadata
+## Citation
 
-* <a href="https://data.metapsy.org" target="_blank">metapsyData</a> Shorthand: {{< zenodo-shorthand doi="10.5281/zenodo.23977511" >}}
-* Number of Studies: {{< zenodo-number-studies doi="10.5281/zenodo.23977511" >}}
-* Latest Version: {{< zenodo-version doi="10.5281/zenodo.23977511" >}}
-* Last updated: {{< zenodo-last-updated doi="10.5281/zenodo.23977511" >}}
-* Last search: {{< zenodo-last-search doi="10.5281/zenodo.23977511" type="last-search" >}}
-* Search String (Latest Version): {{< zenodo-search-string doi="10.5281/zenodo.23977511" text="↗" >}}
-* Data Repository (Latest Version): {{< zenodo-github-release doi="10.5281/zenodo.23977511" text="↗" >}}
-* Preregistration (Research Domain): {{< zenodo-registration doi="10.5281/zenodo.23977511" text="↗" >}}
-* {{< license >}}
-* Database DOI: {{< zenodo-badge doi="10.5281/zenodo.23977511" >}}
-
-<br>
-
-{{< zenodo-all-versions doi="10.5281/zenodo.23977511" >}}
-
-<br>
-
-#### Inclusion Criteria
-
-{{< zenodo-inclusion-criteria doi="10.5281/zenodo.23977511" >}}
-
-<br>
-
-#### Variable Description
-
-{{< zenodo-variable-description doi="10.5281/zenodo.23977511" >}}
-
-<br>
-
-#### Study References
-
-{{< zenodo-references doi="10.5281/zenodo.23977511" >}}
-
-<br>
-
-#### Database Flowchart
-
-The study flow of the `insomnia-psyctr` database can be found below.
-
-{{< zenodo-flowchart doi="10.5281/zenodo.23977511" >}}
-
-
-<br>
-
-#### Citation
-
-<div class="citation" id="citation-insomnia-psyctr" style='background-color: var(--body-color); padding: 20px 20px 20px 20px; font-size: 80%; -webkit-filter: grayscale(100%); filter: grayscale(100%); position: relative;'>
-<button class="citation-copy-btn" onclick="copyCitation('citation-insomnia-psyctr', this)" title="Copy citation to clipboard" style="position: absolute; top: 10px; right: 10px;">
-<i class="bi bi-clipboard" style="padding-top: 0.5rem;"></i>
-</button>
+<div class="citation" id="citation-insomnia-psyctr">
+<button type="button" class="citation-copy-btn" onclick="copyCitation('citation-insomnia-psyctr', this)" title="Copy citation to clipboard" aria-label="Copy citation to clipboard"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
 <div class="citation-scroll">
 <ul class="citation-list">
 <li>
-{{< zenodo-authors doi="10.5281/zenodo.23977511" >}}
-{{< zenodo-last-updated-year doi="10.5281/zenodo.23977511" >}}.
+{{< database-field "authors" >}}
+{{< database-field "year" >}}.
 <i>Database of randomized trials comparing psychological interventions with control conditions for chronic insomnia. Part of the Metapsy project </i>
-(Version {{< zenodo-version doi="10.5281/zenodo.23977511" >}}).
+(Version {{< database-field "version" >}}).
 URL docs.metapsy.org/databases/insomnia-psyctr.
-DOI {{< zenodo-doi doi="10.5281/zenodo.23977511" >}}.
+DOI {{< database-field "doi" >}}.
 </li>
 <li class="citation-additional">
 Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kuper, P., ... & Cuijpers, P. (2025). Effectiveness of psychotherapy: Synthesis of a “meta-analytic research domain” across world regions and 12 mental health problems. <i>Psychological Bulletin</i>, 151(5), 600. DOI <a href="https://doi.org/10.1037/bul0000465" target="_blank" rel="noopener">https://doi.org/10.1037/bul0000465</a>.
@@ -104,10 +66,6 @@ Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kupe
 </div>
 </div>
 
-<br>
+## Download
 
-#### Download
-
-{{< zenodo-download doi="10.5281/zenodo.23977511" >}}
-
-<br></br>
+{{< zenodo-download >}}

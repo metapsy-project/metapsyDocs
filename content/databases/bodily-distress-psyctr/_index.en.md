@@ -1,94 +1,58 @@
 ---
+database_doi: "10.5281/zenodo.17405019"
 keywords: []
 title: "Bodily Distress: Psychotherapy vs. Control"
 weight: 1
 url: databases/bodily-distress-psyctr/
 hidden: false
+affiliations: "University of Wuppertal"
+tool_url: "https://www.metapsy.org/database/bodily-distress"
 ---
-{{< zenodo-authors doi="10.5281/zenodo.17405019" >}}
+## General Description
 
-***
+The `bodily-distress-psyctr` dataset contains study information and effect size data from randomized controlled trials on psychological interventions for adults with bodily distress. It is part of the [Metapsy project](https://www.metapsy.org/) and is based on a [published network meta-analysis](https://karger.com/pps/article/94/3/207/922147/Efficacy-of-Cognitive-Behavioral-Therapy-and?searchresult=1).
 
-{{< contact-header >}}
+The dataset covers:
 
-<br>
+* **Population**: Adults with bodily distress.
+* **Interventions**: Cognitive behavioral interventions, and acceptance- and mindfulness-based interventions.
+* **Comparators**: Control conditions (`psy vs ctr`).
+* **Outcomes**: Somatic symptom severity, depressive symptoms, anxiety symptoms, health anxiety, and perceived health status. Information on negative effects and treatment satisfaction is also included.
+* **Risk of bias**: Rated by domain using RoB 2.
 
-#### General Description
+The dataset follows the [Metapsy data standard](/data-preparation/format/). Two researchers independently extracted all information. Risk of bias was rated with version 2 of the Cochrane risk of bias tool (RoB 2). Re-ratings using the [Metapsy risk of bias tool](/rob/) are ongoing.
 
-The `data-bodily-distress-psyctr` dataset is based on a network meta-analysis on cognitive behavioral interventions and acceptance- and mindfulness-based interventions for adults with bodily distress. The dataset contains study information and effect size data of randomized controlled trials that report the effect of cognitive behavioral as well as acceptance- and mindfulness-based interventions on somatic symptom severity, depressive symptoms, anxiety symptoms, health anxiety, and perceived health status. The dataset also contains information about negative effects and treatment satisfaction. This dataset includes psychotherapy versus control (`psy vs ctr`) comparisons. The date of the last search update is provided [here](https://github.com/metapsy-project/data-bodily-distress-psyctr/blob/main/metadata/last_search.txt). The results of the network meta-analysis can be found in [this published article](https://karger.com/pps/article/94/3/207/922147/Efficacy-of-Cognitive-Behavioral-Therapy-and?searchresult=1).
+## Metadata
 
-The dataset follows the [Metapsy data standard](https://docs.metapsy.org/data-preparation/format/). All included information has been independently extracted by two researchers. Risk of bias ratings were conducted using the Cochrane Collaboration Risk of Bias Tool 2 (RoB 2). Re-ratings using the Metapsy Risk of Bias tool are currently ongoing.
+{{< database-metadata >}}
+{{< zenodo-search-string text="View search string" >}}
+{{< /database-metadata >}}
 
+## Variable Description
 
-<br>
+{{< zenodo-variable-description >}}
 
-#### Affiliated Institutions
+## Study References
 
-University of Wuppertal
+{{< zenodo-references >}}
 
-<br>
+## Database Flowchart
 
-#### Online Meta-Analysis Tool
+{{< zenodo-flowchart note="Studies in the `bodily-distress-psyctr` dataset were extracted from the larger “psychological interventions for bodily distress” database. The study flow of this database is shown below." >}}
 
-A simplified version of this database can be analyzed at [metapsy.org/database/bodily-distress](https://www.metapsy.org/database/bodily-distress).
+## Citation
 
-<br>
-
-#### Metadata
-
-* <a href="https://data.metapsy.org" target="_blank">metapsyData</a> Shorthand: {{< zenodo-shorthand doi="10.5281/zenodo.17405019" >}}
-* Number of Studies: {{< zenodo-number-studies doi="10.5281/zenodo.17405019" >}}
-* Latest Version: {{< zenodo-version doi="10.5281/zenodo.17405019" >}}
-* Last updated: {{< zenodo-last-updated doi="10.5281/zenodo.17405019" >}}
-* Last search: {{< zenodo-last-search doi="10.5281/zenodo.17405019" type="last-search" >}}
-* Search String (Latest Version): {{< zenodo-search-string doi="10.5281/zenodo.17405019" text="↗" >}}
-* Data Repository (Latest Version): {{< zenodo-github-release doi="10.5281/zenodo.17405019" text="↗" >}}
-* Preregistration (Research Domain): {{< zenodo-registration doi="10.5281/zenodo.17405019" text="↗" >}}
-* {{< license >}}
-* Database DOI: {{< zenodo-badge doi="10.5281/zenodo.17405019" >}}
-
-<br>
-
-{{< zenodo-all-versions doi="10.5281/zenodo.17405019" >}}
-
-<br>
-
-#### Variable Description
-
-{{< zenodo-variable-description doi="10.5281/zenodo.17405019" >}}
-
-<br>
-
-#### Study References
-
-{{< zenodo-references doi="10.5281/zenodo.17405019" >}}
-
-<br>
-
-#### Database Flowchart
-
-Studies in the `bodily-distress-psyctr` dataset were extracted from the larger "psychological interventions for bodily distress" database. The study flow of this database can be found below.
-
-{{< zenodo-flowchart doi="10.5281/zenodo.17405019" >}}
-
-
-<br>
-
-#### Citation
-
-<div class="citation" id="citation-bodily-distress-psyctr" style='background-color: var(--body-color); padding: 20px 20px 20px 20px; font-size: 80%; -webkit-filter: grayscale(100%); filter: grayscale(100%); position: relative;'>
-<button class="citation-copy-btn" onclick="copyCitation('citation-bodily-distress-psyctr', this)" title="Copy citation to clipboard" style="position: absolute; top: 10px; right: 10px;">
-<i class="bi bi-clipboard" style="padding-top: 0.5rem;"></i>
-</button>
+<div class="citation" id="citation-bodily-distress-psyctr">
+<button type="button" class="citation-copy-btn" onclick="copyCitation('citation-bodily-distress-psyctr', this)" title="Copy citation to clipboard" aria-label="Copy citation to clipboard"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
 <div class="citation-scroll">
 <ul class="citation-list">
 <li>
-{{< zenodo-authors doi="10.5281/zenodo.17405019" >}}
-{{< zenodo-last-updated-year doi="10.5281/zenodo.17405019" >}}.
+{{< database-field "authors" >}}
+{{< database-field "year" >}}.
 <i>Database of bodily distress trials comparing psychological interventions with control conditions. Part of the Metapsy project </i>
-(Version {{< zenodo-version doi="10.5281/zenodo.17405019" >}}).
+(Version {{< database-field "version" >}}).
 URL docs.metapsy.org/databases/bodily-distress-psyctr.
-DOI {{< zenodo-doi doi="10.5281/zenodo.17405019" >}}.
+DOI {{< database-field "doi" >}}.
 </li>
 <li class="citation-additional">
 Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kuper, P., ... & Cuijpers, P. (2025). Effectiveness of psychotherapy: Synthesis of a “meta-analytic research domain” across world regions and 12 mental health problems. <i>Psychological Bulletin</i>, 151(5), 600. DOI <a href="https://doi.org/10.1037/bul0000465" target="_blank" rel="noopener">https://doi.org/10.1037/bul0000465</a>.
@@ -97,10 +61,6 @@ Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kupe
 </div>
 </div>
 
-<br>
+## Download
 
-#### Download
-
-{{< zenodo-download doi="10.5281/zenodo.17405019" >}}
-
-<br></br>
+{{< zenodo-download >}}

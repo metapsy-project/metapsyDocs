@@ -1,29 +1,36 @@
 ---
 title: Risk of Bias
 icon: ti-check-box
-description: Documentation and Guidance on the Metapsy RoB tool
+description: Assess bias in intervention trials
 type: docs
 weight: "7"
 
 ---
 ***
 
-<img src="/uploads/glass-header.webp" width="100%" style="border-radius: 5px;">
+<img src="/uploads/glass-header.webp" alt="" width="100%" style="border-radius: 5px;">
 
 <br>
 
 #### Introduction
 ---
 
-As part of the Metapsy initiative, we developed a risk of bias (RoB) tool tailored for psychological intervention trials. It provides clear, detailed guidance for conducting RoB ratings in this field. To make it easier to use, we also created digital assistants to help with the rating process. All materials and tools are freely available at [**metapsy.org/rob**](https://www.metapsy.org/rob).
+As part of the Metapsy initiative, we developed a risk of bias (RoB) tool tailored to psychological intervention trials. It is an adaptation of version 2 of [Cochrane's risk of bias tool](https://methods.cochrane.org/bias/resources/rob-2-revised-cochrane-risk-bias-tool-randomized-trials) (RoB 2) and provides detailed guidance for RoB ratings in this field. To make it easier to use, we also created digital assistants to help with the rating process. All materials and tools are freely available at [**metapsy.org/rob**](https://www.metapsy.org/rob).
 
-The tool can be applied in two ways: using (1) an **online RoB assistant**, or (2) **Excel** version of the tool.
+The tool is available in two versions:
+
+| | Online RoB assistant | Excel version |
+| --- | --- | --- |
+| **Best suited for** | Single studies and first-time users | Many studies and experienced users |
+| **Guidance** | Step by step; skips questions that are not needed | More flexible, and can be quicker |
+| **Calculation of ratings** | Automatic | With the [database application](/rob/db-application/) or [R functions](/rob/r-functions/) |
+| **Use of Metapsy databases** | No | Some items can be filled in automatically |
 
 <br>
 
 ##### 🤖 Online RoB Tool
 
-The most user-friendly option is the [**online RoB assistant**](https://www.metapsy.org/rob/assistant/), in which each of the items can be directly answered as an online questionnaire. Brief guidance is provided with each item, and extended guideline can be found in the [online handbook](#online-handbook) or in the current PDF version of the handbook. 
+The most user-friendly option is the [**online RoB assistant**](https://www.metapsy.org/rob/assistant/), in which you answer each item in an online questionnaire. Brief guidance is provided with each item, and extended guidance can be found in the [online handbook](#online-handbook) or in the current PDF version of the handbook. 
 
 With this assistant, reviewers can go through all relevant signalling questions step by step. Based on their answers, the assistant automatically skips any questions that aren't needed for the rating. Once all questions are answered, domain scores and overall scores are calculated instantly by the built-in algorithm. The results can then be downloaded in various formats.
 
@@ -33,11 +40,11 @@ With this assistant, reviewers can go through all relevant signalling questions 
 
 If you prefer using **Excel**, you can rate studies with the [**rob-template**](https://www.metapsy.org/assets/files/rob-template.xlsx). This version is more flexible than the online RoB assistant and can be quicker for experienced users.
 
-One key benefit is that some items (like unbalanced clinical severity) in the Excel can be calculated automatically from a [Metapsy database](/data-preparation/), _if_ certain data has already been collected. This includes the baseline means and standard deviations, the type of rating (clinician or self-report), the number of participants and dropouts in each group, and the randomization ratio. To link this data correctly, the extraction sheet of the database should follow the [Metapsy data standard](https://docs.metapsy.org/data-preparation/format/) (see the “Metapsy database” [example](https://www.metapsy.org/assets/files/data.xlsx)).
+One key benefit is that some items in the Excel version (like unbalanced clinical severity) can be calculated automatically from a [Metapsy database](/data-preparation/), _if_ certain data has already been collected. This includes the baseline means and standard deviations, the type of rating (clinician or self-report), the number of participants and dropouts in each group, and the randomization ratio. To link this data correctly, the extraction sheet of the database should follow the [Metapsy data standard](/data-preparation/format/) (see the “Metapsy database” [example](https://www.metapsy.org/assets/files/data.xlsx)).
 
-You can then use the [**Database Application**](https://www.metapsy.org/rob/database-app/) or the [**`createRobRatings`**](https://tools.metapsy.org/reference/createrobratings) function from the metapsyTools R package to populate some of the domain ratings in the RoB template, and generate overall RoB ratings.
+You can then use the [**Database Application**](https://www.metapsy.org/rob/database-app/) or the [**`createRobRatings`**](https://tools.metapsy.org/reference/createrobratings) function from the `metapsyTools` R package to populate some of the domain ratings in the RoB template, and generate overall RoB ratings.
 
-The Excel tool also works with other useful functions in metapsyTools. The [`checkRobDiscrepancies`](https://tools.metapsy.org/reference/checkrobdiscrepancies), for example, can be used to check for differences between reviewers and provides Cohen’s kappa as a measure of agreement in the end.
+The Excel tool also works with other functions in `metapsyTools`. For example, [`checkRobDiscrepancies`](https://tools.metapsy.org/reference/checkrobdiscrepancies) checks for differences between reviewers and provides Cohen’s kappa as a measure of agreement.
 
 
 <br>
@@ -64,7 +71,7 @@ The latest version will be displayed at [metapsy.org/rob](https://www.metapsy.or
 </svg> **fingerprint** widget, like this:
 
 
-<img src="/uploads/fingerprint.png" width="100" style="pointer-events: none;">
+<img src="/uploads/fingerprint.png" alt="Fingerprint widget showing the current version of the risk of bias tool." width="100" style="pointer-events: none;">
 
 By clicking on the fingerprint button, you can copy a **permalink** to the current version to your clipboard (e.g., [metapsy.org/rob/#v1.1-0](https://www.metapsy.org/rob/#v1.1-0) for version 1.1-0). This permalink ensures rating decisions can be reproduced even when new versions are released.
 

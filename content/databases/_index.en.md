@@ -2,59 +2,51 @@
 title: Databases
 date: 2018-12-29T11:02:05.000+06:00
 icon: ti-harddrives
-description: Documentation of the databases included in Metapsy
+description: Find studies, datasets and references
 type: docs
 weight: "2"
 ---
-- - -
+<img src="/uploads/library.jpg" width="100%" alt="">
 
-<img src="/uploads/library.jpg" width="100%" style="border-radius: 5px;">
-
-
-{{< database-release-notice >}}
-
-<br>
-
-This page provides documentation entries for all databases included in Metapsy.
-
-
-<br>
+This section documents all publicly released Metapsy databases. Each entry describes the scope of the database, its variables, the included studies, and how to cite and download it.
 
 {{< database-overview >}}
 
-<br>
+{{< database-release-notice >}}
 
-#### Naming Conventions
-
-- - -
-
-Entries are ordered alphabetically by indication. An additional specification is provided after a colon if datasets focus on a specific comparison or other subset.
-
-<br>
-
-#### Repository
+## Naming Conventions
 
 - - -
 
-Each released database has an associated **[Github repository](https://github.com/metapsy-project)** in which the latest and all previous versions of the database are stored. The repository also contains a folder called `metadata`, in which additional information is provided for each release.
+By default, entries are ordered alphabetically by indication. Where applicable, the comparison or population is listed next to the indication (e.g. "Psychotherapy vs. Control").
 
 <br>
 
-#### Digital Object Identifier
+## Repository
 
 - - -
 
-Each released database is automatically indexed using **[Zenodo](https://www.zenodo.org)**. In the documentation entries, a Digital Object Identifier (**[DOI](https://en.wikipedia.org/wiki/Digital_object_identifier)**) is provided, which will always resolve to the latest database version (see "Database DOI"). In the "Browse all versions" section, you can access previous versions of the databases. These previous versions are also provided with a unique DOI in case you want to reference a specific database version in the past.
-
-![](/uploads/browse.png)
+Each released database has its own [GitHub repository](https://github.com/metapsy-project), which stores the latest and all previous versions. The repository also contains a `metadata` folder with [additional information](/data-preparation/metadata/) on each release.
 
 <br>
 
-#### Shorthand
+## Digital Object Identifier
 
 - - -
 
-As part of the metadata, each database is also provided with a shorthand. This shorthand is used, e.g. in **[`metapsyData`](https://www.metapsy.org/r-package)** to retrieve a specific database using R.
+Each released database is automatically indexed in [Zenodo](https://www.zenodo.org) and receives a [Digital Object Identifier](https://en.wikipedia.org/wiki/Digital_object_identifier) (DOI). The "Database DOI" in each entry always resolves to the latest version.
+
+Previous versions are available in the "Download" section of each entry. Every version also has its own DOI. If you analyze a database, we recommend that you report the exact version you used, so that others can reproduce your results. The [Data Release](/release/#zenodo) page explains both types of DOI.
+
+<br>
+
+## Shorthand
+
+- - -
+
+Each database has a unique shorthand, which is listed in the "Metadata" section of its entry. The shorthand usually combines the indication and the comparison: `depression-psyctr`, for example, contains depression trials comparing psychotherapy (`psy`) with control conditions (`ctr`).
+
+You need the shorthand to retrieve a database with [`metapsyData`](/r-packages/r-packages/#metapsydata) or the [Metapsy API](/r-packages/api/).
 
 
 <br></br>

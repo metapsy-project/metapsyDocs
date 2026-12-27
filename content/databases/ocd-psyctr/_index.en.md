@@ -1,96 +1,59 @@
 ---
-keywords: []
-title: "OCD: Psychotherapy vs. Control"
+database_doi: "10.5281/zenodo.10471942"
+keywords: ["OCD"]
+title: "Obsessive-Compulsive Disorder: Psychotherapy vs. Control"
 weight: 1
 url: databases/ocd-psyctr/
 hidden: false
+affiliations: "Vrije Universiteit Amsterdam"
+tool_url: "https://www.metapsy.org/database/ocd"
 ---
-{{< zenodo-authors doi="10.5281/zenodo.10471942" >}}
+## General Description
 
-***
+The `ocd-psyctr` dataset is a [meta-analytic research domain](/general/#mard) (MARD) on psychotherapy for adults with obsessive-compulsive disorder (OCD) within the [Metapsy project](https://www.metapsy.org/). It contains study information and effect size data from trials on the effect of psychotherapy on OCD symptoms. The main meta-analytic project using this database is described in a [preregistered protocol](https://archive.org/details/osf-registrations-n3rxf-v1).
 
-{{< contact-header >}}
+The dataset covers:
 
-<br>
+* **Population**: Adults with OCD.
+* **Interventions**: Psychotherapy.
+* **Comparators**: Control conditions (`psy vs ctr`).
+* **Outcomes**: OCD symptoms.
+* **Time points**: Post-test.
+* **Risk of bias**: Rated using RoB 2.
 
-#### General Description
+The dataset follows the [Metapsy data standard](/data-preparation/format/). Two researchers independently extracted all information. Risk of bias was rated with version 2 of the Cochrane risk of bias tool (RoB 2).
 
-The `ocd-psyctr` dataset is a meta-analytic research domain [MARD](https://docs.metapsy.org/uploads/ebmental-2022-300509.pdf) on psychotherapy for adults with obsessive-compulsive disorder (OCD). This MARD is part of the  [Metapsy project](https://www.metapsy.org/). The dataset contains study information and effect size data of trials that report the effect of psychotherapy on OCD symptoms. 
+## Metadata
 
-This dataset includes **psychotherapy vs. control ('psy vs ctr')** comparisons. Effect sizes are provided for outcomes at post-test. The protocol describing the main meta-analytic project using the database can be accessed [here](https://archive.org/details/osf-registrations-n3rxf-v1).
+{{< database-metadata >}}
+{{< zenodo-search-string text="View search string" >}}
+{{< /database-metadata >}}
 
-The dataset follows the [Metapsy data standard](https://docs.metapsy.org/data-preparation/format/). All included information has been independently extracted two researchers. Risk of bias ratings were conducted using the Cochrane Collaboration Risk of Bias Tool (Version 2).
+## Variable Description
 
+{{< zenodo-variable-description >}}
 
-<br>
+## Study References
 
-#### Affiliated Institutions
+{{< zenodo-references >}}
 
-Vrije Universiteit Amsterdam
+## Database Flowchart
 
-<br>
+{{< zenodo-flowchart note="Studies in the `ocd-psyctr` dataset were extracted from the larger “psychological interventions for OCD” database. The study flow of this database is shown below." >}}
 
-#### Online Meta-Analysis Tool
+## Citation
 
-A simplified version of this database can be analyzed at [metapsy.org/database/ocd](https://www.metapsy.org/database/ocd).
-
-<br>
-
-#### Metadata
-
-* <a href="https://data.metapsy.org" target="_blank">metapsyData</a> Shorthand: {{< zenodo-shorthand doi="10.5281/zenodo.10471942" >}}
-* Number of Studies: {{< zenodo-number-studies doi="10.5281/zenodo.10471942" >}}
-* Latest Version: {{< zenodo-version doi="10.5281/zenodo.10471942" >}}
-* Last updated: {{< zenodo-last-updated doi="10.5281/zenodo.10471942" >}}
-* Last search: {{< zenodo-last-search doi="10.5281/zenodo.10471942" type="last-search" >}}
-* Search String (Latest Version): {{< zenodo-search-string doi="10.5281/zenodo.10471942" text="↗" >}}
-* Data Repository (Latest Version): {{< zenodo-github-release doi="10.5281/zenodo.10471942" text="↗" >}}
-* Preregistration (Research Domain): {{< zenodo-registration doi="10.5281/zenodo.10471942" text="↗" >}}
-* {{< license >}}
-* Database DOI: {{< zenodo-badge doi="10.5281/zenodo.10471942" >}}
-
-<br>
-
-{{< zenodo-all-versions doi="10.5281/zenodo.10471942" >}}
-
-<br>
-
-#### Variable Description
-
-{{< zenodo-variable-description doi="10.5281/zenodo.10471942" >}}
-
-<br>
-
-#### Study References
-
-{{< zenodo-references doi="10.5281/zenodo.10471942" >}}
-
-<br>
-
-#### Database Flowchart
-
-Studies in the `ocd-psyctr` dataset were extracted from the larger "psychological interventions for OCD" database. The study flow of this database can be found below.
-
-{{< zenodo-flowchart doi="10.5281/zenodo.10471942" >}}
-
-
-<br>
-
-#### Citation
-
-<div class="citation" id="citation-ocd-psyctr" style='background-color: var(--body-color); padding: 20px 20px 20px 20px; font-size: 80%; -webkit-filter: grayscale(100%); filter: grayscale(100%); position: relative;'>
-<button class="citation-copy-btn" onclick="copyCitation('citation-ocd-psyctr', this)" title="Copy citation to clipboard" style="position: absolute; top: 10px; right: 10px;">
-<i class="bi bi-clipboard" style="padding-top: 0.5rem;"></i>
-</button>
+<div class="citation" id="citation-ocd-psyctr">
+<button type="button" class="citation-copy-btn" onclick="copyCitation('citation-ocd-psyctr', this)" title="Copy citation to clipboard" aria-label="Copy citation to clipboard"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
 <div class="citation-scroll">
 <ul class="citation-list">
 <li>
-{{< zenodo-authors doi="10.5281/zenodo.10471942" >}}
-{{< zenodo-last-updated-year doi="10.5281/zenodo.10471942" >}}.
+{{< database-field "authors" >}}
+{{< database-field "year" >}}.
 <i>Database of OCD trials comparing psychological interventions with control conditions. Part of the Metapsy project </i>
-(Version {{< zenodo-version doi="10.5281/zenodo.10471942" >}}).
+(Version {{< database-field "version" >}}).
 URL docs.metapsy.org/databases/ocd-psyctr.
-DOI {{< zenodo-doi doi="10.5281/zenodo.10471942" >}}.
+DOI {{< database-field "doi" >}}.
 </li>
 <li class="citation-additional">
 Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kuper, P., ... & Cuijpers, P. (2025). Effectiveness of psychotherapy: Synthesis of a “meta-analytic research domain” across world regions and 12 mental health problems. <i>Psychological Bulletin</i>, 151(5), 600. DOI <a href="https://doi.org/10.1037/bul0000465" target="_blank" rel="noopener">https://doi.org/10.1037/bul0000465</a>.
@@ -99,10 +62,6 @@ Harrer, M., Miguel, C., Van Ballegooijen, W., Ciharova, M., Plessen, C. Y., Kupe
 </div>
 </div>
 
-<br>
+## Download
 
-#### Download
-
-{{< zenodo-download doi="10.5281/zenodo.10471942" >}}
-
-<br></br>
+{{< zenodo-download >}}
