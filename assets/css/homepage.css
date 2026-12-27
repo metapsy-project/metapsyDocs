@@ -177,8 +177,8 @@
 }
 .page-home .topic-card h3 {
   position: relative;
-  margin: 0 0 0.8rem;
-  padding-bottom: 0.8rem;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
   color: var(--title-text) !important;
   font-size: 1.0625rem;
   line-height: 1.35;
