@@ -83,13 +83,14 @@
   background: var(--title-box);
 }
 @media (max-width: 767.98px) { .db-title { padding: 1rem 1.125rem 1.125rem; } }
-/* The floating tiles of the metapsy.org start page, top right behind the title */
+/* The floating tiles of the metapsy.org start page, bottom right behind the title,
+   with the same space to the right and below; in low boxes they get smaller */
 .db-tiles {
   position: absolute;
   z-index: -1;
-  top: 0.5rem;
-  right: 0;
-  width: 15.25rem;
+  right: 1.125rem;
+  bottom: 1.125rem;
+  height: min(6.5rem, 100% - 2.25rem);
   aspect-ratio: 1.86;
   pointer-events: none;
 }
@@ -101,7 +102,6 @@
 }
 .db-tiles.is-paused i { animation-play-state: paused; }
 @keyframes db-tile-wave { to { transform: translateY(-5px); } }
-@media (max-width: 575.98px) { .db-tiles { width: 12rem; } }
 @media (prefers-reduced-motion: reduce) { .db-tiles i { animation: none; } }
 body.immersive-reader-active .db-tiles { display: none; }
 @media print { .db-tiles { display: none; } }
