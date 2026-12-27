@@ -84,14 +84,13 @@ url = "https://www.metapsy.org/patients/response-as-outcome"
 languageName = "En"
 languageCode = "en-us"
 weight = 1
-copyright = "&copy; <script>document.write(new Date().getFullYear())</script> Metapsy Collaboration"
+copyright = "Metapsy Collaboration"
 
 # banner
 [Languages.en.params.banner]
 title = "The Metapsy Documentation"
-subtitle = "Use this website to search the technical documentation of the project."
 bg_image = "images/banner.jpg"
-placeholder = "Search for topics..."
+placeholder = "Search the documentation"
 
 # call to action
 [Languages.en.params.cta]

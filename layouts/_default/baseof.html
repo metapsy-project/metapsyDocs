@@ -2,29 +2,27 @@
 <html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}en-us{{ end }}" class="theme-light">
   {{ partial "head.html" . }}
 
-  <body class="layout-loading{{ if .IsHome }} page-home{{ end }}">
-    <!-- header -->
-    <header class="dnav-header">
-      {{ partialCached "navigation.html" . (printf "nav-%s" .Site.Language.Lang) }}
-    </header>
-    <!-- /header -->
-    {{ if .IsHome }}
-    {{- /* One continuous band: glow + hero + topics share a surface (no seam). */ -}}
-    <div class="dhome-band">
-      <div class="hero-fx" aria-hidden="true">
-        <span class="hero-fx__glow hero-fx__glow--1"></span>
-        <span class="hero-fx__glow hero-fx__glow--2"></span>
+  <body id="top"{{ if .IsHome }} class="page-home"{{ end }}>
+    {{ partialCached "announcement.html" . .Site.Language.Lang .IsHome }}
+    <header class="site-header">
+      <div class="dnav-header">
+        {{ partialCached "navigation.html" . .Site.Language.Lang .IsHome }}
       </div>
-      {{ partialCached "banner.html" . }}
+    </header>
+    {{ partialCached "site-search.html" . .Site.Language.Lang }}
+    {{ if .IsHome }}
+    <main class="dhome-band">
+      {{ partialCached "banner.html" . .Site.Language.Lang }}
       {{ block "main" . }}{{ end }}
-    </div>
+    </main>
     {{ else }}
-    {{ partial "breadcrumb.html" . }}
     {{ block "main" . }}{{ end }}
     {{ end }}
+    {{ if not .IsHome }}
     <button type="button" id="immersive-reader-btn" class="immersive-reader-btn" title="Immersive reader" aria-label="Immersive reader: hide or show sidebars">
       <i class="bi-eye" aria-hidden="true"></i>
     </button>
-    {{ if .IsHome }}{{ partial "footer.html" . }}{{ end }}
+    {{ end }}
+    {{ partialCached "footer.html" . .Site.Language.Lang }}
   </body>
 </html>

@@ -1,155 +1,92 @@
-(function ($) {
-  'use strict';
-
-  // Background-images
-  $('[data-background]').each(function () {
-    $(this).css({
-      'background-image': 'url(' + $(this).data('background') + ')'
+// Expandable sections (data-toggle="collapse"), without Bootstrap's JavaScript.
+document.querySelectorAll('[data-toggle="collapse"]').forEach(function (button) {
+  var panel = document.querySelector(button.dataset.target || button.getAttribute('href'));
+  if (!panel || window.jQuery) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var timer;
+  function finish(open) {
+    panel.className = panel.className.replace(/\bcollapsing\b/, 'collapse');
+    panel.classList.toggle('show', open);
+    panel.style.height = '';
+  }
+  button.addEventListener('click', function (event) {
+    event.preventDefault();
+    var open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', open);
+    button.classList.toggle('collapsed', !open);
+    panel.parentElement.querySelectorAll('.ti-plus, .ti-minus').forEach(function (icon) {
+      icon.classList.toggle('ti-minus', open);
+      icon.classList.toggle('ti-plus', !open);
     });
+    clearTimeout(timer);
+    if (reduced.matches) return finish(open);
+    // Animate from the current to the target height; Bootstrap's CSS has the transition.
+    panel.style.height = panel.getBoundingClientRect().height + 'px';
+    panel.className = panel.className.replace(/\bcollapse\b/, 'collapsing');
+    panel.classList.remove('show');
+    void panel.offsetHeight;
+    panel.style.height = (open ? panel.scrollHeight : 0) + 'px';
+    timer = setTimeout(finish, 360, open);
   });
+});
 
-
-  // Accordions
-  $('.collapse').on('shown.bs.collapse', function () {
-    $(this).parent().find('.ti-plus').removeClass('ti-plus').addClass('ti-minus');
-  }).on('hidden.bs.collapse', function () {
-    $(this).parent().find('.ti-minus').removeClass('ti-minus').addClass('ti-plus');
+document.querySelectorAll('.content img:not(.inline)').forEach(function (image) {
+  if (!image.closest('a')) {
+    var link = document.createElement('a');
+    link.href = image.src;
+    link.dataset.featherlight = 'image';
+    image.before(link);
+    link.appendChild(image);
+  }
+  var params = new URL(image.src, document.baseURI).searchParams;
+  ['width', 'height'].forEach(function (key) {
+    if (params.has(key)) image.style[key] = params.get(key);
   });
-
-
-  // match height (plugin may be omitted on the homepage)
-  $(function () {
-    if (!$.fn.matchHeight || !$('.match-height').length) return;
-    $('.match-height').matchHeight({
-      byRow: true,
-      property: 'height',
-      target: null,
-      remove: false
+  if (params.has('classes')) {
+    params.get('classes').split(',').filter(Boolean).forEach(function (name) {
+      image.classList.add(name);
     });
+  }
+});
+
+document.querySelectorAll('.code-tabs').forEach(function (tabs) {
+  var list = tabs.querySelector('.nav-tabs');
+  var panes = tabs.querySelectorAll('.tab-pane');
+  function select(index) {
+    panes.forEach(function (pane, i) {
+      pane.classList.toggle('active', index === i);
+      list.children[i].classList.toggle('active', index === i);
+    });
+  }
+  panes.forEach(function (pane, i) {
+    var item = document.createElement('li');
+    var link = document.createElement('a');
+    item.className = 'nav-item';
+    link.className = 'nav-link';
+    link.href = '#';
+    link.textContent = pane.title;
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      select(i);
+    });
+    item.appendChild(link);
+    list.appendChild(item);
   });
+  select(0);
+});
 
-  // Get Parameters from some url
-  var getUrlParameter = function getUrlParameter(sPageURL) {
-    var url = sPageURL.split('?');
-    var obj = {};
-    if (url.length == 2) {
-      var sURLVariables = url[1].split('&'),
-        sParameterName,
-        i;
-      for (i = 0; i < sURLVariables.length; i++) {
-        sParameterName = sURLVariables[i].split('=');
-        obj[sParameterName[0]] = sParameterName[1];
-      }
-      return obj;
-    } else {
-      return undefined;
-    }
-  };
-
-  // Execute actions on images generated from Markdown pages
-  var images = $(".content img").not(".inline");
-  // Wrap image inside a featherlight (to get a full size view in a popup)
-  images.wrap(function () {
-    var image = $(this);
-    if (!image.parent("a").length) {
-      return "<a href='" + image[0].src + "' data-featherlight='image'></a>";
-    }
+var generatePDF = document.getElementById('generatePDF');
+if (generatePDF) {
+  generatePDF.addEventListener('click', function () {
+    html2pdf().from(document.getElementById('content')).set({
+      margin: 1,
+      filename: document.getElementById('title').textContent,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+    }).save();
   });
-
-  // Change styles, depending on parameters set to the image
-  images.each(function (index) {
-    var image = $(this)
-    var o = getUrlParameter(image[0].src);
-    if (typeof o !== "undefined") {
-      var h = o["height"];
-      var w = o["width"];
-      var c = o["classes"];
-      image.css("width", function () {
-        if (typeof w !== "undefined") {
-          return w;
-        } else {
-          return "auto";
-        }
-      });
-      image.css("height", function () {
-        if (typeof h !== "undefined") {
-          return h;
-        } else {
-          return "auto";
-        }
-      });
-      if (typeof c !== "undefined") {
-        var classes = c.split(',');
-        for (i = 0; i < classes.length; i++) {
-          image.addClass(classes[i]);
-        }
-      }
-    }
-  });
-
-
-  // tab
-  $('.tab-content').find('.tab-pane').each(function (idx, item) {
-    var navTabs = $(this).closest('.code-tabs').find('.nav-tabs'),
-      title = $(this).attr('title');
-    navTabs.append('<li class="nav-item"><a class="nav-link" href="#">' + title + '</a></li>');
-  });
-
-  $('.code-tabs ul.nav-tabs').each(function () {
-    $(this).find("li:first").addClass('active');
-  })
-
-  $('.code-tabs .tab-content').each(function () {
-    $(this).find("div:first").addClass('active');
-  });
-
-  $('.nav-tabs a').click(function (e) {
-    e.preventDefault();
-    var tab = $(this).parent(),
-      tabIndex = tab.index(),
-      tabPanel = $(this).closest('.code-tabs'),
-      tabPane = tabPanel.find('.tab-pane').eq(tabIndex);
-    tabPanel.find('.active').removeClass('active');
-    tab.addClass('active');
-    tabPane.addClass('active');
-  });
-
-
-
-  // search
-  $('#search').keyup(function () {
-    if (this.value) {
-      $(this).addClass('active')
-    } else {
-      $(this).removeClass('active')
-    }
-  })
-  $('#search').focusout(function () {
-    $(this).removeClass('active')
-  })
-
-
-  // Download page to pdf format
-  window.onload = function() {
-      var generatePDF = document.getElementById('generatePDF');
-      if (typeof(generatePDF) != 'undefined' && generatePDF != null) {
-          generatePDF.addEventListener("click", () => {
-              const content = this.document.getElementById("content");
-              console.log(content);
-              console.log(window);
-              var opt = {
-                  margin: 1,
-                  filename: document.querySelector('#title').innerHTML,
-                  image: { type: 'jpeg', quality: 0.98 },
-                  html2canvas: { scale: 2 },
-                  jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-              };
-              html2pdf().from(content).set(opt).save();
-          })
-      }
-    }
-
-})(jQuery);
+}
 
 // Citation copy function
 function copyCitation(citationId, button) {

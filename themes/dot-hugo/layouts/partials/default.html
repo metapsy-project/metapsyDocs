@@ -1,30 +1,61 @@
 <!-- details page: three-column layout (ToC left, content center, On this page right), single page scroll, sticky sidebars -->
 {{ $toc := .TableOfContents }}
-{{ $hasToc := and .Content (gt (len (plainify $toc)) 0) }}
+{{ $catalog := .HasShortcode "database-overview" }}
+{{ $database := .Params.database_doi }}
+{{ if or $catalog $database }}
+  {{ $intro := cond $catalog "Find a database" "Overview" }}
+  {{ $toc = replace $toc "<ul>" (printf "<ul><li><a href=\"#title\">%s</a></li>" $intro) 1 | safeHTML }}
+{{ end }}
+{{ $hasToc := and .Content (in $toc "<a ") }}
 {{ $sections := where .Site.Home.Sections.ByWeight "Params.hidden" "ne" true }}
 {{ $current := . }}
-<section class="single section-sm pb-0 two-column-layout three-column-layout{{ if and .Content .TableOfContents }} has-on-this-page{{ end }}" id="single-section">
+<section class="single section-sm pb-0 two-column-layout three-column-layout{{ if $hasToc }} has-on-this-page{{ end }}{{ if $catalog }} database-index{{ else if $database }} database-entry{{ end }}" id="single-section">
   <div class="two-column-container">
     <div class="row no-gutters two-column-row three-column-row" id="single-row">
-      <aside class="col-12 col-lg-3" id="toc-column" role="navigation" aria-label="Documentation">
-        <div class="toc-search-wrap" hidden>
-          <input type="search" class="toc-search-input" id="docs-tree-filter" placeholder="Filter pages…" aria-label="Filter documentation pages" autocomplete="off">
+      <div class="docs-navigation" id="docs-navigation">
+        {{ if $hasToc }}
+        <div class="docs-view-switch" role="group" aria-label="Navigation view">
+          <button type="button" aria-controls="toc-column" aria-pressed="true">Pages</button>
+          <button type="button" aria-controls="on-this-page-column" aria-pressed="false">On this page</button>
         </div>
-        <div class="sidebar toc-sidebar">
-          <ul class="docs-tree" id="docs-tree">
-            {{ range $sections }}
-              {{ partial "docs-tree-item.html" (dict "page" . "current" $current) }}
-            {{ end }}
-          </ul>
-          <p class="docs-tree__empty" id="docs-tree-empty" role="status" hidden>No matching pages.</p>
-          {{ if and .Content (eq .Params.downloadBtn "true") }}
-            <button type="button" class="btn btn-primary btn-block" id="generatePDF">Get Pdf</button>
-          {{ end }}
-        </div>
-      </aside>
+        {{ end }}
+        <aside class="col-12 col-lg-3" id="toc-column" role="navigation" aria-label="Documentation">
+          <div class="docs-sidebar">
+            <div class="toc-sidebar">
+              <ul class="docs-tree" id="docs-tree">
+                {{ range $sections }}
+                  {{ partial "docs-tree-item.html" (dict "page" . "current" $current) }}
+                {{ end }}
+              </ul>
+              {{ if and .Content (eq .Params.downloadBtn "true") }}
+                <button type="button" class="btn btn-primary btn-block" id="generatePDF">Get Pdf</button>
+              {{ end }}
+            </div>
+          </div>
+        </aside>
+        {{ if $hasToc }}
+        <aside class="col-12 col-lg-2" id="on-this-page-column" role="navigation" aria-label="On this page">
+          <div class="on-this-page-sidebar">
+            <h2 class="on-this-page-title">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <path d="M1.5 3.5h.2M1.5 8h.2m-.2 4.5h.2M5 3.5h9M5 8h7m-7 4.5h6"/>
+              </svg>
+              On this page
+            </h2>
+            <div class="on-this-page-toc">
+              {{ $toc }}
+            </div>
+          </div>
+        </aside>
+        {{ end }}
+      </div>
       <main class="col-12 col-lg-9" id="content-column" role="main">
         <div class="p-lg-5 p-4 bg-white content-wrapper" id="content">
-          <h2 class="mb-3" id="title">{{ .Title }}</h2>
+          {{ if $database }}
+            {{ partial "database-header.html" . }}
+          {{ else }}
+            <h1 class="h2 mb-3" id="title">{{ .Title }}</h1>
+          {{ end }}
           {{ if .Content }}
           <div class="content">{{.Content}}</div>
           {{ else }}
@@ -34,45 +65,26 @@
             </ul>
           </div>
           {{ end }}
-          <p class="post-meta border-bottom pb-3 mb-0 mt-3">
-            Updated on {{ .Lastmod.Format "02 Jan 2006" }}
-          </p>
-          <nav class="pagination mt-3">
-            {{ template "menu-nextprev" dict "menu"
-            .Site.Home "currentnode" $current }} {{with ($.Scratch.Get "prevPage")}}
-            <a class="nav nav-prev" href="{{.Permalink }}" aria-label="Previous page"
-              ><i class="ti-arrow-left mr-2"></i>
-              <span class="d-none d-md-block">{{.Title}}</span></a
-            >
-            {{end}} {{with ($.Scratch.Get "nextPage")}}
-            <a class="nav nav-next" href="{{.Permalink }}" aria-label="Next page">
-              <span class="d-none d-md-block">{{.Title}}</span
-              ><i class="ti-arrow-right ml-2"></i
-            ></a>
-            {{end}}
+          {{ template "menu-nextprev" dict "menu" .Site.Home "currentnode" $current }}
+          <nav class="pagination" aria-label="Documentation pages">
+            {{ with .Scratch.Get "prevPage" }}
+            <a class="nav-prev" href="{{ .Permalink }}" rel="prev">
+              <small><span aria-hidden="true">←</span> Previous</small>
+              {{ .Title | default "Documentation home" }}
+            </a>
+            {{ end }}
+            {{ with .Scratch.Get "nextPage" }}
+            <a class="nav-next" href="{{ .Permalink }}" rel="next">
+              <small>Next <span aria-hidden="true">→</span></small>
+              {{ .Title }}
+            </a>
+            {{ end }}
           </nav>
         </div>
-        {{ partial "footer.html" . }}
       </main>
-      {{ if and .Content .TableOfContents }}
-      <aside class="col-12 col-lg-2" id="on-this-page-column" role="navigation" aria-label="On this page">
-        {{ if $hasToc }}
-        <nav class="on-this-page-sidebar">
-          <h3 class="on-this-page-title">On this page</h3>
-          <hr>
-          <div class="on-this-page-toc">
-            {{ $toc }}
-          </div>
-        </nav>
-        {{ end }}
-      </aside>
-      {{ end }}
     </div>
   </div>
   <div class="mobile-toc-overlay" id="mobile-toc-overlay" aria-hidden="true"></div>
-  <button type="button" class="mobile-toc-btn" id="mobile-toc-btn" aria-label="Open documentation navigation" title="Documentation navigation">
-    <i class="bi bi-list" aria-hidden="true"></i>
-  </button>
 </section>
 <!-- /details page -->
 

@@ -9,7 +9,7 @@
 // search the text fades out; under the mouse it becomes readable.
 //
 // - one alpha per word (not per character) keeps it to a few hundred
-//   fillText calls per frame; full display refresh on desktop (≈20 fps and
+//   fillText calls per frame; 30 fps on desktop (≈20 fps and
 //   fewer lanes on touch / data-saver), paused while the hero is off screen
 //   or the page is scrolling
 // - prefers-reduced-motion: a still field; the cursor light still responds
@@ -47,15 +47,14 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
   const lowPower = !finePointer.matches || !!(navigator.connection && navigator.connection.saveData);
-  // Desktop: every rAF (~60/120 Hz). Touch/save-data: ~20 fps to save battery.
-  const FRAME_MS = lowPower ? 50 : 0;
+  // Cap the slow drift even on high-refresh displays.
+  const FRAME_MS = lowPower ? 50 : 1000 / 30;
 
   const FONT_PX = 11;
   const FONT = FONT_PX + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
   const ROW = lowPower ? 22 : 18; // lane spacing (px)
   const RADIUS = 190; // cursor light radius (px)
   const EDGE = 48; // px over which text fades in / out at the left/right edges
-  const EDGE_TOP = 110; // fade under the overlay navbar
 
   // Colours come from CSS custom properties on the hero (css/docs-modern.css),
   // one set per theme; re-read whenever the theme class on <html> changes.
@@ -80,8 +79,7 @@
 
   const ZONE_TEXT = data.flowZoneText || "";
   const ZONE_BOX = data.flowZoneBox || "";
-  const ZONE_PAD = 40;
-  const ZONE_SOFT = 100; // fade out before title / search
+  let zoneFade = 100;
 
   let w = 0;
   let h = 0;
@@ -89,6 +87,7 @@
   let zones = []; // soft exclusion around heading + search
   let running = false;
   let inView = true;
+  let frameId;
   let scrolling = false;
   let scrollResumeTimer = 0;
   const SCROLL_IDLE_MS = 140;
@@ -97,7 +96,16 @@
   const pointer = { x: 0, y: 0, active: false, glow: 0 };
 
   const rand = (a, b) => a + Math.random() * (b - a);
-  const pick = (list) => list[(Math.random() * list.length) | 0];
+  /** Draws at random, but uses every entry once before one comes again. */
+  const drawer = (list) => {
+    let rest = [];
+    return () => {
+      if (!rest.length) rest = list.slice();
+      return rest.splice((Math.random() * rest.length) | 0, 1)[0];
+    };
+  };
+  const nextText = drawer(TEXT);
+  const nextCode = drawer(CODE);
   const widthCache = new Map();
   const measure = (s) => {
     let v = widthCache.get(s);
@@ -110,7 +118,7 @@
 
   /** One run of text: its words with offsets, so each word gets its own alpha. */
   function makeItem(kind) {
-    const str = kind === "code" ? pick(CODE) : pick(TEXT);
+    const str = kind === "code" ? nextCode() : nextText();
     const words = [];
     let x = 0;
     const space = measure(" ");
@@ -174,6 +182,10 @@
 
   function measureZone() {
     const hr = hero.getBoundingClientRect();
+    // On phones both elements span the screen. Leave visible lanes above
+    // and below them while keeping moving words clear of the controls.
+    const pad = w < 768 ? 12 : 40;
+    zoneFade = w < 768 ? 32 : 100;
     const textRect = (el) => {
       const range = document.createRange();
       range.selectNodeContents(el);
@@ -186,20 +198,20 @@
     ].filter((r) => r.width && r.height);
     // one soft hole per element so left & right of the centered copy stay alive
     zones = rects.map((r) => ({
-      x0: r.left - hr.left - ZONE_PAD,
-      x1: r.right - hr.left + ZONE_PAD,
-      y0: r.top - hr.top - ZONE_PAD,
-      y1: r.bottom - hr.top + ZONE_PAD,
+      x0: r.left - hr.left - pad,
+      x1: r.right - hr.left + pad,
+      y0: r.top - hr.top - pad,
+      y1: r.bottom - hr.top + pad,
     }));
   }
 
-  /** 1 inside a heading / search block, blending to 0 around it. */
-  function zoneWeight(x, y) {
+  /** 1 for a word touching a heading / search block, blending to 0 around it. */
+  function zoneWeight(x, width, y) {
     let max = 0;
     for (const zone of zones) {
-      const dx = Math.max(zone.x0 - x, 0, x - zone.x1);
+      const dx = Math.max(zone.x0 - x - width, 0, x - zone.x1);
       const dy = Math.max(zone.y0 - y, 0, y - zone.y1);
-      max = Math.max(max, Math.max(0, 1 - Math.hypot(dx, dy) / ZONE_SOFT));
+      max = Math.max(max, Math.max(0, 1 - Math.hypot(dx, dy) / zoneFade));
     }
     return max;
   }
@@ -261,11 +273,9 @@
           const x = it.x + word.x;
           if (x > w || x + word.w < 0) continue;
           const cx = x + word.w / 2;
-          const edgeX = Math.min(1, cx / EDGE, (w - cx) / EDGE);
-          const edgeY = Math.min(1, y / EDGE_TOP);
-          const edge = edgeX * edgeY;
+          const edge = Math.min(1, cx / EDGE, (w - cx) / EDGE);
           if (edge <= 0) continue;
-          const calm = 1 - 0.92 * zoneWeight(cx, y);
+          const calm = 1 - 0.92 * zoneWeight(x, word.w, y);
           let a = lane.base * palette.alpha * boost * wave(cx, y, lane.phase) * calm * edge;
           let light = 0;
           if (glow > 0.01) {
@@ -289,8 +299,8 @@
 
   function frame(now) {
     if (!running) return;
-    requestAnimationFrame(frame);
-    if (FRAME_MS && now - last < FRAME_MS) return;
+    frameId = requestAnimationFrame(frame);
+    if (now - last < FRAME_MS - 1) return;
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     draw(dt);
@@ -300,10 +310,11 @@
     if (running || !inView || scrolling) return;
     running = true;
     last = performance.now();
-    requestAnimationFrame(frame);
+    frameId = requestAnimationFrame(frame);
   }
 
   function stop() {
+    cancelAnimationFrame(frameId);
     running = false;
   }
 

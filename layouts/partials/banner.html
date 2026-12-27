@@ -1,40 +1,8 @@
-<!-- Hero: text-flow canvas + title/search. Glows live on .dhome-band
-     (baseof) so hero + topics share one continuous surface. -->
 <section class="dhero" id="dhero">
   <canvas class="hero-flow" aria-hidden="true"
-    data-flow-zone-box=".dhero-head, .dhero-search"></canvas>
+    data-flow-zone-box=".dhero-title, .dhero-search"></canvas>
   <div class="container dhero-inner">
-    <div class="dhero-head">
-      <span class="dhero-title-icon" aria-hidden="true">
-        {{ partial "docs-hexagon.html" "hero" }}
-      </span>
-      <h1 class="dhero-title"><span class="dhero-title-text">{{ .Site.Params.banner.title | markdownify }}</span></h1>
-      <p class="dhero-lead">{{ .Site.Params.banner.subtitle | markdownify }}</p>
-    </div>
-    <script>
-      // size the docs sticker: as tall as title + subtitle on wider screens.
-      // On phones the hex is stacked above the title at a fixed CSS size.
-      (function () {
-        var head = document.currentScript.previousElementSibling;
-        var title = head && head.querySelector(".dhero-title");
-        var lead = head && head.querySelector(".dhero-lead");
-        if (!title || !lead || !("ResizeObserver" in window)) return;
-        var phone = window.matchMedia("(max-width: 767.98px)");
-        function size() {
-          if (phone.matches) {
-            head.style.removeProperty("--dhero-tile");
-            return;
-          }
-          var top = title.getBoundingClientRect().top;
-          var bottom = lead.getBoundingClientRect().bottom;
-          head.style.setProperty("--dhero-tile", Math.round(bottom - top) + "px");
-        }
-        var ro = new ResizeObserver(size);
-        ro.observe(title);
-        ro.observe(lead);
-        phone.addEventListener && phone.addEventListener("change", size);
-      })();
-    </script>
+    <h1 class="dhero-title">{{ .Site.Params.banner.title | markdownify }}</h1>
     <div class="dhero-search" role="search">
       <i class="bi-search dhero-search-icon" aria-hidden="true"></i>
       <label for="search" class="sr-only">{{ .Site.Params.banner.placeholder }}</label>
@@ -63,7 +31,8 @@
   {{- $t = replaceRE "<[^>]+>" " " $t -}}
   {{- $t = replaceRE `!?\[([^\]]*)\]\([^)]*\)` "$1" $t -}}
   {{- $t = replaceRE `https?://\S+` " " $t -}}
-  {{- $t = replaceRE "[*#>|`]+|-{3,}" " " $t -}}
+  {{- $t = replaceRE `(?m)^#+ .*$` " " $t -}}
+  {{- $t = replaceRE "[*#>|`]+|-{3,}|(- ?){3,}" " " $t -}}
   {{- $t = replaceRE `\s+` " " $t -}}
   {{- $n := 0 -}}
   {{- range split $t ". " -}}
@@ -76,5 +45,6 @@
   {{- $flowText = $flowText | append .Title -}}
 {{- end -}}
 <script type="application/json" id="hero-flow-corpus">{{ dict "text" $flowText "code" ($flowCode | uniq) | jsonify | safeJS }}</script>
-<script src="/js/heroFlow.js?v={{ (os.Stat "static/js/heroFlow.js").ModTime.Unix }}" defer></script>
+{{ $hero := resources.FromString "bundle/hero-flow.js" (readFile "static/js/heroFlow.js") | minify | fingerprint -}}
+<script src="{{ $hero.RelPermalink }}" defer></script>
 <!-- /hero -->

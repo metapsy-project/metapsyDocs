@@ -1,0 +1,17 @@
+{{- /* Plain citation text must remain intact when copied. */ -}}
+{{- $field := .Get 0 -}}
+{{- if eq $field "doi" -}}
+  https://doi.org/{{ .Page.Params.database_doi }}
+{{- else -}}
+  {{- with partialCached "database-record.html" .Page .Page.Params.database_doi -}}
+    {{- if eq $field "authors" -}}
+      {{- range $index, $author := .authors }}{{ if $index }}, {{ end }}{{ trim $author.name " " }}{{ end -}}
+    {{- else if eq $field "year" -}}
+      ({{ dateFormat "2006" .modified }})
+    {{- else if eq $field "version" -}}
+      {{- .version -}}
+    {{- end -}}
+  {{- else -}}
+    {{- errorf "Missing database snapshot for %s" .Page.Params.database_doi -}}
+  {{- end -}}
+{{- end -}}

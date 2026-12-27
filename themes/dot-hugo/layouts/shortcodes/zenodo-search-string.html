@@ -1,3 +1,5 @@
+{{- /* Link that opens the search string in a dialog. The dialog shares the look of
+       the download dialog (zenodo-download); its own styles are in databases.css. */ -}}
 <span id="ph-search-string"></span>
 
 <span id="spinner-ph-search-string" class="loader-spinner"></span>
@@ -6,263 +8,127 @@
     border-bottom-color: transparent; border-radius: 50%; display: inline-block;
     box-sizing: border-box; animation: rotation 1s linear infinite;}
     @keyframes rotation {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}} 
-
-/* Modal styles */
-.search-string-modal {
-  display: none;
-  position: fixed;
-  z-index: 10000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(15, 20, 25, 0.75);
-}
-
-.search-string-modal-content {
-  background-color: var(--white-color, #fff);
-  color: var(--text-color, #636363);
-  margin: 5% auto;
-  padding: 20px;
-  border: 1px solid var(--hr-color, rgba(0, 0, 0, .15));
-  width: 80%;
-  max-width: 800px;
-  border-radius: 0;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.search-string-modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.search-string-modal-header-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.search-string-modal-header h4 {
-  margin: 0;
-  font-size: 1.2em;
-  color: var(--text-color-dark, #242738);
-}
-
-.search-string-close {
-  color: var(--text-color, #636363);
-  font-size: 28px;
-  font-weight: bold;
-  cursor: pointer;
-  line-height: 20px;
-}
-
-.search-string-close:hover,
-.search-string-close:focus {
-  color: var(--text-color-dark, #242738);
-}
-
-.search-string-textarea {
-  width: 100%;
-  min-height: 300px;
-  padding: 10px;
-  border: 1px solid var(--hr-color, #ddd);
-  border-radius: 0;
-  font-family: monospace;
-  font-size: 0.75em;
-  resize: vertical;
-  box-sizing: border-box;
-  background-color: var(--body-color, #fff);
-  color: var(--text-color-dark, #242738);
-}
-
-.search-string-textarea:focus {
-  outline: 0;
-  border-color: var(--bs-primary, #0372b7);
-}
-
-.search-string-copy-btn {
-  margin-right: 0;
-  font-size: 12px;
-  font-family: var(--font-family), sans-serif;
-  text-transform: uppercase;
-  padding: 0;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0;
-  font-weight: 600;
-  border: 0;
-  transition: .2s ease;
-  background-color: var(--bs-primary);
-  color: #fff !important;
-  cursor: pointer;
-}
-
-.search-string-copy-btn:hover {
-  background-color: var(--bs-primary);
-  color: #fff !important;
-  opacity: 0.9;
-}
-
-.search-string-copy-btn.copied:hover {
-  background-color: #28a745 !important;
-  color: #fff !important;
-}
-
-.search-string-copy-btn.copied:active,
-.search-string-copy-btn.copied:focus {
-  background-color: #28a745 !important;
-  color: #fff !important;
-}
-
-.search-string-copy-btn:focus {
-  outline: 0;
-  box-shadow: none !important;
-}
-
-.search-string-copy-btn.copied {
-  background-color: #28a745;
-  color: #fff !important;
-}
 </style>
 
 <script defer>
-var randID = makeid(10);
-var modalId = 'search-string-modal-' + randID;
+(function() {
+  const target = document.getElementById("ph-search-string");
+  const spinner = document.getElementById("spinner-ph-search-string");
+  let dialog = null;
 
-async function renderSearchString() {
-  // Wait for data to be loaded
-  while (!isDataSaved()) {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-  }
-
-  const conceptDOI = "{{.Get `doi`}}";
-  
-  try {
-    const content = await getMetadataFile(conceptDOI, "metadata/search_string.txt");
-    
-    // Create button/link to open modal
-    const button = document.createElement("a");
-    button.innerText = "{{.Get `text`}}";
-    button.style.cursor = "pointer";
-    button.style.textDecoration = "none";
-    button.href = "#";
-    button.onclick = function(e) {
-      e.preventDefault();
-      openSearchStringModal(content);
-    };
-    
-    // Hide spinner
-    document.getElementById("spinner-ph-search-string").style.display = "none";
-    
-    // Update content
-    const div = document.getElementById("ph-search-string");
-    div.id = div.id + "-" + randID;
-    div.appendChild(button);
-  } catch (error) {
-    console.error("Error loading search string:", error);
-    document.getElementById("spinner-ph-search-string").style.display = "none";
-    const div = document.getElementById("ph-search-string");
-    div.id = div.id + "-" + randID;
-    div.innerHTML = "<em>Error loading search string</em>";
-  }
-}
-
-function openSearchStringModal(content) {
-  // Create modal if it doesn't exist
-  let modal = document.getElementById(modalId);
-  if (!modal) {
-    modal = document.createElement("div");
-    modal.id = modalId;
-    modal.className = "search-string-modal";
-    
-    const modalContent = document.createElement("div");
-    modalContent.className = "search-string-modal-content";
-    
-      const header = document.createElement("div");
-      header.className = "search-string-modal-header";
-      
-      const headerLeft = document.createElement("div");
-      headerLeft.className = "search-string-modal-header-left";
-      
-      const copyBtn = document.createElement("button");
-      copyBtn.className = "search-string-copy-btn btn btn-default";
-      const copyIcon = document.createElement("i");
-      copyIcon.className = "bi bi-clipboard";
-      copyBtn.appendChild(copyIcon);
-      
-      const h4 = document.createElement("h4");
-      h4.textContent = "Search String";
-      
-      const closeSpan = document.createElement("span");
-      closeSpan.className = "search-string-close";
-      closeSpan.innerHTML = "&times;";
-      
-      const textarea = document.createElement("textarea");
-      textarea.className = "search-string-textarea";
-      textarea.readOnly = true;
-      textarea.value = content;
-      
-      copyBtn.onclick = function() {
-        textarea.select();
-        document.execCommand('copy');
-        copyIcon.className = "bi bi-check";
-        copyBtn.classList.add("copied");
-        setTimeout(function() {
-          copyIcon.className = "bi bi-clipboard";
-          copyBtn.classList.remove("copied");
-        }, 2000);
-      };
-      
-      headerLeft.appendChild(copyBtn);
-      headerLeft.appendChild(h4);
-      header.appendChild(headerLeft);
-      header.appendChild(closeSpan);
-      
-      const textareaWrapper = document.createElement("div");
-      textareaWrapper.className = "search-string-textarea-wrapper";
-      textareaWrapper.appendChild(textarea);
-    
-    modalContent.appendChild(header);
-    modalContent.appendChild(textareaWrapper);
-    modal.appendChild(modalContent);
-    document.body.appendChild(modal);
-    
-      // Close modal when clicking X or outside
-      closeSpan.onclick = function() {
-        modal.style.display = "none";
-      };
-    window.onclick = function(event) {
-      if (event.target == modal) {
-        modal.style.display = "none";
+  // search_string.txt marks each source as "**PubMed**", usually followed by "---".
+  function splitSources(text) {
+    const sources = [{ title: "", lines: [] }];
+    text.split(/\r?\n/).forEach(function(line) {
+      const heading = line.match(/^\s*\*{2,3}\s*([^*]+?)\s*\*{1,3}\s*(\([^()]*\))?\s*$/);
+      const current = sources[sources.length - 1];
+      if (heading) {
+        sources.push({ title: heading[1] + (heading[2] ? " " + heading[2] : ""), lines: [] });
+      } else if (!(current.title && !current.lines.length && /^\s*-{3,}\s*$/.test(line))) {
+        current.lines.push(line);
       }
-    };
-  } else {
-    // Update content if modal exists
-    const textarea = modal.querySelector(".search-string-textarea");
-    if (textarea) {
-      textarea.value = content;
-    }
-    // Reset button state
-    const copyBtn = modal.querySelector(".search-string-copy-btn");
-    if (copyBtn) {
-      const icon = copyBtn.querySelector("i");
-      if (icon) {
-        icon.className = "bi bi-clipboard";
-      }
-      copyBtn.classList.remove("copied");
-    }
+    });
+    return sources.map(function(source) {
+      return { title: source.title, text: source.lines.join("\n").trim() };
+    }).filter(function(source) { return source.title || source.text; });
   }
-  
-  modal.style.display = "block";
-}
 
-renderSearchString();
+  function copyOnClick(button, text) {
+    const label = button.querySelector("span");
+    const initial = label.textContent;
+    let timer;
+    button.addEventListener("click", async function() {
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = "Copied";
+      } catch (error) {
+        label.textContent = "Copy failed";
+      }
+      clearTimeout(timer);
+      timer = setTimeout(function() { label.textContent = initial; }, 2000);
+    });
+  }
+
+  function createDialog(content) {
+    dialog = document.createElement("dialog");
+    dialog.className = "search-string-modal";
+    dialog.setAttribute("aria-labelledby", "search-string-title");
+    dialog.innerHTML =
+      '<div class="download-guidelines-modal-content">' +
+        '<div class="download-guidelines-modal-header">' +
+          '<span class="download-guidelines-header-icon"><i class="ti-search" aria-hidden="true"></i></span>' +
+          '<div class="download-guidelines-header-text">' +
+            '<h4 id="search-string-title">Search String</h4>' +
+            '<p class="download-guidelines-subtitle">The search strategy used to identify studies for this database.</p>' +
+          '</div>' +
+          '<button type="button" class="download-guidelines-close" aria-label="Close"><i class="ti-close" aria-hidden="true"></i></button>' +
+        '</div>' +
+        '<div class="download-guidelines-body" tabindex="0"></div>' +
+        '<div class="download-guidelines-footer">' +
+          '<div class="download-guidelines-actions">' +
+            '<button type="button" class="download-guidelines-btn download-guidelines-btn-cancel"><i class="ti-close" aria-hidden="true"></i>Close</button>' +
+            '<button type="button" class="download-guidelines-btn download-guidelines-btn-agree" autofocus><i class="ti-clipboard" aria-hidden="true"></i><span aria-live="polite">Copy all</span></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    const body = dialog.querySelector(".download-guidelines-body");
+    const sources = splitSources(content);
+    sources.forEach(function(source) {
+      const section = document.createElement("section");
+      if (source.title) {
+        const heading = document.createElement("h5");
+        heading.textContent = source.title;
+        section.append(heading);
+        if (source.text && sources.length > 1) {
+          const copy = document.createElement("button");
+          copy.type = "button";
+          copy.className = "search-string-copy";
+          copy.setAttribute("aria-label", "Copy " + source.title);
+          copy.innerHTML = '<span aria-live="polite">Copy</span>';
+          copyOnClick(copy, source.text);
+          heading.append(copy);
+        }
+      }
+      if (source.text) {
+        const pre = document.createElement("pre");
+        pre.textContent = source.text;
+        section.append(pre);
+      }
+      body.append(section);
+    });
+
+    copyOnClick(dialog.querySelector(".download-guidelines-btn-agree"), content);
+    dialog.addEventListener("click", function(event) {
+      if (event.target === dialog || event.target.closest(".download-guidelines-close, .download-guidelines-btn-cancel")) {
+        dialog.close();
+      }
+    });
+    document.body.append(dialog);
+  }
+
+  async function renderSearchString() {
+    try {
+      await zenodoReady();
+      const content = await getMetadataFile("{{.Get `doi` | default .Page.Params.database_doi}}", "metadata/search_string.txt");
+      const link = document.createElement("a");
+      link.textContent = "{{.Get `text`}}";
+      link.href = "#";
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function(event) {
+        event.preventDefault();
+        if (!dialog) createDialog(content);
+        dialog.showModal();
+        dialog.querySelector(".download-guidelines-body").scrollTop = 0;
+      });
+      target.append(link);
+    } catch (error) {
+      console.error("Error loading search string:", error);
+      target.innerHTML = "<em>Error loading search string</em>";
+    }
+    spinner.style.display = "none";
+  }
+
+  renderSearchString();
+})();
 </script>

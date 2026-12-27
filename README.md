@@ -37,6 +37,12 @@ The Metapsy documentation site is built using [Hugo](https://gohugo.io/). We hav
 
 The forestry CMS provides you with a **code-free, visual text editor**. Using the CMS, you can change existing content, add new pages and entries, and upload media files.  After clicking on **save**, set the status to **ready**, and then click on **publish now**. Your changes are then **automatically deployed to this [Github repository](www.github.com/metapsy-project/metapsyDocs)**, and then released to the website shortly after.
 
+### Database entries
+
+Each database lives in `content/databases/<slug>/_index.en.md`. Set `database_doi` in the front matter to the Zenodo concept DOI shared by all versions. Make sure the snapshot contains that DOI before publishing. The summary, metadata, citation fields, and downloads all use it. `affiliations` is shown in the Metadata section, and `tool_url` adds the "Analyze online" button.
+
+Use the [ADHD entry](content/databases/adhd-psyctr/_index.en.md) as a template. Update the title, URL, prose, references, and citation for the new database. Keep the standard section headings so links to variables, studies, metadata, citations, and downloads continue to work. Include optional sections such as inclusion criteria and the flowchart only when the corresponding data is available.
+
 ### Pre-Defined Elements
 
 Besides the visual editing functionality, there are also several **elements** that you can add to the documentation page via **shortcodes**. Here is an overview of the most important ones:
@@ -188,9 +194,23 @@ raw Markdown line up prettily. You can also use inline Markdown.
 | 1        | 2         | 3          |
 ```
 
+#### YouTube Videos ▶️
+
+Shows a thumbnail, and only loads the YouTube player once it is clicked.
+
+```
+{{< youtube-lite id="<VIDEO ID>" title="<VIDEO TITLE>" >}}
+```
+
+#### Icons
+
+To keep pages small, the site only includes the [Themify icons](https://themify.me/themify-icons) (`ti-...`) that are actually used. After adding a new one, run `python3 scripts/subset-icons.py` and commit the changed files.
+
 ### Media Upload
 
 Using the `Media` menu in the CMS, you can upload images, PDFs, files etc. After the upload, files are saved in the `images/uploads` folder. So, if you want to use e.g. `sample.pdf` in a documentation entry, you have to use `images/uploads/sample.pdf` as the URL. 
+
+Large images slow down the website. Please resize images to a width of 2000 pixels or less, and use the WebP format if possible. Browsers may keep an old version for a day if you replace a file under the same name; use a new file name to show changes immediately.
 
 **Please note that all uploads go directly into the Github repo of this website!** So please only upload files that are actually used in the documentation, and make sure that the size is below 50MB.
 

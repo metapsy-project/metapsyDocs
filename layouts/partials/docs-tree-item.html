@@ -1,16 +1,45 @@
 {{- $page := .page -}}
 {{- $current := .current -}}
 {{- $label := or $page.Params.menuTitle $page.LinkTitle $page.Title -}}
+{{- $detail := "" -}}
+{{- /* Databases are listed by condition. The comparison ("Psychotherapy vs. Control")
+       is left out unless a condition has more than one database. */ -}}
+{{- if $page.Params.database_doi -}}
+  {{- $parts := split $page.Title ": " -}}
+  {{- $label = index $parts 0 -}}
+  {{- $same := 0 -}}
+  {{- range where $page.Parent.Sections "Params.hidden" "ne" true -}}
+    {{- if eq (index (split .Title ": ") 0) $label -}}{{- $same = add $same 1 -}}{{- end -}}
+  {{- end -}}
+  {{- if gt (len $parts) 1 -}}
+    {{- $rest := delimit (after 1 $parts) ": " -}}
+    {{- if or (gt $same 1) (not (in $rest " vs. ")) -}}{{- $detail = replace $rest " vs. Control" "" -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- $children := where $page.Pages.ByWeight "Params.hidden" "ne" true -}}
 {{- $isCurrent := eq $page.RelPermalink $current.RelPermalink -}}
+{{- $isOpen := or $isCurrent ($page.IsAncestor $current) -}}
+{{- /* The search field is only offered on the Databases page and its entries. */ -}}
+{{- $searchable := and $isOpen (gt (len (where $children "Params.database_doi" "ne" nil)) 0) -}}
 {{- $branchID := printf "docs-branch-%s" (md5 $page.RelPermalink) -}}
 <li class="docs-tree__item">
   <div class="docs-tree__row">
-    <a class="docs-tree__link" href="{{ $page.RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ $label }}</a>
+    <a class="docs-tree__link" href="{{ $page.RelPermalink }}"{{ if $page.Params.database_doi }} title="{{ $page.Title }}"{{ with $page.Params.keywords }} data-key="{{ delimit . " " }}"{{ end }}{{ end }}{{ if $isCurrent }} aria-current="page"{{ end }}>
+      {{- if $page.Parent.IsHome -}}
+        {{- partial "section-icon.html" (dict "icon" $page.Params.icon "class" "docs-tree__icon") -}}
+      {{- end -}}
+      <span>{{ $label }}{{ with $detail }} <small>{{ . }}</small>{{ end }}</span>
+    </a>
+    {{ if $searchable }}
+    <button class="docs-tree__toggle docs-tree__search" type="button" aria-label="Search databases" title="Search databases"
+            aria-controls="docs-tree-filter" aria-expanded="false" hidden>
+      <i class="bi-search" aria-hidden="true"></i>
+    </button>
+    {{ end }}
     {{ if $children }}
-    <button class="docs-tree__toggle" type="button" aria-label="Subpages of {{ $label }}"
+    <button class="docs-tree__toggle docs-tree__fold" type="button" aria-label="Subpages of {{ $label }}"
             aria-controls="{{ $branchID }}" aria-expanded="true"
-            data-start-open="{{ or $isCurrent ($page.IsAncestor $current) }}" hidden>
+            data-start-open="{{ $isOpen }}" hidden>
       <svg class="docs-tree__chevron" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
         <path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
@@ -19,6 +48,12 @@
   </div>
   {{ if $children }}
   <ul class="docs-tree__children" id="{{ $branchID }}">
+    {{ if $searchable }}
+    <li class="docs-tree__filter" id="docs-tree-filter" hidden>
+      <input type="search" placeholder="Search databases" aria-label="Search databases" autocomplete="off" spellcheck="false">
+      <p role="status"></p>
+    </li>
+    {{ end }}
     {{ range $children }}
       {{ partial "docs-tree-item.html" (dict "page" . "current" $current) }}
     {{ end }}

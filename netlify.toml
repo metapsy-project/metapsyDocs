@@ -15,6 +15,28 @@
   Referrer-Policy = "same-origin"
   Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
 
+# Fingerprinted CSS, JS and data (layouts/partials/head.html): the name changes with the content.
+[[headers]]
+  for = "/bundle/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# Images keep their names: reuse them for a day, then refresh in the background.
+[[headers]]
+  for = "/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
 # Newest evidence summary for the top strip (static/js/docs-nav.js): metapsy.org's
 # feed, proxied so the browser can read it same-origin (that site sends no CORS header).
 [[redirects]]

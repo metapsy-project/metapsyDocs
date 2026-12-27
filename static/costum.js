@@ -1,93 +1,15 @@
-// remove 'updated on'
-var dateSection = document.getElementsByClassName('post-meta');
-if (dateSection.length > 0) {
-    dateSection[0].innerText = "";
-}
-
-// Light mode switch
-function setTheme(themeName) {
-    var y = window.scrollY;
-    localStorage.setItem('theme', themeName);
-    document.documentElement.className = themeName;
-}
+// Theme is applied before first paint in head.html.
 function toggleTheme() {
-   var themeIcon = document.getElementById('theme-icon');
-   if (localStorage.getItem('theme') === 'theme-dark'){
-       setTheme('theme-light');
-       themeIcon.className = 'bi-brightness-high';
-   } else {
-       setTheme('theme-dark');
-       themeIcon.className = 'bi-moon';
-       //var shine = body.getElementsByClassName('ti-shine');
-       //shine[0].style.color = "var(--text-color-dark)";
-   }
+    var dark = !document.documentElement.classList.contains('theme-dark');
+    document.documentElement.className = dark ? 'theme-dark' : 'theme-light';
+    try { localStorage.setItem('theme', document.documentElement.className); } catch (_) {}
+    updateThemeIcon();
 }
-(function () {
-   var themeIcon = document.getElementById('theme-icon');
-   if (localStorage.getItem('theme') === 'theme-dark') {
-       setTheme('theme-dark');
-       if (themeIcon) themeIcon.className = 'bi-moon';
-   } else {
-       setTheme('theme-light');
-       if (themeIcon) themeIcon.className = 'bi-brightness-high';
-   }
-})();
-
-// Reveal 3-column layout only when DOM is ready (main + "On this page" show together)
-(function() {
-   function reveal() { document.body.classList.remove('layout-loading'); }
-   if (document.readyState === 'loading') {
-       document.addEventListener('DOMContentLoaded', reveal);
-   } else {
-       reveal();
-   }
-})();
-
-var block = document.getElementsByClassName('list-inline');
-
-// Collapsible ToC (laptop and up)
-(function() {
-    var section = document.getElementById('single-section');
-    var toggleBtn = document.getElementById('toc-toggle');
-    var tocStorageKey = 'metapsy-toc-collapsed';
-    if (!section || !toggleBtn) return;
-    var iconEl = document.getElementById('toc-toggle-icon');
-    function applyStored() {
-        if (window.innerWidth >= 992 && localStorage.getItem(tocStorageKey) === 'true') {
-            section.classList.add('toc-collapsed');
-            toggleBtn.setAttribute('title', 'Show table of contents');
-            toggleBtn.setAttribute('aria-label', 'Show table of contents');
-            if (iconEl) iconEl.textContent = '\u2261';
-        } else {
-            section.classList.remove('toc-collapsed');
-            toggleBtn.setAttribute('title', 'Hide table of contents');
-            toggleBtn.setAttribute('aria-label', 'Hide table of contents');
-            if (iconEl) iconEl.textContent = '\u2039';
-        }
-    }
-    toggleBtn.addEventListener('click', function() {
-        if (window.innerWidth < 992) return;
-        section.classList.toggle('toc-collapsed');
-        localStorage.setItem(tocStorageKey, section.classList.contains('toc-collapsed'));
-        applyStored();
-    });
-    window.addEventListener('resize', applyStored);
-    applyStored();
-})();
-
-// Left ToC sidebar: when header scrolled past, stick at top:0 so no gap (body.toc-header-past)
-(function() {
-    var header = document.querySelector('header.dnav-header');
-    var tocCol = document.getElementById('toc-column');
-    if (!tocCol) return;
-    var headerHeight = header ? header.offsetHeight : 80;
-    function update() {
-        var y = window.scrollY || window.pageYOffset;
-        document.body.classList.toggle('toc-header-past', y > headerHeight);
-    }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-})();
+function updateThemeIcon() {
+    var icon = document.getElementById('theme-icon');
+    if (icon) icon.className = document.documentElement.classList.contains('theme-dark') ? 'bi-moon' : 'bi-brightness-high';
+}
+updateThemeIcon();
 
 // Scroll only the sidebar, and account for any part below the viewport.
 function revealCurrentDocPage() {
@@ -104,125 +26,125 @@ function revealCurrentDocPage() {
     // The mobile popover can be scaled while it opens.
     var scale = bounds.height / sidebar.offsetHeight;
     var innerTop = bounds.top + sidebar.clientTop * scale;
+    var topic = current.closest('.docs-tree > li').firstElementChild;
     var top = Math.max(innerTop, 0);
+    if (!topic.contains(current)) top += topic.offsetHeight * scale;
     var bottom = Math.min(innerTop + sidebar.clientHeight * scale, window.innerHeight);
     if (bottom > top && (row.top < top || row.bottom > bottom)) {
         sidebar.scrollTop += ((row.top + row.bottom) - (top + bottom)) / (2 * scale);
     }
 }
 
-// Documentation sidebar: expand the current branch and filter the full tree.
+// Documentation sidebar: only the current branch starts open.
 (function() {
     var tree = document.getElementById('docs-tree');
-    var input = document.getElementById('docs-tree-filter');
-    var empty = document.getElementById('docs-tree-empty');
-    if (!tree || !input || !empty) return;
+    if (!tree) return;
 
-    function setExpanded(node, expanded) {
-        if (node.branch.hidden === !expanded) return;
-        node.branch.hidden = !expanded;
-        node.toggle.setAttribute('aria-expanded', String(expanded));
-    }
+    tree.querySelectorAll('.docs-tree__fold').forEach(function(toggle) {
+        var branch = document.getElementById(toggle.getAttribute('aria-controls'));
+        function setExpanded(expanded) {
+            branch.hidden = !expanded;
+            toggle.setAttribute('aria-expanded', String(expanded));
+        }
+        toggle.hidden = false;
+        toggle.addEventListener('click', function() { setExpanded(branch.hidden); });
+        setExpanded(toggle.dataset.startOpen === 'true');
+    });
 
-    function readBranch(list) {
-        return Array.prototype.map.call(list.children, function(item) {
-            var branch = item.querySelector(':scope > .docs-tree__children');
-            var toggle = item.querySelector(':scope > .docs-tree__row > .docs-tree__toggle');
-            var link = item.querySelector(':scope > .docs-tree__row > .docs-tree__link');
-            var node = {
-                item: item,
-                title: link.textContent.trim().toLowerCase(),
-                branch: branch,
-                toggle: toggle,
-                children: branch ? readBranch(branch) : [],
-                expanded: toggle && toggle.dataset.startOpen === 'true'
-            };
-            if (toggle) {
-                toggle.hidden = false;
-                toggle.addEventListener('click', function() {
-                    var expanded = node.branch.hidden;
-                    if (!input.value.trim()) node.expanded = expanded;
-                    setExpanded(node, expanded);
-                });
+    // Databases: the search icon opens a field that narrows the list while typing.
+    var search = tree.querySelector('.docs-tree__search');
+    if (search) {
+        var filter = document.getElementById('docs-tree-filter');
+        var input = filter.querySelector('input');
+        var status = filter.querySelector('p');
+        var branch = filter.parentElement;
+        var fold = search.parentElement.querySelector('.docs-tree__fold');
+        var normalize = function(text) { return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };
+        var items = Array.from(branch.children).filter(function(item) { return item !== filter; }).map(function(item) {
+            var link = item.querySelector('a');
+            return { el: item, link: link, text: normalize([link.textContent, link.title, link.dataset.key].join(' ')) };
+        });
+        var update = function() {
+            var terms = normalize(input.value).split(' ');
+            var any = false;
+            items.forEach(function(item) {
+                item.el.hidden = !terms.every(function(term) { return item.text.includes(term); });
+                any = any || !item.el.hidden;
+            });
+            status.textContent = any ? '' : 'No matches';
+        };
+        var isOpen = false;
+        var slide = null;
+        var setSearch = function(open) {
+            // A click halfway through continues from the current height.
+            var from = filter.offsetHeight;
+            if (slide) slide.cancel();
+            isOpen = open;
+            search.setAttribute('aria-expanded', String(open));
+            input.value = '';
+            update();
+            filter.hidden = false;
+            var full = filter.offsetHeight;
+            if (!full || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                filter.hidden = !open;
+                return;
             }
-            return node;
+            filter.style.overflow = 'hidden';
+            slide = filter.animate([
+                { height: from + 'px', opacity: from / full },
+                open ? { height: full + 'px', opacity: 1 } : { height: '0', opacity: 0 }
+            ], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+            slide.onfinish = function() {
+                filter.hidden = !open;
+                filter.style.overflow = '';
+                slide.cancel();
+                slide = null;
+            };
+        };
+        search.hidden = false;
+        search.addEventListener('click', function() {
+            var open = !isOpen || branch.hidden;
+            if (branch.hidden) fold.click();
+            setSearch(open);
+            if (!open) { revealCurrentDocPage(); return; }
+            // The list may be scrolled down to the current page.
+            var sidebar = tree.parentElement;
+            sidebar.scrollTop += search.closest('li').getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+            input.focus({ preventScroll: true });
+        });
+        input.addEventListener('input', update);
+        input.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation(); // keep the mobile page list open
+                setSearch(false);
+                search.focus({ preventScroll: true });
+            } else if (event.key === 'Enter' && input.value.trim()) {
+                var first = items.find(function(item) { return !item.el.hidden; });
+                if (first) first.link.click();
+            }
         });
     }
-
-    function render(nodes, query, parentMatches) {
-        var any = false;
-        nodes.forEach(function(node) {
-            var matches = parentMatches || node.title.indexOf(query) !== -1;
-            var childMatches = render(node.children, query, matches);
-            var visible = matches || childMatches;
-            if (node.item.hidden === visible) node.item.hidden = !visible;
-            any = any || visible;
-            if (node.toggle) setExpanded(node, query ? childMatches : node.expanded);
-        });
-        return any;
-    }
-
-    var nodes = readBranch(tree);
-    var lastQuery;
-    function filterTree() {
-        var query = input.value.trim().toLowerCase();
-        if (query === lastQuery) return;
-        lastQuery = query;
-        var any = render(nodes, query, false);
-        if (empty.hidden !== any) empty.hidden = any;
-    }
-    input.addEventListener('input', filterTree);
-    input.addEventListener('search', filterTree);
-    input.parentElement.hidden = false;
-    filterTree();
-
     requestAnimationFrame(revealCurrentDocPage);
+
     // Recheck after layout and browser scroll restoration, including Back/Forward.
     window.addEventListener('pageshow', function() {
         requestAnimationFrame(revealCurrentDocPage);
     });
 })();
 
-// Left ToC sidebar: show scrollbar only while scrolling (or on hover, via CSS)
-(function() {
-    var tocSidebar = document.querySelector('#toc-column .toc-sidebar, #toc-column .sidebar');
-    if (!tocSidebar) return;
-    var scrollTimeout;
-    tocSidebar.addEventListener('scroll', function() {
-        tocSidebar.classList.add('toc-sidebar-scrolling');
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(function() {
-            tocSidebar.classList.remove('toc-sidebar-scrolling');
-        }, 800);
-    }, { passive: true });
-})();
-
-// On this page: remove redundant ul-li wrapper levels until only actual TOC links remain
-function flattenOnThisPageToc() {
-    var column = document.getElementById('on-this-page-column');
-    if (!column) return;
-    var tocDiv = column.querySelector('.on-this-page-toc');
-    if (!tocDiv) return;
-    var ul = tocDiv.querySelector('ul');
-    if (!ul) return;
-    // Unwrap while the top ul has a single li that only contains one ul (no direct links)
-    function unwrapOne() {
-        var listItems = ul.children;
-        if (listItems.length !== 1 || listItems[0].tagName !== 'LI') return false;
-        var li = listItems[0];
-        var liChildren = li.children;
-        if (liChildren.length !== 1 || liChildren[0].tagName !== 'UL') return false;
-        var innerUl = liChildren[0];
-        while (innerUl.firstChild) {
-            ul.appendChild(innerUl.firstChild);
-        }
-        li.remove();
-        return true;
-    }
-    while (unwrapOne()) {}
+// Scroll the outline itself without moving the article or the popover.
+function revealCurrentHeading() {
+    var list = document.querySelector('.on-this-page-toc');
+    var item = list && list.querySelector('[aria-current="location"]');
+    if (!item || !list.clientHeight) return;
+    var bounds = list.getBoundingClientRect();
+    var row = item.getBoundingClientRect();
+    if (row.top < bounds.top) list.scrollTop += row.top - bounds.top;
+    else if (row.bottom > bounds.bottom) list.scrollTop += row.bottom - bounds.bottom;
 }
+
 function initOnThisPage() {
-    flattenOnThisPageToc();
     // On this page: scroll-spy — set .active on the link for the section in view
     var column = document.getElementById('on-this-page-column');
     if (!column) return;
@@ -239,21 +161,37 @@ function initOnThisPage() {
         if (el) linksByTargetId.push({ id: id, link: a, heading: el });
     });
     if (!linksByTargetId.length) return;
-    var activeOffset = 120;
+    var active;
     function setActive() {
-        var current = null;
+        var current = linksByTargetId[0];
         for (var i = 0; i < linksByTargetId.length; i++) {
-            var top = linksByTargetId[i].heading.getBoundingClientRect().top;
-            if (top <= activeOffset) current = linksByTargetId[i];
+            if (linksByTargetId[i].heading.getBoundingClientRect().top > 120) break;
+            current = linksByTargetId[i];
         }
-        if (!current) current = linksByTargetId[0];
-        linksByTargetId.forEach(function (item) {
-            item.link.classList.toggle('active', item === current);
-        });
+        // The last few sections may be too short to reach the sticky header.
+        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+            var target = linksByTargetId.find(function (item) {
+                return item.link.hash === location.hash && item.heading.getBoundingClientRect().top >= 0;
+            });
+            current = target || linksByTargetId[linksByTargetId.length - 1];
+        }
+        if (active === current) return;
+        if (active) {
+            active.link.classList.remove('active');
+            active.link.removeAttribute('aria-current');
+        }
+        active = current;
+        active.link.classList.add('active');
+        active.link.setAttribute('aria-current', 'location');
+        revealCurrentHeading();
     }
     setActive();
     window.addEventListener('scroll', setActive, { passive: true });
+    window.addEventListener('hashchange', setActive);
     window.addEventListener('resize', setActive);
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(setActive).observe(document.getElementById('content'));
+    }
 }
 
 if (document.readyState === 'loading') {
@@ -274,7 +212,10 @@ function initImmersiveReader() {
         document.body.classList.toggle('immersive-reader-active', active);
         btn.setAttribute('aria-pressed', String(active));
         if (icon) icon.className = active ? 'bi-eye-slash' : 'bi-eye';
-        if (wasActive && !active) revealCurrentDocPage();
+        if (wasActive && !active) {
+            revealCurrentDocPage();
+            revealCurrentHeading();
+        }
     }
     function restore() {
         try {
@@ -311,44 +252,88 @@ if (document.readyState === 'loading') {
     initImmersiveReader();
 }
 
-// Mobile TOC: upward popover from the bottom-left FAB
+// Mobile page list and article outline share one header control.
 function initMobileToc() {
     var btn = document.getElementById('mobile-toc-btn');
     var overlay = document.getElementById('mobile-toc-overlay');
-    var panel = document.getElementById('toc-column');
-    if (!btn || !overlay) return;
+    var panel = document.getElementById('docs-navigation');
+    if (!btn || !overlay || !panel) return;
     var icon = btn.querySelector('i');
-    btn.setAttribute('aria-expanded', 'false');
-    if (panel) btn.setAttribute('aria-controls', 'toc-column');
+    var views = panel.querySelectorAll('.docs-view-switch button');
+    function revealSelection() {
+        if (panel.classList.contains('show-outline')) revealCurrentHeading();
+        else revealCurrentDocPage();
+    }
+    views.forEach(function (view) {
+        view.addEventListener('click', function () {
+            views.forEach(function (button) {
+                button.setAttribute('aria-pressed', String(button === view));
+            });
+            panel.classList.toggle('show-outline', view.getAttribute('aria-controls') === 'on-this-page-column');
+            revealSelection();
+        });
+    });
+    panel.addEventListener('click', function (event) {
+        if (document.body.classList.contains('mobile-toc-open') && event.target.closest('#TableOfContents a')) {
+            closeToc();
+        }
+    });
     function closeToc() {
         document.body.classList.remove('mobile-toc-open');
         overlay.classList.remove('active');
         overlay.setAttribute('aria-hidden', 'true');
-        if (icon) icon.className = 'bi bi-list';
+        if (icon) icon.className = 'bi bi-card-list';
         btn.setAttribute('aria-label', 'Open documentation navigation');
         btn.setAttribute('aria-expanded', 'false');
     }
-    function openToc() {
+    function openToc(fromKeyboard) {
         document.body.classList.add('mobile-toc-open');
         overlay.classList.add('active');
         overlay.setAttribute('aria-hidden', 'false');
         if (icon) icon.className = 'bi bi-x';
         btn.setAttribute('aria-label', 'Close documentation navigation');
         btn.setAttribute('aria-expanded', 'true');
-        requestAnimationFrame(revealCurrentDocPage);
+        revealSelection();
+        if (fromKeyboard) {
+            requestAnimationFrame(function () {
+                var first = panel.querySelector('[aria-pressed="true"], .docs-tree__link');
+                if (first) first.focus({preventScroll: true});
+            });
+        }
     }
-    btn.addEventListener('click', function() {
+    btn.addEventListener('click', function(event) {
         if (document.body.classList.contains('mobile-toc-open')) {
             closeToc();
         } else {
-            openToc();
+            openToc(event.detail === 0);
         }
     });
-    overlay.addEventListener('click', closeToc);
-    window.addEventListener('resize', function() {
-        if (window.innerWidth > 991 && document.body.classList.contains('mobile-toc-open')) {
+    document.addEventListener('click', function(event) {
+        if (document.body.classList.contains('mobile-toc-open') &&
+            !panel.contains(event.target) && !btn.contains(event.target)) closeToc();
+    }, true);
+    document.addEventListener('keydown', function(event) {
+        if (!document.body.classList.contains('mobile-toc-open')) return;
+        if (event.key === 'Escape') {
             closeToc();
+            btn.focus();
+        } else if (event.key === 'Tab') {
+            var focusable = Array.from(panel.querySelectorAll('a, button, input')).filter(function (el) {
+                return el.getClientRects().length;
+            });
+            focusable.push(btn);
+            var index = focusable.indexOf(document.activeElement);
+            var next = (index + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length;
+            event.preventDefault();
+            focusable[next].focus();
         }
+    });
+    var desktop = window.matchMedia('(min-width: 992px)');
+    desktop.addEventListener && desktop.addEventListener('change', function () {
+        if (!desktop.matches) return;
+        closeToc();
+        revealCurrentDocPage();
+        revealCurrentHeading();
     });
 }
 if (document.readyState === 'loading') {
@@ -357,3 +342,57 @@ if (document.readyState === 'loading') {
     initMobileToc();
 }
 
+// Links to a section of the same page glide there. The browser's own smooth
+// scrolling is over so quickly that long distances look like a jump.
+(function () {
+    var root = document.documentElement;
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    var frame = null;
+
+    function stop() {
+        cancelAnimationFrame(frame);
+        frame = null;
+    }
+    // The reader always wins: any scroll input ends the glide.
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+        window.addEventListener(type, stop, { passive: true });
+    });
+
+    function destination(target) {
+        if (!target) return 0;
+        var offset = (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) +
+            (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0);
+        var top = target.getBoundingClientRect().top + window.scrollY - offset;
+        return Math.max(0, Math.min(top, root.scrollHeight - window.innerHeight));
+    }
+
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest('a[href^="#"]');
+        if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey || link.dataset.toggle || reduced.matches) return;
+        var hash = link.hash;
+        var target = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!target && hash !== '#top') return;
+        event.preventDefault();
+        stop();
+
+        var from = window.scrollY;
+        var duration = Math.min(1200, 400 + 12 * Math.sqrt(Math.abs(destination(target) - from)));
+        var start = null;
+        function step(now) {
+            if (start === null) start = now;
+            var t = Math.min(1, (now - start) / duration);
+            var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+            // Measured every frame, as content may still load above the target.
+            window.scrollTo({ top: from + (destination(target) - from) * eased, behavior: 'instant' });
+            if (t < 1) {
+                frame = requestAnimationFrame(step);
+            } else {
+                frame = null;
+                // Sets the address, keyboard position and history entry as a normal link does.
+                location.hash = hash;
+            }
+        }
+        frame = requestAnimationFrame(step);
+    });
+})();

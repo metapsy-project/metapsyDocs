@@ -13,9 +13,7 @@ var randID = makeid(10);
 
 async function renderLastSearch() {
   // Wait for data to be loaded
-  while (!isDataSaved()) {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-  }
+  await zenodoReady();
 
   const conceptDOI = "{{.Get `doi`}}";
   

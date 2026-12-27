@@ -1,13 +1,14 @@
-<span id="references-box">
+<div class="db-fold" id="references-box">
   <button
     type="button"
-    class="btn btn-default dropdown-toggle expand-btn"
+    class="expand-btn"
     data-toggle="collapse"
     href="#collapseReferences"
+    aria-controls="collapseReferences"
     role="button"
     aria-expanded="false"
   >
-    Show References<span class="caret"></span>
+    <span class="db-show">Show</span><span class="db-hide">Hide</span> References
   </button>
   <div class="collapse" id="collapseReferences">
     <div class="card card-body">
@@ -21,19 +22,16 @@
       </style>
     </div>
   </div>
-  <br />
-</span>
+</div>
 
 <script defer>
 var randID = makeid(10);
 
 async function renderReferences() {
   // Wait for data to be loaded
-  while (!isDataSaved()) {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-  }
+  await zenodoReady();
 
-  const conceptDOI = "{{.Get `doi`}}";
+  const conceptDOI = "{{.Get `doi` | default .Page.Params.database_doi}}";
   
   try {
     const references = await getMetadataFile(conceptDOI, "metadata/references.json");
@@ -41,8 +39,7 @@ async function renderReferences() {
     const referencesObj = typeof references === 'object' ? references : JSON.parse(references);
     
     const keys = Object.keys(referencesObj);
-    let html = " <div style='background-color: var(--body-color); padding: 20px 20px 20px 20px;overflow-y: scroll; height:300px;'><ul style='font-size: 90% !important;'>";
-    
+    let html = '<div class="db-references"><ul>';
     for (let i = 0; i < keys.length; i++) {
       html += "<li><strong>" + String(keys[i]) + ":</strong> " + String(referencesObj[keys[i]]) + "</li>";
     }

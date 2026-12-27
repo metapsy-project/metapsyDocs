@@ -1,0 +1,43 @@
+/* Themify Icons, subset for the documentation: only the icons listed here exist.
+   To add one, see "Icons" in README.md. */
+@font-face {
+  font-family: "themify";
+  src: url("fonts/themify-subset.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="ti-"],
+[class*=" ti-"] {
+  font-family: "themify";
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ti-bar-chart-alt:before { content: "\e6bb"; }
+.ti-check:before { content: "\e64c"; }
+.ti-check-box:before { content: "\e64d"; }
+.ti-clipboard:before { content: "\e6b4"; }
+.ti-close:before { content: "\e646"; }
+.ti-download:before { content: "\e6a7"; }
+.ti-export:before { content: "\e63e"; }
+.ti-facebook:before { content: "\e741"; }
+.ti-github:before { content: "\e73f"; }
+.ti-harddrives:before { content: "\e69e"; }
+.ti-import:before { content: "\e632"; }
+.ti-info-alt:before { content: "\e717"; }
+.ti-layout-grid4:before { content: "\e707"; }
+.ti-linkedin:before { content: "\e735"; }
+.ti-map:before { content: "\e690"; }
+.ti-minus:before { content: "\e622"; }
+.ti-plus:before { content: "\e61a"; }
+.ti-rocket:before { content: "\e730"; }
+.ti-search:before { content: "\e610"; }
+.ti-twitter-alt:before { content: "\e74b"; }
+.ti-unlock:before { content: "\e603"; }

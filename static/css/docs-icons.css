@@ -1,0 +1,41 @@
+/* Bootstrap Icons 1.3.0, subset for the documentation. See fonts/bootstrap-icons-LICENSE.md. */
+@font-face {
+  font-family: "bootstrap-icons";
+  src: url("fonts/bootstrap-icons.woff") format("woff");
+  font-display: swap;
+}
+
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  display: inline-block;
+  font-family: bootstrap-icons !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: text-bottom;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bi-arrow-left-square::before { content: "\f12e"; }
+.bi-arrow-return-left::before { content: "\f131"; }
+.bi-arrow-right-square::before { content: "\f137"; }
+.bi-brightness-high::before { content: "\f1d2"; }
+.bi-card-list::before { content: "\f227"; }
+.bi-check::before { content: "\f26e"; }
+.bi-clipboard::before { content: "\f290"; }
+.bi-eye-slash::before { content: "\f320"; }
+.bi-eye::before { content: "\f321"; }
+.bi-file-earmark-arrow-down-fill::before { content: "\f335"; }
+.bi-file-earmark-text::before { content: "\f36b"; }
+.bi-github::before { content: "\f3cd"; }
+.bi-graph-up::before { content: "\f3d2"; }
+.bi-info-circle::before { content: "\f410"; }
+.bi-list::before { content: "\f456"; }
+.bi-moon::before { content: "\f470"; }
+.bi-pencil::before { content: "\f4a4"; }
+.bi-plus-square::before { content: "\f4d6"; }
+.bi-search::before { content: "\f502"; }
+.bi-x::before { content: "\f5ee"; }

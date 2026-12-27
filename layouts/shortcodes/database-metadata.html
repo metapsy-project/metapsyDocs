@@ -1,0 +1,21 @@
+{{- /* Reference details as a compact grid. The search string link is passed as
+       inner content; close the shortcode with "/" when there is none. */ -}}
+{{- with partialCached "database-record.html" .Page .Page.Params.database_doi }}
+<dl class="db-metadata">
+  {{ with $.Page.Params.affiliations }}<div class="db-wide"><dt>Institutions</dt><dd>{{ . }}</dd></div>{{ end }}
+  <div><dt>Database DOI</dt><dd><a href="https://doi.org/{{ .doi }}">{{ .doi }}</a></dd></div>
+  <div><dt>metapsyData shorthand</dt><dd><code>{{ .shorthand }}</code></dd></div>
+  <div><dt>Last update</dt><dd>{{ dateFormat "Jan 2, 2006" .updated }}</dd></div>
+  {{ with .searched }}<div><dt>Last search</dt><dd>{{ dateFormat "Jan 2006" . }}</dd></div>{{ end }}
+  {{ with .related }}
+    <div><dt>Data repository</dt><dd><a href="{{ (index . 0).identifier }}">GitHub ↗</a></dd></div>
+  {{ end }}
+  {{ with .registration }}
+    <div><dt>Preregistration</dt><dd>{{ if hasPrefix . "https://" }}<a href="{{ . }}">View registration ↗</a>{{ else }}{{ . }}{{ end }}</dd></div>
+  {{ end }}
+  <div><dt>License</dt><dd><a href="https://opendatacommons.org/licenses/by/summary/">ODC-By v1.0 ↗</a></dd></div>
+  {{ with trim $.Inner " \n" }}
+    <div><dt>Search string</dt><dd>{{ . | safeHTML }}</dd></div>
+  {{ end }}
+</dl>
+{{- end }}

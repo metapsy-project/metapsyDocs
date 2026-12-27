@@ -1,0 +1,34 @@
+{{- $parts := split .Title ": " -}}
+{{- $tool := .Params.tool_url -}}
+<header class="db-head">
+  <div class="db-title">
+  {{ partial "database-tiles.html" . }}
+  <a class="db-back" href="{{ .Parent.RelPermalink }}"><span aria-hidden="true">←</span> Databases</a>
+  <h1 id="title">{{ index $parts 0 }}{{ if gt (len $parts) 1 }}<span><span class="sr-only">: </span>{{ delimit (after 1 $parts) ": " }}</span>{{ end }}</h1>
+  </div>
+{{- with partialCached "database-record.html" . .Params.database_doi }}
+  {{ with .authors }}
+  <p class="db-authors">
+    {{ $last := sub (len .) 1 }}{{ range $i, $author := . }}<span>
+      {{- if findRE `^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$` (default "" $author.orcid) -}}
+        <a href="https://orcid.org/{{ $author.orcid }}" title="ORCID profile for {{ $author.name }}">{{ trim $author.name " " }}&nbsp;<img src="/images/orcid.png" alt="ORCID" width="13" height="13"></a>
+      {{- else -}}{{ trim $author.name " " }}{{- end -}}
+      {{- if lt $i $last }},{{ end }}</span>
+    {{ end }}
+  </p>
+  {{ end }}
+  <div class="db-summary">
+    <dl>
+      <div><dt>Studies</dt><dd>{{ .studies }}</dd></div>
+      <div><dt>Last update</dt><dd>{{ dateFormat "Jan 2006" .updated }}</dd></div>
+      <div><dt>Version</dt><dd>{{ .version }}</dd></div>
+    </dl>
+    <div class="db-actions">
+      {{ with $tool }}<a href="{{ . }}" target="_blank" rel="noopener" title="Analyze a simplified version of this database in the online meta-analysis tool">Analyze online <span aria-hidden="true">↗</span></a>{{ end }}
+      <a href="#citation">Cite</a>
+      <button type="button" class="db-download" data-version="{{ .version }}"><i class="ti-download" aria-hidden="true"></i>Download</button>
+    </div>
+    <p class="db-contact"><strong>Interested in using this database for your research?</strong> Please <a href="https://www.metapsy.org/contact" target="_blank" rel="noopener">contact us</a> first. We discourage new research with the datasets without contacting their developers, and we can help if you require more recent data.</p>
+  </div>
+{{- end }}
+</header>

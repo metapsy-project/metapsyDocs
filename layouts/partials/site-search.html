@@ -1,0 +1,36 @@
+{{- /* Search index + popup (site-wide; wired by static/js/site-search.js) */ -}}
+{{- $byKind := where site.Pages "Kind" "page" -}}
+{{- $sections := where site.Pages "Kind" "section" -}}
+{{- $searchPages := $byKind | union $sections -}}
+{{- $searchPages = where $searchPages "Params.exclude_topic" "ne" true -}}
+{{- $searchPages = where $searchPages "Section" "!=" "" | first 80 -}}
+{{- $searchList := slice -}}
+{{- range $searchPages -}}
+  {{- $text := replaceRE "(?s)<(script|style).*?</(script|style)>" " " .Content | plainify -}}
+  {{- $text = replaceRE "(?s)^.*?General Description" "" $text -}}
+  {{- $desc := default (truncate 120 (replaceRE `\s+` " " $text)) .Description -}}
+  {{- $entry := dict "value" .Title "label" $desc "url" .Permalink "keywords" (.Params.keywords | default slice) "isPage" true -}}
+  {{- $searchList = $searchList | append $entry -}}
+{{- end -}}
+{{- $index := resources.FromString "bundle/search-index.js" (printf "window.METAPSY_SEARCH=%s;" ($searchList | jsonify)) | fingerprint -}}
+<script src="{{ $index.RelPermalink }}" defer></script>
+<div id="dnav-search" class="dnav-search-pop" hidden>
+  <button type="button" class="dnav-search-pop__backdrop" tabindex="-1" data-dnav-search-close aria-label="Close search"></button>
+  <div class="dnav-search-pop__panel" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="dnav-search-pop__bar">
+      <i class="bi-search dnav-search-pop__ico" aria-hidden="true"></i>
+      <input
+        id="dnav-search-input"
+        aria-label="Search documentation"
+        type="search"
+        placeholder="Search for topics..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="dnav-search-pop__kbd" aria-hidden="true">esc</kbd>
+      <button type="button" class="dnav-search-pop__close" data-dnav-search-close aria-label="Close search">
+        <i class="bi-x" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</div>

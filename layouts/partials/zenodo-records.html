@@ -1,0 +1,2 @@
+{{- /* Parse once per build. A fresh snapshot invalidates the generated URLs. */ -}}
+{{- return (readFile "static/data/zenodo.json" | transform.Unmarshal) -}}

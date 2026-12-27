@@ -1,9 +1,8 @@
 <head>
-  {{- $hasFlowchart := .HasShortcode "zenodo-flowchart" -}}
-  {{- $needsZenodo := $hasFlowchart -}}
+  {{- $needsZenodo := false -}}
   {{- range slice
     "zenodo-all-versions" "zenodo-authors" "zenodo-badge" "zenodo-doi"
-    "zenodo-download" "zenodo-github-release" "zenodo-inclusion-criteria"
+    "zenodo-download" "zenodo-flowchart" "zenodo-github-release" "zenodo-inclusion-criteria"
     "zenodo-last-search" "zenodo-last-updated" "zenodo-last-updated-year"
     "zenodo-number-studies" "zenodo-references" "zenodo-registration"
     "zenodo-search-string" "zenodo-shorthand" "zenodo-variable-description"
@@ -18,58 +17,57 @@
   <meta name="description" content="{{ .Title }} - {{ .Site.Title }} " />
   <script>
     (function(){
-      var t=localStorage.getItem('theme');
-      if(t==='theme-dark'){
-        document.documentElement.className='theme-dark';
-        document.documentElement.style.backgroundColor='#313f45';
-      }
+      try {
+        if (localStorage.getItem('theme') === 'theme-dark') {
+          document.documentElement.className = 'theme-dark';
+        }
+        // Keep a dismissed evidence summary hidden until docs-nav.js knows if there is a newer one.
+        if (localStorage.getItem('metapsy-news-dismissed')) {
+          document.documentElement.setAttribute('data-news-dismissed', '');
+        }
+      } catch (_) {}
     })();
   </script>
 
-  <!-- Preconnect to external origins (faster DNS/TLS) -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  {{ if not .IsHome }}
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  {{ end }}
-  {{ if $hasFlowchart }}
-  <link rel="preconnect" href="https://d3js.org" crossorigin />
-  {{ end }}
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="/css/fonts/LexendTera-Regular.woff2" as="font" type="font/woff2" crossorigin />
 
-  <!--Costum Plugins-->
-  <link rel="stylesheet" href="/costum.css" />
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css"
-  />
+  {{- /* Everything under /bundle/ carries a content hash, so netlify.toml lets
+         browsers cache it for a year. Only put fingerprinted files there. */ -}}
+  {{- /* The order below is the cascade: later files override earlier ones. */ -}}
+  {{- $base := resources.FromString "bundle/src/base.css" (readFile "static/costum.css") -}}
+  {{- $bootstrap := resources.FromString "bundle/src/bootstrap.css" (readFile "themes/dot-hugo/static/plugins/bootstrap/bootstrap.min.css") -}}
+  {{- $themify := resources.FromString "bundle/src/themify.css" (replace (readFile "static/css/docs-themify.css") `url("fonts/` `url("/css/fonts/`) -}}
+  {{- $fontFamily := `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif` -}}
+  {{- with .Site.Params.font_family }}{{ $fontFamily = replace . " " "+" | title }}{{ end -}}
+  {{- with .Site.Params -}}
+    {{- $vars := printf ":root{--primary-color:%v;--body-color:%v;--text-color:%v;--text-color-dark:%v;--white-color:%v;--light-color:%v;--font-family:%s}" .primary_color .body_color .text_color .text_color_dark .white_color .light_color $fontFamily -}}
+    {{- $.Scratch.Set "cssVars" (resources.FromString "bundle/src/vars.css" $vars) -}}
+  {{- end -}}
+  {{- $theme := resources.FromString "bundle/src/theme.css" (printf "@media screen{%s}" (resources.Get "css/style.css").Content) -}}
+  {{- $icons := resources.FromString "bundle/src/icons.css" (replace (readFile "static/css/docs-icons.css") `url("fonts/` `url("/css/fonts/`) -}}
+  {{- $modern := resources.FromString "bundle/src/modern.css" (replace (readFile "static/css/docs-modern.css") `url("fonts/` `url("/css/fonts/`) -}}
+  {{- $core := slice $base $bootstrap $themify (.Scratch.Get "cssVars") $theme $icons $modern | resources.Concat "bundle/core.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $core.RelPermalink }}" />
 
-  {{ if $needsZenodo }}
-  <!--Zenodo: must load before inline shortcode scripts that use makeid() -->
-  <script src="/zenodo.min.js"></script>
-  <script src="/zenodo-zip-utils.js"></script>
-  {{ end }}
+  {{- $database := or .Params.database_doi (.HasShortcode "database-overview") -}}
+  {{- $bundleName := "reading" -}}
+  {{- $pageCss := false -}}
+  {{- if .IsHome -}}
+    {{- $bundleName = "home" -}}
+    {{- $pageCss = resources.Get "css/homepage.css" -}}
+  {{- else if $database -}}
+    {{- $bundleName = "database" -}}
+    {{- $pageCss = resources.Get "css/databases.css" -}}
+  {{- end -}}
+  {{- with $pageCss }}
+  {{- $css := resources.FromString (printf "bundle/%s.css" $bundleName) .Content | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
+  {{- end }}
 
-  {{ if $hasFlowchart }}
-  <!-- D3 + Flowcharty: must load before inline shortcode scripts that use Flowcharty -->
-  <script src="https://d3js.org/d3.v5.min.js"></script>
-  <script src="/flowcharty.min.js"></script>
-  {{ end }}
-
-  <!-- ** CSS Plugins Needed for the Project ** -->
-  <!-- Bootstrap -->
-  <link
-    rel="stylesheet"
-    href="{{ `plugins/bootstrap/bootstrap.min.css` | absURL }}"
-  />
-
-  <!-- themefy-icon -->
-  <link
-    rel="stylesheet"
-    href="{{ `plugins/themify-icons/themify-icons.css` | absURL }}"
-  />
-
-  {{ if not .IsHome }}
+  {{- /* MathJax is heavy: load it only for real formulas, not for a "$" inside code (R: d$data). */ -}}
+  {{- $prose := replaceRE "(?s)```.*?```" "" .RawContent -}}
+  {{- $prose = replaceRE "`[^`\n]*`" "" $prose }}
+  {{ if or .Params.math (findRE `\$[^$\n{][^$\n]*\$|\\\(|\\\[` $prose 1) }}
   <!-- mathjax (defer to not block first paint) -->
   <script type="text/x-mathjax-config">
     MathJax.Hub.Config({
@@ -91,8 +89,8 @@
   <!--Favicon-->
   <link
     rel="icon"
-    href="{{ `images/favicon.png` | absURL }}"
-    type="image/x-icon"
+    href="{{ `images/metapsy-hexagon.png` | absURL }}"
+    type="image/png"
   />
 
   {{ if .Site.Params.font_family }}
@@ -111,49 +109,30 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
   {{ end }}
 
-  <style>
-    :root{
-      --primary-color:{{ .Site.Params.primary_color }};
-      --body-color:{{ .Site.Params.body_color }};
-      --text-color:{{ .Site.Params.text_color }};
-      --text-color-dark:{{ .Site.Params.text_color_dark }};
-      --white-color:{{ .Site.Params.white_color }};
-      --light-color:{{ .Site.Params.light_color }};
-      --font-family: {{ if .Site.Params.font_family }}{{ replace .Site.Params.font_family " " "+" | title }}{{ else }}system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif{{ end }};
-    }
-  </style>
-
-  <!-- Main Stylesheet -->
-  {{ $css := resources.Get "css/style.css" | minify }}
-  <link href="{{ $css.Permalink }}" rel="stylesheet" media="screen" />
-
-  <!-- metapsy.org look: navbar, homepage hero (loaded last so it wins over theme + costum.css) -->
-  {{- /* ?v= file modification time, so browsers pick up edits */ -}}
-  {{ if .IsHome }}<link rel="stylesheet" href="/css/hero-fx.css?v={{ (os.Stat "static/css/hero-fx.css").ModTime.Unix }}" />{{ end }}
-  <link rel="stylesheet" href="/css/docs-modern.css?v={{ (os.Stat "static/css/docs-modern.css").ModTime.Unix }}" />
-  <script src="/js/docs-nav.js?v={{ (os.Stat "static/js/docs-nav.js").ModTime.Unix }}" defer></script>
-
-  <!-- ** JS Plugins Needed for the Project ** -->
-  {{- /* On home: defer jQuery stack so it does not block first paint; skip match-height (CSS equal heights). */ -}}
-  {{ if .IsHome }}
-  <script src="{{ `plugins/jquery/jquery-1.12.4.js` | absURL }}" defer></script>
-  <script src="{{ `plugins/jquery/jquery-ui.js`| absURL }}" defer></script>
-  <script src="{{ `plugins/bootstrap/bootstrap.min.js` | absURL }}" defer></script>
-  <script src="/js/site-search.js?v={{ (os.Stat "static/js/site-search.js").ModTime.Unix }}" defer></script>
-  {{ else }}
-  <!-- jquery -->
-  <script src="{{ `plugins/jquery/jquery-1.12.4.js` | absURL }}"></script>
-
-  <!-- jquery ui -->
-  <script src="{{ `plugins/jquery/jquery-ui.js`| absURL }}"></script>
-
-  <!-- Bootstrap JS -->
-  <script src="{{ `plugins/bootstrap/bootstrap.min.js` | absURL }}"></script>
-
-  <!-- match-height JS -->
-  <script src="{{ `plugins/match-height/jquery.matchHeight-min.js` | absURL }}"></script>
-  <script src="/js/site-search.js?v={{ (os.Stat "static/js/site-search.js").ModTime.Unix }}" defer></script>
+  {{ if $needsZenodo }}
+  {{- /* Shortcodes call makeid() inline, so keep the small loader synchronous. */ -}}
+  {{ $loader := resources.FromString "bundle/src/zenodo.js" (readFile "static/zenodo.js") }}
+  {{ $zip := resources.FromString "bundle/src/zenodo-zip-utils.js" (readFile "static/zenodo-zip-utils.js") }}
+  {{ $zenodo := slice $loader $zip | resources.Concat "bundle/metadata.js" | minify | fingerprint }}
+  <script src="{{ $zenodo.RelPermalink }}" data-snapshot="{{ partial "zenodo-data.html" . }}"></script>
   {{ end }}
+
+  {{- /* assets/js/script.js handles data-toggle="collapse". Other Bootstrap widgets need jQuery. */ -}}
+  {{ if findRE `data-toggle="?(modal|dropdown|tab|pill|tooltip|popover)` .Content 1 }}
+  {{ $jquery := resources.FromString "bundle/src/jquery.js" (readFile "themes/dot-hugo/static/plugins/jquery/jquery-1.12.4.js") }}
+  {{ $bsjs := resources.FromString "bundle/src/bootstrap.js" (readFile "themes/dot-hugo/static/plugins/bootstrap/bootstrap.min.js") }}
+  {{ $modal := slice $jquery $bsjs | resources.Concat "bundle/bootstrap.js" | minify | fingerprint }}
+  <script src="{{ $modal.RelPermalink }}" defer></script>
+  {{ end }}
+
+  {{ $nav := resources.FromString "bundle/src/docs-nav.js" (readFile "static/js/docs-nav.js") }}
+  {{ $search := resources.FromString "bundle/src/site-search.js" (readFile "static/js/site-search.js") }}
+  {{ $layout := resources.FromString "bundle/src/layout.js" (readFile "static/costum.js") }}
+  {{ $scripts := slice $nav $search $layout }}
+  {{ if not .IsHome }}{{ $scripts = $scripts | append (resources.Get "js/script.js") }}{{ end }}
+  {{ if $database }}{{ $scripts = $scripts | append (resources.Get "js/databases.js") }}{{ end }}
+  {{ $js := $scripts | resources.Concat (printf "bundle/%s.js" $bundleName) | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
 
   {{ template "_internal/google_analytics.html" . }} {{ if templates.Exists (
   printf "partials/overrides/header.html" ) }} {{ partial

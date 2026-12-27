@@ -1,0 +1,22 @@
+{{- /* The snapshot is ordered newest first, just like the version picker.
+       "updated" is the release date of the current version: Zenodo's "modified"
+       also changes when only the record's description is edited. */ -}}
+{{- $result := dict -}}
+{{- if and .Params.database_doi (fileExists "static/data/zenodo.json") -}}
+  {{- $records := partialCached "zenodo-records.html" . -}}
+  {{- with where $records "conceptdoi" .Params.database_doi -}}
+    {{- $row := index . 0 -}}
+    {{- $meta := $row.extracted_metadata -}}
+    {{- $result = dict
+      "doi" $row.conceptdoi "version" $row.metadata.version "updated" $row.created "modified" $row.modified
+      "shorthand" (trim (index $meta "metadata/shorthand.txt" | default "") " \r\n")
+      "studies" (trim (index $meta "metadata/number_studies.txt" | default "") " \r\n")
+      "searched" (trim (index $meta "metadata/last_search.txt" | default "") " \r\n")
+      "authors" (index $meta "metadata/authors.json")
+      "variables" (index $meta "metadata/variable_description.json" | default dict)
+      "references" (index $meta "metadata/references.json" | default dict)
+      "registration" (trim (index $meta "metadata/registration.txt" | default "") " \r\n")
+      "related" $row.metadata.related_identifiers -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

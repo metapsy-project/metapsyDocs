@@ -72,6 +72,21 @@ export default defineConfig({
         path: "content/databases",
         fields: [
           {
+            type: "string",
+            name: "database_doi",
+            label: "Zenodo concept DOI",
+          },
+          {
+            type: "string",
+            name: "affiliations",
+            label: "Affiliated institutions",
+          },
+          {
+            type: "string",
+            name: "tool_url",
+            label: "Online meta-analysis tool (URL)",
+          },
+          {
             type: "rich-text",
             name: "body",
             label: "Body of Document",

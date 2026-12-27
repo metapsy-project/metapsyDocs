@@ -1,13 +1,17 @@
-<span id="ph-all-versions"></span>
-
-<span id="spinner-ph-all-versions" class="loader-spinner" style="margin-bottom: 20px;"></span>
-<style>
-.loader-spinner { width: 20px; height: 20px; border: 2px solid rgb(133, 133, 133);
-    border-bottom-color: transparent; border-radius: 50%; display: inline-block;
-    box-sizing: border-box; animation: rotation 1s linear infinite;}
-    @keyframes rotation {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}} 
-</style>
-
-<script defer>
-var randID=makeid(10);async function renderAllVersions(){for(;!isDataSaved();)await new Promise(e=>setTimeout(e,1e3));var e=getApiResponse(),r="<button class='accbutton' style='border: none; font-size: 80%; margin-bottom: 0px; cursor: auto;'> Browse all versions</button> <div style='background-color: var(--body-color); padding: 20px 20px 20px 20px;overflow-y: scroll; height:150px;'><ul style='font-size: 90% !important;'>";for(let t=0;t<e.length;t++){var n=e[t].conceptdoi?.toString()||"";if((n=JSON.stringify(n))===JSON.stringify("{{.Get `doi`}}")){let o=["January","February","March","April","May","June","July","August","September","October","November","December",],i=new Date(e[t].created),a=o[i.getMonth()],l=i.getFullYear(),s=i.getDate();modDate=a+" "+s+", "+l;var d="https://img.shields.io/badge/DOI-"+e[t].doi+"-blue",g=e[t].links.doi;r+="<li><strong> Version "+e[t].metadata.version+"</strong> ("+String(modDate)+"): <a target='_blank' href='"+g+"'><img src='"+d+"' style='padding: 0px; margin: 0px; display: inline;'></a></li>"}}r+="</ul></div>",document.getElementById("spinner-ph-all-versions").style.display="none";var p=document.getElementById("ph-all-versions");p.id=randID,p.innerHTML=r}renderAllVersions();
-</script>
+{{- if fileExists "static/data/zenodo.json" -}}
+  {{- $records := partialCached "zenodo-records.html" .Page -}}
+  {{- with where $records "conceptdoi" (.Get "doi" | default .Page.Params.database_doi) -}}
+    <details class="version-history">
+      <summary>Browse all versions ({{ len . }})</summary>
+      <ul>
+        {{- range . }}
+          <li>
+            <strong>Version {{ .metadata.version }}</strong>
+            <time datetime="{{ dateFormat "2006-01-02" .created }}">{{ dateFormat "Jan 2, 2006" .created }}</time>
+            <a href="{{ .links.doi }}" target="_blank" rel="noopener">{{ .doi }}</a>
+          </li>
+        {{- end }}
+      </ul>
+    </details>
+  {{- end -}}
+{{- end -}}

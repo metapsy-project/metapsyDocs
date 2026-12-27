@@ -1,0 +1,18 @@
+{{ with site.Params.news }}
+<div class="dnav-strip">
+  <div class="container dnav-strip-inner">
+    <div class="dnav-news" data-news-id="{{ .url }}">
+      <a class="dnav-news-link" href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="dnav-news-label"><span class="dnav-news-kicker">New evidence summary</span>&nbsp;&nbsp;<span class="dnav-news-title">{{ .label }}</span></span>
+        <span class="dnav-news-go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <button class="dnav-news-close" type="button" aria-label="Dismiss this evidence summary"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+    <ul class="dnav-quick" aria-label="Metapsy links">
+      <li><a href="https://www.metapsy.org" target="_blank" rel="noopener"><img class="dnav-quick-logo" src="/images/metapsy-hexagon.png" alt="" width="10" height="12" decoding="async" />metapsy.org</a></li>
+      <li><a href="https://github.com/metapsy-project" target="_blank" rel="noopener" aria-label="metapsy-project on GitHub"><i class="bi-github" aria-hidden="true"></i><code class="dnav-quick-code">metapsy-project</code></a></li>
+      <li><a href="https://zenodo.org/communities/metapsy/" target="_blank" rel="noopener" aria-label="Metapsy on Zenodo"><img class="dnav-quick-zenodo" src="/images/zenodo-mark.png" alt="" width="15" height="11" decoding="async" />Zenodo</a></li>
+    </ul>
+  </div>
+</div>
+{{ end }}

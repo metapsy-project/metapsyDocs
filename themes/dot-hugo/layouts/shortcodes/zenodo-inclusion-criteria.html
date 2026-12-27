@@ -1,13 +1,14 @@
-<span id="inclusion-criteria-box">
+<div class="db-fold" id="inclusion-criteria-box">
   <button
     type="button"
-    class="btn btn-default dropdown-toggle expand-btn"
+    class="expand-btn"
     data-toggle="collapse"
     href="#collapseInclusionCriteria"
+    aria-controls="collapseInclusionCriteria"
     role="button"
     aria-expanded="false"
   >
-    Show Inclusion Criteria<span class="caret"></span>
+    <span class="db-show">Show</span><span class="db-hide">Hide</span> Inclusion Criteria
   </button>
   <div class="collapse" id="collapseInclusionCriteria">
     <div class="card card-body ic-wrap">
@@ -19,6 +20,7 @@
           box-sizing: border-box; animation: rotation 1s linear infinite;}
         @keyframes rotation {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}}
         #inclusion-criteria-box .ic-wrap {
+          container-type: inline-size;
           margin-top: 0.35rem;
           margin-bottom: 0;
           overflow-x: auto;
@@ -57,16 +59,14 @@
         #inclusion-criteria-box table.ic-table td {
           vertical-align: top;
           text-align: left;
-          padding: 1.1rem 1.35rem !important;
+          padding: 0.35rem 0.75rem !important;
           border: 0 !important;
         }
-        #inclusion-criteria-box table.ic-table col.ic-col-domain { width: 20%; }
-        #inclusion-criteria-box table.ic-table col.ic-col-criteria { width: 40%; }
+        #inclusion-criteria-box table.ic-table col.ic-col-domain { width: 23%; }
+        #inclusion-criteria-box table.ic-table col.ic-col-criteria { width: 38.5%; }
         #inclusion-criteria-box table.ic-table thead th {
           font-weight: 600;
-          font-size: 0.78rem;
-          letter-spacing: 0.02em;
-          text-transform: uppercase;
+          font-size: 0.8125rem;
           color: var(--text-color-dark);
           background-color: var(--body-color) !important;
           border-bottom: 1px solid var(--hr-color) !important;
@@ -83,26 +83,25 @@
         }
         #inclusion-criteria-box table.ic-table tbody tr:last-child td {
           border-bottom: 0 !important;
-          padding-bottom: 1.1rem !important;
         }
         #inclusion-criteria-box table.ic-table td.ic-domain {
           font-weight: 600;
-          font-size: 0.85rem;
+          font-size: 0.8125rem;
           line-height: 1.4;
           color: var(--text-color-dark);
           background-color: var(--body-color) !important;
         }
         #inclusion-criteria-box table.ic-table td.ic-criteria {
-          font-size: 0.78rem !important;
-          line-height: 1.5;
+          font-size: 0.8125rem;
+          line-height: 1.4;
           color: var(--text-color);
           background-color: transparent !important;
         }
         #inclusion-criteria-box table.ic-table .ic-item {
-          margin: 0 0 0.7rem 0 !important;
+          margin: 0 0 0.3rem 0 !important;
           padding: 0 !important;
           font-size: inherit !important;
-          line-height: 1.5;
+          line-height: 1.4;
           list-style: none;
         }
         #inclusion-criteria-box table.ic-table .ic-item:last-child {
@@ -116,16 +115,36 @@
           display: none !important;
         }
         #inclusion-criteria-box .ic-empty {
-          color: var(--text-color);
-          opacity: 0.45;
+          color: var(--article-muted);
           font-style: italic;
-          font-size: 0.78rem;
+        }
+        @container (max-width: 39rem) {
+          #inclusion-criteria-box table.ic-table { display: block; }
+          #inclusion-criteria-box table.ic-table colgroup { display: none; }
+          #inclusion-criteria-box table.ic-table thead {
+            position: absolute;
+            clip-path: inset(50%);
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+          }
+          #inclusion-criteria-box table.ic-table :is(tbody,tr,td) {
+            display: block;
+            margin: 0;
+          }
+          #inclusion-criteria-box table.ic-table td.ic-criteria::before {
+            content: attr(data-label);
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.1rem;
+            color: var(--article-muted);
+          }
         }
       </style>
     </div>
   </div>
-  <br />
-</span>
+</div>
 
 <script defer>
 (function() {
@@ -158,11 +177,9 @@ function renderCriteriaList(items) {
 }
 
 async function renderInclusionCriteria() {
-  while (!isDataSaved()) {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-  }
+  await zenodoReady();
 
-  const conceptDOI = "{{.Get `doi`}}";
+  const conceptDOI = "{{.Get `doi` | default .Page.Params.database_doi}}";
   const div = document.getElementById("ph-inclusion-criteria");
   div.id = div.id + "-" + randID;
 
@@ -213,10 +230,12 @@ async function renderInclusionCriteria() {
 
       const inclusionCell = row.insertCell(-1);
       inclusionCell.className = "ic-criteria";
+      inclusionCell.dataset.label = "Inclusion criteria";
       inclusionCell.innerHTML = renderCriteriaList(entry.inclusion);
 
       const exclusionCell = row.insertCell(-1);
       exclusionCell.className = "ic-criteria";
+      exclusionCell.dataset.label = "Exclusion criteria";
       exclusionCell.innerHTML = renderCriteriaList(entry.exclusion);
     }
 

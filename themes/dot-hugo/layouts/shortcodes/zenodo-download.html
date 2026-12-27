@@ -1,14 +1,18 @@
-<button
-  type="button"
-  class="btn btn-default dropdown-toggle download-btn"
-  data-toggle="dropdown"
->
-  <i class="ti-download"></i>&nbsp;&nbsp;Download .ZIP
-  <span class="caret"></span>
-</button>
-<ul class="dropdown-menu scrollable-menu" role="menu" id="ph-download">
-  <span id="spinner-ph-doi2" class="loader-spinner"></span>
+{{- $doi := .Get "doi" | default .Page.Params.database_doi -}}
+{{- if fileExists "static/data/zenodo.json" -}}
+  {{- with where (partialCached "zenodo-records.html" .Page) "conceptdoi" $doi }}
+<ul class="db-versions">
+  {{- range $i, $record := . }}
+  <li>
+    <strong>{{ .metadata.version }}</strong>{{ if not $i }} <span class="db-latest">Latest</span>{{ end }}
+    <time datetime="{{ dateFormat "2006-01-02" .created }}">{{ dateFormat "Jan 2, 2006" .created }}</time>
+    <a href="{{ .links.doi }}" target="_blank" rel="noopener">{{ .doi }}</a>
+    <button type="button" class="db-get{{ if not $i }} is-latest{{ end }}" data-version="{{ .metadata.version }}" aria-label="Download version {{ .metadata.version }}"><i class="ti-download" aria-hidden="true"></i>.zip</button>
+  </li>
+  {{- end }}
 </ul>
+  {{- end }}
+{{- end }}
 
 <style>
   .loader-spinner { width: 20px; height: 20px; margin-left: 5px; margin-bottom: -5px; border: 2px solid rgb(133, 133, 133);
@@ -111,7 +115,7 @@
   .download-guidelines-close:hover,
   .download-guidelines-close:focus {
     color: #fff !important;
-    background-color: var(--bs-primary, #0372b7) !important;
+    background-color: var(--fill-primary, #0372b7) !important;
     outline: 0;
   }
 
@@ -290,8 +294,8 @@
     padding: 14px 24px;
     font-size: 15px;
     color: #fff !important;
-    background-color: var(--bs-primary, #0372b7) !important;
-    border-color: var(--bs-primary, #0372b7);
+    background-color: var(--fill-primary, #0372b7) !important;
+    border-color: var(--fill-primary, #0372b7);
   }
 
   .download-guidelines-btn-agree i {
@@ -300,13 +304,13 @@
 
   .download-guidelines-btn-agree:hover {
     color: #fff !important;
-    background-color: var(--bs-primary, #0372b7) !important;
+    background-color: var(--fill-primary, #0372b7) !important;
     filter: brightness(1.1);
   }
 
   .download-guidelines-btn:focus {
     outline: 0;
-    box-shadow: 0 0 0 3px rgba(3, 114, 183, 0.25) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bs-primary) 35%, transparent) !important;
   }
 
   @media (max-width: 640px) {
@@ -325,34 +329,25 @@
 
 <script>
 (function() {
-  // Ensure makeid function is available
-  if (typeof makeid === 'undefined') {
-    window.makeid = function(length) {
-      var result = "";
-      var characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-      var charactersLength = characters.length;
-      for (var i = 0; i < length; i++) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
-      }
-      return result;
-    };
-  }
-
-  // Ensure isDataSaved function is available
-  if (typeof isDataSaved === 'undefined') {
-    window.isDataSaved = function() {
-      return typeof getApiResponse === 'function' && getApiResponse() !== null;
-    };
-  }
-
   var randID = makeid(10);
   var modalId = "download-guidelines-modal-" + randID;
   var pendingDownloadVersion = null;
   var previousBodyOverflow = "";
+  var returnFocus = null;
 
   function onGuidelinesKeydown(event) {
     if (event.key === "Escape") {
       closeDownloadGuidelines();
+    } else if (event.key === "Tab") {
+      var controls = document.getElementById(modalId).querySelectorAll('button, a[href]');
+      var first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   }
 
@@ -363,6 +358,7 @@
       modal.classList.remove("is-open");
       document.body.style.overflow = previousBodyOverflow;
       document.removeEventListener("keydown", onGuidelinesKeydown);
+      if (returnFocus) returnFocus.focus({ preventScroll: true });
     }
   }
 
@@ -437,6 +433,7 @@
     pendingDownloadVersion = version;
     var modal = ensureDownloadGuidelinesModal();
     if (!modal.classList.contains("is-open")) {
+      returnFocus = document.activeElement;
       previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       document.addEventListener("keydown", onGuidelinesKeydown);
@@ -447,20 +444,15 @@
   };
 
   // Download ZIP file from Zenodo - make it globally accessible
-  window.downloadData = function(version) {
-    // Wait for data to be loaded
-    if (!isDataSaved()) {
-      setTimeout(function() { downloadData(version); }, 1000);
-      return;
-    }
-
+  window.downloadData = async function(version) {
+    await zenodoReady();
     var post = getApiResponse();
     var found = false;
 
     for (var i = 0; i < post.length; i++) {
       var searchDOI = post[i].conceptdoi ? post[i].conceptdoi.toString() : "";
       searchDOI = JSON.stringify(searchDOI);
-      var inputDOI = JSON.stringify("{{.Get `doi`}}");
+      var inputDOI = JSON.stringify("{{.Get `doi` | default .Page.Params.database_doi}}");
 
       if (searchDOI === inputDOI && post[i].metadata.version === version) {
         found = true;
@@ -496,54 +488,5 @@
   };
 
   // Render download menu
-  function renderDownload() {
-    // Wait for data to be saved
-    function waitForData() {
-      if (!isDataSaved()) {
-        setTimeout(waitForData, 1000);
-        return;
-      }
-      renderDownloadMenu();
-    }
-
-    function renderDownloadMenu() {
-      var post = getApiResponse();
-      var html = "";
-      var isFirst = true;
-
-      for (var i = 0; i < post.length; i++) {
-        var searchDOI = post[i].conceptdoi ? post[i].conceptdoi.toString() : "";
-        searchDOI = JSON.stringify(searchDOI);
-        var inputDOI = JSON.stringify("{{.Get `doi`}}");
-
-        if (searchDOI === inputDOI) {
-          var months = [
-            "January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", "December"
-          ];
-          var d = new Date(post[i].created);
-          var month = months[d.getMonth()];
-          var year = d.getFullYear();
-          var day = d.getDate();
-          var modDate = month + " " + day + ", " + year;
-
-          if (isFirst) {
-            html += "<li><a onclick=\"showDownloadGuidelines('" + post[i].metadata.version + "')\"><strong> Version " + post[i].metadata.version + "</strong> (" + modDate + "; latest)</a></li>";
-            isFirst = false;
-          } else {
-            html += "<li><a onclick=\"showDownloadGuidelines('" + post[i].metadata.version + "')\"><strong> Version " + post[i].metadata.version + "</strong> (" + modDate + ")</a></li>";
-          }
-        }
-      }
-
-      var div = document.getElementById("ph-download");
-      div.id = randID;
-      div.innerHTML = html;
-    }
-
-    waitForData();
-  }
-
-  renderDownload();
 })();
 </script>

@@ -13,9 +13,7 @@ const zipCache = {};
  */
 async function getMetadataFile(conceptDOI, filePath, version = null) {
   // Wait for data to be loaded
-  while (!isDataSaved()) {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-  }
+  await zenodoReady();
   
   const data = getApiResponse();
   
@@ -116,9 +114,7 @@ async function getFileFromZip(conceptDOI, filePath, version = null) {
   }
   
   // Wait for data to be loaded
-  while (!isDataSaved()) {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-  }
+  await zenodoReady();
   
   // Get the record
   const record = version ? getVersionRecord(conceptDOI, version) : getLatestRecord(conceptDOI);

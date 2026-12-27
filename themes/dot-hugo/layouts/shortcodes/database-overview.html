@@ -1,57 +1,31 @@
-<span id="database-overview-box">
-    <button
-      type="button"
-      class="btn btn-default dropdown-toggle expand-btn"
-      data-toggle="collapse"
-      href="#collapseDatabaseList"
-      role="button"
-      aria-expanded="false"
-    >
-      📂 Show All Databases <span class="caret"></span>
-    </button>
-  
-    <div class="collapse" id="collapseDatabaseList">
-      <div class="card card-body" style="padding: 20px 20px 0px 20px !important">
-        
-        <!-- 🔍 Search bar -->
-        <input
-          type="text"
-          class="form-control"
-          id="dbSearchInput"
-          placeholder="Search databases..."
-          onkeyup="filterDatabases()"
-          style="margin-bottom: 15px; font-size: 90%; border: 1px solid rgba(0, 0, 0, .125); border-radius: .25rem;"
-        />
-  
-        <div style="max-height: 300px; overflow-y: scroll;">
-          <ul id="dbList">
-            {{ range sort .Page.Sections "Title" }}
-              <li style="margin-bottom: 0.5rem; font-size: 90%;">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a><br>
-                {{ with .Params.description }}
-                  <span style="color: gray;">{{ . }}</span>
-                {{ end }}
-              </li>
-            {{ end }}
-          </ul>
-        </div>
+{{- /* All databases, grouped by condition. The list stays closed until the reader
+       opens it or types into the search field (assets/js/databases.js). */ -}}
+{{- $pages := sort (where .Page.Sections "Params.hidden" "ne" true) "Title" -}}
+{{- $conditions := slice -}}
+{{- range $pages -}}{{- $conditions = $conditions | append (index (split .Title ": ") 0) -}}{{- end -}}
+<div class="db-finder">
+  <label class="db-filter" hidden>
+    <i class="bi-search" aria-hidden="true"></i>
+    <input type="search" placeholder="Search databases, e.g. depression" aria-label="Search databases" autocomplete="off" spellcheck="false">
+  </label>
+  <details class="db-all">
+    <summary><span class="db-show">Show all databases</span><span class="db-hide">Hide all databases</span></summary>
+    <dl class="db-groups">
+      {{ range $condition := $conditions | uniq }}
+      <div class="db-group">
+        <dt>{{ $condition }}</dt>
+        <dd>
+          {{ range $pages }}
+            {{- $parts := split .Title ": " -}}
+            {{- if eq (index $parts 0) $condition -}}
+              {{- $db := partialCached "database-record.html" . .Params.database_doi }}
+              <a href="{{ .RelPermalink }}" title="{{ .Title }}" data-key="{{ .Title }} {{ $db.shorthand }}{{ with .Params.keywords }} {{ delimit . " " }}{{ end }}">{{ if gt (len $parts) 1 }}{{ delimit (after 1 $parts) ": " }}{{ else }}View database{{ end }}</a>
+            {{- end -}}
+          {{ end }}
+        </dd>
       </div>
-    </div>
-    <br />
-  </span>
-  
-  <!-- 🔧 JS: Filter list based on search input -->
-  <script>
-    function filterDatabases() {
-      const input = document.getElementById('dbSearchInput');
-      const filter = input.value.toLowerCase();
-      const ul = document.getElementById('dbList');
-      const items = ul.getElementsByTagName('li');
-  
-      for (let i = 0; i < items.length; i++) {
-        const txt = items[i].textContent || items[i].innerText;
-        items[i].style.display = txt.toLowerCase().includes(filter) ? '' : 'none';
-      }
-    }
-  </script>
-  
+      {{ end }}
+    </dl>
+    <p class="db-empty" role="status" hidden>No matching databases.</p>
+  </details>
+</div>

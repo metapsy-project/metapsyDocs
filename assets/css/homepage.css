@@ -1,0 +1,252 @@
+/* The drifting documentation text is confined to the hero. */
+.page-home {
+  --home-heading: #233848;
+  --home-copy: #526674;
+  --home-accent: #046b9d;
+  --home-tint: #eaf4f8;
+  --home-line: #dce5eb;
+  --home-field: #fff;
+  --home-wash: #f0f7fa;
+  background: var(--white-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.page-home .docs-footer { margin-top: auto; }
+
+.theme-dark .page-home {
+  --home-heading: var(--dm-title);
+  --home-copy: var(--dm-muted);
+  --home-accent: var(--dm-link-hover);
+  --home-tint: var(--dm-hover);
+  --home-line: var(--dm-line);
+  --home-field: var(--dm-inset);
+  --home-wash: var(--dm-bg);
+}
+
+.dhero {
+  --flow-prose: 49, 79, 96;
+  --flow-code: 3, 114, 183;
+  --flow-light: 3, 114, 183;
+  --flow-glow: 3, 114, 183;
+  --flow-alpha: 1.8;
+  --flow-cap: 0.7;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: calc(clamp(24rem, 46vh, 29rem) - var(--dn-top-h));
+  padding: var(--dn-bar-h) 0 1.5rem;
+  background: linear-gradient(var(--home-wash) 55%, transparent); /* from the top edge, behind the notch */
+}
+
+.theme-dark .dhero {
+  --flow-prose: 178, 222, 226;
+  --flow-code: 126, 186, 232;
+  --flow-light: 214, 238, 240;
+  --flow-glow: 94, 186, 189;
+  --flow-alpha: 1.25;
+  --flow-cap: 0.62;
+}
+
+.hero-flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  --fade: linear-gradient(#000 80%, transparent);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+.dhero-inner {
+  position: relative;
+  text-align: center;
+}
+
+.page-home .dhero-title {
+  width: fit-content;
+  margin: 0 auto 1.75rem;
+  font-size: clamp(1.75rem, 1.2rem + 1.65vw, 2.625rem);
+  color: var(--home-heading) !important;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.dhero-search {
+  position: relative;
+  max-width: 35rem;
+  margin: auto;
+  color: var(--home-copy);
+}
+
+.dhero #search {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 3.5rem 0 3.25rem;
+  border: 1px solid var(--home-line) !important;
+  border-radius: var(--r-pill);
+  background: var(--home-field);
+  color: var(--home-heading);
+  font-size: 1rem;
+  box-shadow: 0 3px 12px rgba(27, 62, 82, 0.055);
+  appearance: none;
+}
+
+.dhero #search::placeholder { color: var(--home-copy); opacity: 1; }
+/* No visible change on focus: the text cursor and results list mark the field as active. */
+.dhero #search:focus { outline: 0; }
+
+.dhero-search-icon, .dhero-search-kbd {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.dhero-search-icon { left: 1.35rem; }
+.dhero-search-kbd {
+  right: 1.25rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--home-line);
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  padding: 0.05rem 0.45rem;
+}
+
+.dhero-search:focus-within .dhero-search-kbd { display: none; }
+@media (hover: none), (max-width: 360px) {
+  .dhero-search-kbd { display: none; }
+  .dhero #search { padding-right: 1rem; }
+}
+
+.page-home .dhero-search ul.ui-menu.ui-autocomplete {
+  position: absolute;
+  top: 100%;
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: left !important;
+  list-style: none;
+  max-height: min(45vh, 22rem) !important;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0;
+  border: 1px solid var(--home-line) !important;
+  border-radius: var(--r-lg) !important;
+  background: var(--home-field) !important;
+  box-shadow: 0 12px 30px rgba(12, 31, 42, 0.14);
+  font-size: 0.9375rem !important;
+  overflow-y: auto !important;
+}
+.dhero-search .ui-menu-item:not(:last-child) { border-color: var(--home-line); }
+.page-home .dhero-search .ui-menu-item a {
+  padding: 0.5rem 1rem !important;
+  border: 0 !important;
+  color: var(--home-heading) !important;
+}
+.page-home .dhero-search .ui-menu-item a:is(:hover, .ui-state-active, .ui-state-focus) {
+  background: var(--home-tint) !important;
+  color: var(--home-accent) !important;
+}
+
+/* Topic cards, as wide as the top strip's text and the footer */
+.page-home .home-topics {
+  padding-block: 1.25rem 3.5rem;
+}
+/* Links on this page have no underline on hover. */
+.page-home a:any-link:hover { text-decoration: none !important; }
+
+.home-topic-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.page-home a.topic-card {
+  position: relative;
+  padding: 1.2rem 1.25rem 2.5rem; /* below: room for the arrow */
+  border: 1px solid var(--hr-color);
+  background: var(--white-color);
+  text-decoration: none;
+  transition: transform 0.28s var(--dn-ease), border-color 0.28s var(--dn-ease);
+}
+.page-home .topic-card h3 {
+  position: relative;
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.8rem;
+  color: var(--home-heading) !important;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  font-weight: 600;
+}
+/* short rule under the title; it draws out to the right on hover */
+.page-home .topic-card h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1.75rem;
+  height: 1px;
+  background: var(--hr-color);
+  transition: width 0.4s var(--dn-ease), background-color 0.28s var(--dn-ease);
+}
+.page-home .topic-card p {
+  margin: 0;
+  font-size: 0.9375rem !important;
+  color: var(--home-copy);
+  line-height: 1.45;
+}
+/* the arrow slides into the corner */
+.topic-card-arrow {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 0.95rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--home-copy);
+  opacity: 0;
+  transform: translateX(-1.6rem);
+  transition: transform 0.4s var(--dn-ease), opacity 0.4s var(--dn-ease);
+  pointer-events: none;
+}
+.page-home a.topic-card:is(:hover, :focus-visible) { transform: translateY(-2px); }
+.page-home .topic-card:is(:hover, :focus-visible) h3::after {
+  width: 100%;
+  background: color-mix(in srgb, var(--bs-primary) 78%, transparent);
+}
+.topic-card:is(:hover, :focus-visible) .topic-card-arrow { opacity: 0.6; transform: none; }
+.theme-dark .page-home a.topic-card { border-color: var(--dm-line); }
+.theme-dark .page-home .topic-card h3::after,
+.theme-dark .page-home .topic-card:is(:hover, :focus-visible) h3::after { background: var(--dm-line); }
+@media (prefers-reduced-motion: reduce) {
+  .page-home a.topic-card, .page-home .topic-card h3::after, .topic-card-arrow { transition: none; }
+}
+.home-topics a:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 4px;
+  border-radius: 0;
+}
+
+@media (max-width: 991.98px) {
+  .home-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  .dhero { min-height: 21rem; padding: 4.25rem 0 0; }
+  .hero-flow { --fade: linear-gradient(#000 88%, transparent); }
+  .page-home .dhero-title {
+    font-size: clamp(1.5625rem, 8vw, 1.875rem);
+    margin-bottom: 1.375rem;
+  }
+  .dhero #search { height: 3rem; }
+  .page-home .home-topics { max-width: 37rem; padding: 0.5rem 1.25rem 2rem; }
+  .home-topic-list { grid-template-columns: 1fr; gap: 0.875rem; }
+  .page-home a.topic-card { padding: 1rem 1.1rem 1.1rem; }
+  .topic-card-arrow { display: none; } /* no hover on touch screens */
+  .page-home .topic-card p { font-size: 0.875rem !important; }
+}

@@ -1,0 +1,14 @@
+{{- /* Keep all versions in snapshot order. Fall back to the full snapshot
+       for legacy pages without explicit concept DOIs. */ -}}
+{{- $url := "/data/zenodo.json" -}}
+{{- $dois := findRE `10\.5281/zenodo\.[0-9]+` .RawContent | uniq -}}
+{{- with .Params.database_doi }}{{ $dois = $dois | append . | uniq }}{{ end -}}
+{{- if and $dois (fileExists "static/data/zenodo.json") -}}
+  {{- $records := partialCached "zenodo-records.html" . -}}
+  {{- with where $records "conceptdoi" "in" $dois -}}
+    {{- $name := printf "bundle/zenodo-%s.json" (md5 (delimit $dois ",")) -}}
+    {{- $data := resources.FromString $name (jsonify .) | fingerprint -}}
+    {{- $url = $data.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

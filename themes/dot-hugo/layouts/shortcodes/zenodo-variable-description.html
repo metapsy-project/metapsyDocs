@@ -1,13 +1,14 @@
-<span id="variable-description-box">
+<div class="db-fold" id="variable-description-box">
   <button
     type="button"
-    class="btn btn-default dropdown-toggle expand-btn"
+    class="expand-btn"
     data-toggle="collapse"
     href="#collapseVariableDescription"
+    aria-controls="collapseVariableDescription"
     role="button"
     aria-expanded="false"
   >
-    Show Variable Description<span class="caret"></span>
+    <span class="db-show">Show</span><span class="db-hide">Hide</span> Variable Description
   </button>
   <div class="collapse" id="collapseVariableDescription">
     <div class="card card-body vd-wrap">
@@ -29,10 +30,13 @@
           }
           #variable-description-box .vd-scroll {
             overflow-y: auto;
-            height: 300px;
+            max-height: min(28rem, 55vh);
+            margin-bottom: 0;
           }
           #variable-description-box table.vd-table {
             width: 100%;
+            table-layout: fixed;
+            overflow-wrap: anywhere;
             border-collapse: collapse;
             background: transparent !important;
             border: 0 !important;
@@ -52,14 +56,12 @@
           #variable-description-box table.vd-table td {
             vertical-align: top;
             text-align: left;
-            padding: 0.75rem 1rem !important;
+            padding: 0.35rem 0.75rem !important;
             border: 0 !important;
           }
           #variable-description-box table.vd-table th {
             font-weight: 600;
-            font-size: 0.78rem;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
+            font-size: 0.8125rem;
             color: var(--text-color-dark);
             background-color: var(--body-color) !important;
             border-bottom: 1px solid var(--hr-color) !important;
@@ -71,29 +73,47 @@
           #variable-description-box table.vd-table td {
             border-bottom: 1px solid var(--hr-color) !important;
             color: var(--text-color);
-            font-size: 0.85rem;
-            line-height: 1.5;
+            font-size: 0.8125rem;
+            line-height: 1.4;
           }
+          #variable-description-box table.vd-table th:first-child { width: 32%; }
           #variable-description-box table.vd-table tr:last-child td {
             border-bottom: 0 !important;
+          }
+          @media (max-width: 600px) {
+            #variable-description-box table.vd-table { display: block; }
+            #variable-description-box table.vd-table thead {
+              position: absolute;
+              clip-path: inset(50%);
+              width: 1px;
+              height: 1px;
+              overflow: hidden;
+            }
+            #variable-description-box table.vd-table :is(tbody,tr,td) {
+              display: block;
+              margin: 0;
+            }
+            #variable-description-box table.vd-table td:first-child {
+              padding-bottom: 0.1rem !important;
+              border-bottom: 0 !important;
+              font-weight: 600;
+            }
+            #variable-description-box table.vd-table td + td { padding-top: 0 !important; }
           }
         </style>
       </div>
     </div>
   </div>
-  <br />
-</span>
+</div>
 
 <script defer>
 var randID = makeid(10);
 
 async function renderVariableDescription() {
   // Wait for data to be loaded
-  while (!isDataSaved()) {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-  }
+  await zenodoReady();
 
-  const conceptDOI = "{{.Get `doi`}}";
+  const conceptDOI = "{{.Get `doi` | default .Page.Params.database_doi}}";
 
   try {
     const tableData = await getMetadataFile(conceptDOI, "metadata/variable_description.json");

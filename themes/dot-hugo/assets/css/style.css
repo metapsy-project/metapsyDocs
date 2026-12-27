@@ -662,11 +662,11 @@ tbody {
 }
 
 .theme-dark .notices {
-  --notice-border: #485156;
-  --notice-rule: #798488;
-  --notice-label: #d3d8da;
-  --notice-pill-bg: #353d41;
-  --notice-text: #e1e4e6;
+  --notice-border: var(--dm-line);
+  --notice-rule: #8a969c;
+  --notice-label: var(--dm-text);
+  --notice-pill-bg: var(--dm-hover);
+  --notice-text: var(--dm-text);
 }
 
 .notices::before {
