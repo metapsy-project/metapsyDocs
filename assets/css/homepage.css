@@ -170,16 +170,16 @@
 .page-home a.topic-card {
   position: relative;
   padding: 1.2rem 1.25rem 2.5rem; /* below: room for the arrow */
-  border: 1px solid var(--hr-color);
-  background: var(--white-color);
+  border-radius: var(--r-md);
+  background: var(--title-box); /* as the page titles */
   text-decoration: none;
-  transition: transform 0.28s var(--dn-ease), border-color 0.28s var(--dn-ease);
+  transition: transform 0.28s var(--dn-ease);
 }
 .page-home .topic-card h3 {
   position: relative;
   margin: 0 0 0.8rem;
   padding-bottom: 0.8rem;
-  color: var(--home-heading) !important;
+  color: var(--title-text) !important;
   font-size: 1.0625rem;
   line-height: 1.35;
   letter-spacing: -0.012em;
@@ -193,7 +193,7 @@
   bottom: 0;
   width: 1.75rem;
   height: 1px;
-  background: var(--hr-color);
+  background: color-mix(in srgb, var(--title-text) 22%, transparent);
   transition: width 0.4s var(--dn-ease), background-color 0.28s var(--dn-ease);
 }
 .page-home .topic-card p {
@@ -221,7 +221,6 @@
   background: color-mix(in srgb, var(--bs-primary) 78%, transparent);
 }
 .topic-card:is(:hover, :focus-visible) .topic-card-arrow { opacity: 0.6; transform: none; }
-.theme-dark .page-home a.topic-card { border-color: var(--dm-line); }
 .theme-dark .page-home .topic-card h3::after,
 .theme-dark .page-home .topic-card:is(:hover, :focus-visible) h3::after { background: var(--dm-line); }
 @media (prefers-reduced-motion: reduce) {
@@ -230,7 +229,6 @@
 .home-topics a:focus-visible {
   outline: 2px solid var(--home-accent);
   outline-offset: 4px;
-  border-radius: 0;
 }
 
 @media (max-width: 991.98px) {

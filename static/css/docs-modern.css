@@ -1753,6 +1753,10 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   body.page-home .site-header .dnav-header { transition: none; }
 }
 
+/* The tinted boxes: page titles and the topic cards on the start page */
+#content, .home-topics { --title-box: #e9f2f7; --title-text: #1b4b66; }
+.theme-dark :is(#content, .home-topics) { --title-box: var(--dm-raised); --title-text: var(--dm-title); }
+
 /* Reading column. Keep article colours local to the page content. */
 #content {
   max-width: 51rem;
@@ -1762,8 +1766,6 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   --article-link: #00699d;
   --article-muted: #596c7b;
   --article-panel: #f3f7fa;
-  --title-box: #e9f2f7;
-  --title-text: #1b4b66;
   --article-code: #19556c;
   --article-rule: #dce5eb;
 }
@@ -1773,8 +1775,6 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   --article-link: var(--dm-link);
   --article-muted: var(--dm-muted);
   --article-panel: var(--dm-raised);
-  --title-box: var(--dm-raised);
-  --title-text: var(--dm-title);
   --article-code: var(--dm-title);
   --article-rule: var(--dm-line);
 }
