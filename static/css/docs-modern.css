@@ -1479,9 +1479,14 @@ svg.icon.r-logo {
 }
 
 /* From tablets on, the bar is as wide as the topic boxes on the start page. */
-@media (min-width: 768px) { :root { --bar-w: 690px; } }
-@media (min-width: 992px) { :root { --bar-w: 930px; } }
-@media (min-width: 1200px) { :root { --bar-w: 1110px; } }
+/* Docs pages: the article (#content), the two side columns at their widest and
+   1rem between them. The bar spans all three, or the window less its padding. */
+:root { --page-w: calc(51rem + 2 * (16.75rem + 1rem)); }
+@media (min-width: 768px) { :root { --bar-w: min(100vw - 2.5rem, var(--page-w)); } }
+/* Start page: as wide as the topic boxes. */
+@media (min-width: 768px) { body.page-home { --bar-w: 690px; } }
+@media (min-width: 992px) { body.page-home { --bar-w: 930px; } }
+@media (min-width: 1200px) { body.page-home { --bar-w: 1110px; } }
 
 /* Reading pages: a free-standing bar over the page, as on the start page. */
 .site-header { display: contents; }
@@ -1692,8 +1697,8 @@ html.theme-dark .dnav-summary .dnav-summary-close:hover { background: rgba(255, 
 @media print { .dnav-summary { display: none; } }
 
 /* Start page: the same free-standing bar, over the hero. It
-   carries the logos and the light/dark switch, and is as wide as the bar on
-   the other pages. */
+   carries the logos and the light/dark switch, and is as wide as the topic
+   boxes. */
 body.page-home {
   --bar-h: 3.75rem;
   --bar-gap: 1.125rem;
