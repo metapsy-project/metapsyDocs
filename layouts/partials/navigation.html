@@ -19,6 +19,7 @@
     </div>
     {{ partial "theme-switch.html" . }}
     {{ else }}
+    {{ if .File }}{{ partial "breadcrumbs.html" . }}{{ end }}
     <button type="button" class="mobile-toc-btn" id="mobile-toc-btn" aria-label="Open documentation navigation" aria-controls="docs-navigation" aria-expanded="false">
       <i class="bi bi-card-list" aria-hidden="true"></i> Pages
     </button>

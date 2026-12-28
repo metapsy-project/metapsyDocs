@@ -74,6 +74,8 @@
   font-weight: 650;
   letter-spacing: -0.035em;
   line-height: 1.15;
+  -webkit-user-select: none;
+  user-select: none;
   text-wrap: balance;
 }
 

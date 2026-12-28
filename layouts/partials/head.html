@@ -29,14 +29,20 @@
     })();
   </script>
 
-  <link rel="preload" href="/css/fonts/LexendTera-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  {{- /* Fetch a docs page while its link is hovered, so that it opens faster (Chrome, Edge). */}}
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin*"}},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script>
 
   {{- /* Everything under /bundle/ carries a content hash, so netlify.toml lets
          browsers cache it for a year. Only put fingerprinted files there. */ -}}
   {{- /* The order below is the cascade: later files override earlier ones. */ -}}
   {{- $base := resources.FromString "bundle/src/base.css" (readFile "static/costum.css") -}}
-  {{- $bootstrap := resources.FromString "bundle/src/bootstrap.css" (readFile "themes/dot-hugo/static/plugins/bootstrap/bootstrap.min.css") -}}
-  {{- $themify := resources.FromString "bundle/src/themify.css" (replace (readFile "static/css/docs-themify.css") `url("fonts/` `url("/css/fonts/`) -}}
+  {{- $bootstrap := resources.FromString "bundle/src/bootstrap.css" (resources.Get "css/bootstrap-used.css").Content -}}
+  {{- /* The three fonts are 2-3 KB each: inside the CSS they need no extra requests. */ -}}
+  {{- $font := "data:font/woff2;base64,%s" -}}
+  {{- $themifyFont := printf $font (readFile "static/css/fonts/themify-subset.woff2" | base64Encode) -}}
+  {{- $iconFont := printf "data:font/woff;base64,%s" (readFile "static/css/fonts/bootstrap-icons.woff" | base64Encode) -}}
+  {{- $logoFont := printf $font (readFile "static/css/fonts/metapsy-wordmark.woff2" | base64Encode) -}}
+  {{- $themify := resources.FromString "bundle/src/themify.css" (replace (readFile "static/css/docs-themify.css") "fonts/themify-subset.woff2" $themifyFont) -}}
   {{- $fontFamily := `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif` -}}
   {{- with .Site.Params.font_family }}{{ $fontFamily = replace . " " "+" | title }}{{ end -}}
   {{- with .Site.Params -}}
@@ -44,8 +50,8 @@
     {{- $.Scratch.Set "cssVars" (resources.FromString "bundle/src/vars.css" $vars) -}}
   {{- end -}}
   {{- $theme := resources.FromString "bundle/src/theme.css" (printf "@media screen{%s}" (resources.Get "css/style.css").Content) -}}
-  {{- $icons := resources.FromString "bundle/src/icons.css" (replace (readFile "static/css/docs-icons.css") `url("fonts/` `url("/css/fonts/`) -}}
-  {{- $modern := resources.FromString "bundle/src/modern.css" (replace (readFile "static/css/docs-modern.css") `url("fonts/` `url("/css/fonts/`) -}}
+  {{- $icons := resources.FromString "bundle/src/icons.css" (replace (readFile "static/css/docs-icons.css") "fonts/bootstrap-icons.woff" $iconFont) -}}
+  {{- $modern := resources.FromString "bundle/src/modern.css" (replace (readFile "static/css/docs-modern.css") "fonts/metapsy-wordmark.woff2" $logoFont) -}}
   {{- $core := slice $base $bootstrap $themify (.Scratch.Get "cssVars") $theme $icons $modern | resources.Concat "bundle/core.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $core.RelPermalink }}" />
 

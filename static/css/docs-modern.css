@@ -9,8 +9,7 @@
 
 @font-face {
   font-family: "Lexend Tera Local";
-  src: url("fonts/LexendTera-Regular.woff2") format("woff2"),
-    url("fonts/LexendTera-Regular.woff") format("woff");
+  src: url("fonts/metapsy-wordmark.woff2") format("woff2"); /* only the letters of METAPSY */
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -242,6 +241,30 @@ html:not(.theme-dark) .dnav-burger > span {
    logo only (the label stays on every other page) */
 body.page-home .dnav-brand-sub {
   display: none;
+}
+
+/* Breadcrumbs after the "Documentation" label, where the bar has room */
+.dnav-crumbs { display: none; }
+@media (min-width: 992px) {
+  .dnav-crumbs { display: block; flex: 0 1 auto; min-width: 0; margin-left: -0.375rem; }
+  .dnav-crumbs ol {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .dnav-crumbs li { display: flex; flex: none; color: var(--text-color); }
+  .dnav-crumbs li:last-child { flex: 0 1 auto; min-width: 0; }
+  .dnav-crumbs li::before { content: "/"; margin-inline: 0.5rem; opacity: 0.45; }
+  .dnav-crumbs li:first-child::before { margin-left: 0; }
+  .dnav-crumbs [aria-current] { overflow: hidden; text-overflow: ellipsis; }
+  .dnav .dnav-crumbs a { color: inherit !important; text-decoration: none !important; }
+  .dnav .dnav-crumbs a:is(:hover, :focus-visible) { color: var(--topic-ink, #24617b) !important; }
+  .theme-dark .dnav-crumbs li { color: var(--dm-muted); }
+  .theme-dark .dnav .dnav-crumbs a:is(:hover, :focus-visible) { color: var(--dm-link-hover) !important; }
 }
 
 /* Partner logos (VU, WHO CC) beside the logo, start page only: white
@@ -1238,7 +1261,7 @@ svg.icon.r-logo {
   body.immersive-reader-active:not(.page-home) .dnav-strip {
     display: none;
   }
-  body:not(.page-home) .dnav-strip-inner {
+  body .dnav-strip-inner {
     max-width: var(--docs-frame);
     padding-inline: 1.25rem;
   }
@@ -1480,9 +1503,10 @@ svg.icon.r-logo {
 
 /* From tablets on, the bar is as wide as the topic boxes on the start page. */
 /* Docs pages: the article (#content), the two side columns at their widest and
-   1rem between them. The bar spans all three, or the window less its padding. */
+   1rem between them. The bar spans all three, from the icons of the left column
+   (1.45rem inside it) to the same point on the right. */
 :root { --page-w: calc(51rem + 2 * (16.75rem + 1rem)); }
-@media (min-width: 768px) { :root { --bar-w: min(100vw - 2.5rem, var(--page-w)); } }
+@media (min-width: 768px) { :root { --bar-w: calc(min(100%, var(--page-w)) - 2 * 1.45rem); } }
 /* Start page: as wide as the topic boxes. */
 @media (min-width: 768px) { body.page-home { --bar-w: 690px; } }
 @media (min-width: 992px) { body.page-home { --bar-w: 930px; } }
@@ -1521,7 +1545,7 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
     z-index: 1030;
     display: block;
     height: var(--docs-header-height);
-    padding: 1.125rem 1.25rem 0;
+    padding: 1.125rem 0 0; /* the sides are free through --bar-w */
     pointer-events: none; /* the page stays clickable beside the bar */
     transition: transform 0.32s var(--dn-ease);
   }
@@ -1802,9 +1826,10 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-/* Page titles rise into place, as on the metapsy.org start page. */
+/* Page titles rise into place, as on the metapsy.org start page. On docs pages
+   only the text moves: its box stays put, together with the image below. */
 @media (prefers-reduced-motion: no-preference) {
-  #content #title, .dhero-title { animation: title-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  #content > #title > span, .db-head #title, .dhero-title { animation: title-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
 }
 @keyframes title-in {
   from { opacity: 0; transform: translateY(10px); }
@@ -2143,8 +2168,8 @@ html .docs-footer .docs-footer-inner a:is(:hover,:focus-visible) {
   background: var(--title-box);
   border-radius: var(--r-lg);
   font-size: clamp(1.4375rem, 1.2rem + 0.65vw, 1.75rem);
-  animation: none; /* the box and its image stay together */
 }
+#content > #title > span { display: block; }
 #content:has(
   > .content > img[width="100%"]:is(:first-child, hr:first-child + img),
   > .content > a:is(:first-child, hr:first-child + a) > img[width="100%"] /* image wrapped in its zoom link */

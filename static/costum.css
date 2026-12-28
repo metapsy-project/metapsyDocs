@@ -812,6 +812,8 @@ header .navbar {
     outline: 2px solid var(--side-marker);
     outline-offset: -2px;
 }
+.docs-tree__chevron { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); } /* as slideSidebarPart() */
+@media (prefers-reduced-motion: reduce) { .docs-tree__chevron { transition: none; } }
 .docs-tree__toggle[aria-expanded="true"] .docs-tree__chevron {
     transform: rotate(90deg);
 }
@@ -1025,9 +1027,10 @@ header .navbar {
     #on-this-page-column { grid-column: 3; }
     .docs-sidebar, .on-this-page-sidebar {
         position: sticky;
-        top: var(--docs-header-height);
+        --rail-gap: 0.875rem; /* more air below the bar while scrolling */
+        top: calc(var(--docs-header-height) + var(--rail-gap));
         padding-top: 1rem;
-        max-height: calc(100vh - var(--docs-header-height) - 5rem);
+        max-height: calc(100vh - var(--docs-header-height) - var(--rail-gap) - 5rem);
         transition: top 0.32s var(--dn-ease), max-height 0.32s var(--dn-ease);
     }
     /* They follow the bar when it hides on scroll, and gain its height. */
@@ -1120,7 +1123,7 @@ header .navbar {
         transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
     }
     @media (min-width: 768px) {
-        .docs-navigation { left: calc(50vw - var(--bar-w) / 2); right: auto; top: 7.125rem; } /* below the left end of the bar */
+        .docs-navigation { left: calc(50% - var(--bar-w) / 2); right: auto; top: 7.125rem; } /* below the left end of the bar */
     }
     body.mobile-toc-open .docs-navigation {
         opacity: 1;

@@ -1,21 +1,8 @@
 {{- $page := .page -}}
 {{- $current := .current -}}
-{{- $label := or $page.Params.menuTitle $page.LinkTitle $page.Title -}}
-{{- $detail := "" -}}
-{{- /* Databases are listed by condition. The comparison ("Psychotherapy vs. Control")
-       is left out unless a condition has more than one database. */ -}}
-{{- if $page.Params.database_doi -}}
-  {{- $parts := split $page.Title ": " -}}
-  {{- $label = index $parts 0 -}}
-  {{- $same := 0 -}}
-  {{- range where $page.Parent.Sections "Params.hidden" "ne" true -}}
-    {{- if eq (index (split .Title ": ") 0) $label -}}{{- $same = add $same 1 -}}{{- end -}}
-  {{- end -}}
-  {{- if gt (len $parts) 1 -}}
-    {{- $rest := delimit (after 1 $parts) ": " -}}
-    {{- if or (gt $same 1) (not (in $rest " vs. ")) -}}{{- $detail = replace $rest " vs. Control" "" -}}{{- end -}}
-  {{- end -}}
-{{- end -}}
+{{- $name := partialCached "page-label.html" $page $page.RelPermalink -}}
+{{- $label := $name.label -}}
+{{- $detail := $name.detail -}}
 {{- $children := where $page.Pages.ByWeight "Params.hidden" "ne" true -}}
 {{- $isCurrent := eq $page.RelPermalink $current.RelPermalink -}}
 {{- $isOpen := or $isCurrent ($page.IsAncestor $current) -}}

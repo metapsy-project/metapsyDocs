@@ -110,7 +110,6 @@ body.immersive-reader-active .db-tiles { display: none; }
   color: var(--title-text) !important;
   font-size: clamp(1.4375rem, 1.2rem + 0.65vw, 1.75rem);
   scroll-margin-top: 10rem;
-  animation: none;
 }
 #content .db-head #title > span {
   display: block;

@@ -54,7 +54,7 @@
           {{ if $database }}
             {{ partial "database-header.html" . }}
           {{ else }}
-            <h1 class="h2 mb-3" id="title">{{ .Title }}</h1>
+            <h1 class="h2 mb-3" id="title"><span>{{ .Title }}</span></h1>
           {{ end }}
           {{ if .Content }}
           <div class="content">{{.Content}}</div>

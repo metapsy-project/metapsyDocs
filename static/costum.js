@@ -35,6 +35,41 @@ function revealCurrentDocPage() {
     }
 }
 
+// Opens or closes part of the sidebar. A click halfway through continues from there.
+function slideSidebarPart(part, open) {
+    var from = part.offsetHeight;
+    if (part.slide) part.slide.cancel();
+    part.hidden = false;
+    var full = part.offsetHeight;
+    // Stop at the lower edge of the sidebar: a long list would otherwise rush by.
+    var sidebar = document.getElementById('docs-tree').parentElement;
+    var end = Math.min(full, Math.ceil(sidebar.getBoundingClientRect().bottom - part.getBoundingClientRect().top));
+    if (end <= 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        part.hidden = !open;
+        return;
+    }
+    from = Math.min(from, end);
+    var space = getComputedStyle(part);
+    var state = function(height) {
+        var shut = height === 0;
+        return {
+            height: height + 'px',
+            opacity: height / end,
+            paddingTop: shut ? '0px' : space.paddingTop,
+            paddingBottom: shut ? '0px' : space.paddingBottom
+        };
+    };
+    var frames = [state(from), state(open ? end : 0)];
+    part.style.overflow = 'hidden';
+    part.slide = part.animate(frames, { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+    part.slide.onfinish = function() {
+        part.hidden = !open;
+        part.style.overflow = '';
+        part.slide.cancel();
+        part.slide = null;
+    };
+}
+
 // Documentation sidebar: only the current branch starts open.
 (function() {
     var tree = document.getElementById('docs-tree');
@@ -42,13 +77,15 @@ function revealCurrentDocPage() {
 
     tree.querySelectorAll('.docs-tree__fold').forEach(function(toggle) {
         var branch = document.getElementById(toggle.getAttribute('aria-controls'));
-        function setExpanded(expanded) {
-            branch.hidden = !expanded;
-            toggle.setAttribute('aria-expanded', String(expanded));
-        }
+        var startOpen = toggle.dataset.startOpen === 'true';
+        branch.hidden = !startOpen;
+        toggle.setAttribute('aria-expanded', String(startOpen));
         toggle.hidden = false;
-        toggle.addEventListener('click', function() { setExpanded(branch.hidden); });
-        setExpanded(toggle.dataset.startOpen === 'true');
+        toggle.addEventListener('click', function() {
+            var open = toggle.getAttribute('aria-expanded') === 'false';
+            slideSidebarPart(branch, open);
+            toggle.setAttribute('aria-expanded', String(open));
+        });
     });
 
     // Databases: the search icon opens a field that narrows the list while typing.
@@ -74,38 +111,19 @@ function revealCurrentDocPage() {
             status.textContent = any ? '' : 'No matches';
         };
         var isOpen = false;
-        var slide = null;
         var setSearch = function(open) {
-            // A click halfway through continues from the current height.
-            var from = filter.offsetHeight;
-            if (slide) slide.cancel();
             isOpen = open;
             search.setAttribute('aria-expanded', String(open));
             input.value = '';
             update();
-            filter.hidden = false;
-            var full = filter.offsetHeight;
-            if (!full || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                filter.hidden = !open;
-                return;
-            }
-            filter.style.overflow = 'hidden';
-            slide = filter.animate([
-                { height: from + 'px', opacity: from / full },
-                open ? { height: full + 'px', opacity: 1 } : { height: '0', opacity: 0 }
-            ], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
-            slide.onfinish = function() {
-                filter.hidden = !open;
-                filter.style.overflow = '';
-                slide.cancel();
-                slide = null;
-            };
+            slideSidebarPart(filter, open);
         };
         search.hidden = false;
         search.addEventListener('click', function() {
-            var open = !isOpen || branch.hidden;
-            if (branch.hidden) fold.click();
+            var folded = fold.getAttribute('aria-expanded') === 'false';
+            var open = !isOpen || folded;
             setSearch(open);
+            if (folded) fold.click(); // after the field is there, so that both slide open as one
             if (!open) { revealCurrentDocPage(); return; }
             // The list may be scrolled down to the current page.
             var sidebar = tree.parentElement;

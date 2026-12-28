@@ -1,0 +1,17 @@
+{{- /* Where the page sits: Section / Page. The "Documentation" label before it is
+       the link to the start page. */ -}}
+{{- $trail := slice . -}}
+{{- $up := .Parent -}}
+{{- range seq 5 -}}
+  {{- with $up -}}{{- if not .IsHome -}}{{- $trail = slice . | append $trail -}}{{- end -}}{{- $up = .Parent -}}{{- end -}}
+{{- end -}}
+{{- $last := sub (len $trail) 1 -}}
+<nav class="dnav-crumbs" aria-label="Breadcrumb">
+  <ol>
+    {{ range $i, $p := $trail -}}
+    {{- $name := partialCached "page-label.html" $p $p.RelPermalink -}}
+    {{- $text := $name.label -}}{{- with $name.detail -}}{{- $text = printf "%s: %s" $text . -}}{{- end -}}
+    <li>{{ if eq $i $last }}<span aria-current="page">{{ $text }}</span>{{ else }}<a href="{{ $p.RelPermalink }}">{{ $text }}</a>{{ end }}</li>
+    {{ end }}
+  </ol>
+</nav>

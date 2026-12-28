@@ -6,7 +6,7 @@
     {{ partialCached "announcement.html" . .Site.Language.Lang .IsHome }}
     <header class="site-header">
       <div class="dnav-header">
-        {{ partialCached "navigation.html" . .Site.Language.Lang .IsHome }}
+        {{ partial "navigation.html" . }}
         {{ if not .IsHome }}{{ partial "page-summary.html" . }}{{ end }}
       </div>
     </header>
