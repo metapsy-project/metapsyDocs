@@ -1784,8 +1784,9 @@ body.page-home .dnav #mode-switch-inner.dnav-action {
    the sidebars have inside: the title box starts level with their first lines. */
 @media (min-width: 992px) {
   #single-section #content.p-lg-5 { padding-top: 3.5rem !important; }
-  /* A margin, so that the sidebars still move up to the bar on scroll. */
-  :is(.docs-sidebar, .on-this-page-sidebar) { margin-top: 1.75rem; }
+  /* Also kept while scrolling, see `top` in costum.css. */
+  :root { --rail-gap: 1.75rem; }
+  :is(.docs-sidebar, .on-this-page-sidebar) { margin-top: var(--rail-gap); }
 }
 #content :is(h1,h2,h3,h4,h5,h6)[id] { scroll-margin-top: calc(var(--docs-header-height) + 1.5rem); }
 #content #title {

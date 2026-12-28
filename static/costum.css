@@ -1027,9 +1027,10 @@ header .navbar {
     #on-this-page-column { grid-column: 3; }
     .docs-sidebar, .on-this-page-sidebar {
         position: sticky;
-        top: var(--docs-header-height);
+        /* the same distance to the bar as at the top of the page */
+        top: calc(var(--docs-header-height) + var(--rail-gap));
         padding-top: 1rem;
-        max-height: calc(100vh - var(--docs-header-height) - 5rem);
+        max-height: calc(100vh - var(--docs-header-height) - var(--rail-gap) - 5rem);
         transition: top 0.32s var(--dn-ease), max-height 0.32s var(--dn-ease);
     }
     /* They follow the bar when it hides on scroll, and gain its height. */
