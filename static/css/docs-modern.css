@@ -1616,9 +1616,16 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
     border: 1px solid var(--hr-color);
     font-size: 0.875rem;
   }
+  /* Soft blue ring, as on the marker of the page contents */
   .dnav #dnav-search-open:is(:hover, :focus-visible) {
-    border-color: var(--bs-primary);
+    border-color: #a9cfe1;
     background: var(--body-color) !important;
+    box-shadow: 0 0 0 3px #e2f1f8;
+    outline-color: var(--bs-primary);
+  }
+  html.theme-dark .dnav #dnav-search-open:is(:hover, :focus-visible) {
+    border-color: rgba(143, 182, 211, 0.5);
+    box-shadow: 0 0 0 3px var(--dm-selected);
   }
   #dnav-search-open .dnav-action-ico i { font-size: 0.875rem; }
   .dnav-search-label { display: block; color: var(--text-color); }
