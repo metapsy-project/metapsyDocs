@@ -30,5 +30,11 @@
     </div>
     <p class="db-contact"><strong>Interested in using this database for your research?</strong> Please <a href="https://www.metapsy.org/contact" target="_blank" rel="noopener">contact us</a> first. We discourage new research with the datasets without contacting their developers, and we can help if you require more recent data.</p>
   </div>
+  {{- /* For the citation downloads; title, year and URL are read from the citation box itself. */ -}}
+  {{- $names := slice -}}
+  {{- range .authors }}{{ $names = $names | append (trim .name " ") }}{{ end -}}
+  {{- $articles := slice -}}
+  {{- range site.Data.citations.articles }}{{ if in $.RawContent .doi }}{{ $articles = $articles | append . }}{{ end }}{{ end }}
+  <script type="application/json" id="citation-data">{{ dict "slug" (path.Base $.File.Dir) "doi" .doi "version" .version "authors" $names "articles" $articles "familyNames" site.Data.citations.family_names | jsonify | safeJS }}</script>
 {{- end }}
 </header>

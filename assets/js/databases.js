@@ -61,6 +61,163 @@
     });
   });
 
+  // Citation files, made from the references in the citation box.
+  var citation = entry.querySelector('.citation');
+  var citationData = document.getElementById('citation-data');
+  if (citation && citationData) setupCitationFiles(citation, JSON.parse(citationData.textContent));
+
+  function setupCitationFiles(box, data) {
+    function clean(text) { return text.replace(/\s+/g, ' ').trim(); }
+
+    // "Laura de la Coba-Cañizares" -> { family: "de la Coba-Cañizares", given: "Laura" }
+    function splitName(name) {
+      if (name.includes(',') || !name.includes(' ')) return { literal: name }; // an institution
+      var family = data.familyNames.find(function (known) { return name.endsWith(' ' + known); });
+      if (!family) {
+        var words = name.split(' ');
+        var start = words.findIndex(function (word, i) { return i && /^\p{Ll}/u.test(word); });
+        family = words.slice(start > 0 ? start : -1).join(' ');
+      }
+      return { family: family, given: name.slice(0, -family.length).trim() };
+    }
+
+    function references() {
+      return Array.from(box.querySelectorAll('.citation-list > li')).map(function (item) {
+        var text = clean(item.textContent);
+        var article = data.articles.find(function (a) { return text.includes(a.doi); });
+        if (article) return Object.assign({}, article, {
+          url: 'https://doi.org/' + article.doi,
+          authors: article.authors.map(function (name) {
+            var parts = name.split(', ');
+            return { family: parts[0], given: parts[1] };
+          })
+        });
+        if (!text.includes(data.doi)) return null;
+        return {
+          dataset: true,
+          key: 'metapsy-' + data.slug,
+          title: clean(item.querySelector('i').textContent),
+          year: text.match(/\((\d{4})\)/)[1],
+          version: data.version,
+          doi: data.doi,
+          url: 'https://' + text.match(/URL (\S+?)\.? DOI/)[1],
+          authors: data.authors.map(splitName)
+        };
+      }).filter(Boolean);
+    }
+
+    function fullName(author) { return author.family + ', ' + author.given; }
+
+    // RIS and EndNote split names at the first comma. An institution goes before it as a whole:
+    // "National Center for PTSD (US Department of Veterans Affairs),"
+    function taggedName(author) {
+      return author.literal ? author.literal.replace(/, (.+)$/, ' ($1)') + ',' : fullName(author);
+    }
+
+    // One tag per line.
+    function tagged(rows, separator) {
+      return rows.filter(function (row) { return row[1]; })
+        .map(function (row) { return row[0] + separator + row[1]; }).join('\r\n');
+    }
+
+    function toRis(ref) {
+      var pages = (ref.pages || '').split('-');
+      return tagged([['TY', ref.dataset ? 'DATA' : 'JOUR']].concat(
+        ref.authors.map(function (author) { return ['AU', taggedName(author)]; }),
+        [['PY', ref.year], ['TI', ref.title], ['T2', ref.journal], ['VL', ref.volume], ['IS', ref.issue],
+          ['SP', pages[0]], ['EP', pages[1]], ['ET', ref.version && 'Version ' + ref.version],
+          ['PB', ref.dataset && 'Zenodo'], ['DO', ref.doi], ['UR', ref.url]]
+      ), '  - ') + '\r\nER  - \r\n';
+    }
+
+    function toEndNote(ref) {
+      return tagged([['%0', ref.dataset ? 'Dataset' : 'Journal Article']].concat(
+        ref.authors.map(function (author) { return ['%A', taggedName(author)]; }),
+        [['%D', ref.year], ['%T', ref.title], ['%J', ref.journal], ['%V', ref.volume], ['%N', ref.issue],
+          ['%P', ref.pages], ['%7', ref.version && 'Version ' + ref.version],
+          ['%I', ref.dataset && 'Zenodo'], ['%R', ref.doi], ['%U', ref.url]]
+      ), ' ') + '\r\n';
+    }
+
+    function toBibtex(ref) {
+      function escape(text) { return text.replace(/[&%$#_]/g, '\\$&'); }
+      var fields = [
+        ['author', ref.authors.map(function (author) {
+          return author.literal ? '{' + escape(author.literal) + '}' : escape(fullName(author));
+        }).join(' and ')],
+        // Braces keep names and abbreviations such as PTSD in capitals.
+        ['title', escape(ref.title).replace(/(^)?([\p{L}\p{N}-]*\p{Lu}[\p{L}\p{N}-]*)/gu, function (match, first) {
+          return first === undefined || /\p{Lu}.*\p{Lu}/u.test(match) ? '{' + match + '}' : match;
+        }).replace(/“/g, '``').replace(/”/g, "''")],
+        ['year', ref.year], ['journal', ref.journal], ['volume', ref.volume], ['number', ref.issue],
+        ['pages', ref.pages && ref.pages.replace('-', '--')], ['version', ref.version],
+        ['publisher', ref.dataset && 'Zenodo'], ['doi', ref.doi], ['url', ref.url]
+      ].filter(function (field) { return field[1]; });
+      return '@' + (ref.dataset ? 'dataset' : 'article') + '{' + ref.key + ',\n' +
+        fields.map(function (field) { return '  ' + field[0] + ' = {' + field[1] + '}'; }).join(',\n') + '\n}\n';
+    }
+
+    function toCsl(ref) {
+      return {
+        id: ref.key, type: ref.dataset ? 'dataset' : 'article-journal', title: ref.title, author: ref.authors,
+        issued: { 'date-parts': [[Number(ref.year)]] }, 'container-title': ref.journal, volume: ref.volume,
+        issue: ref.issue, page: ref.pages, version: ref.version, publisher: ref.dataset && 'Zenodo',
+        DOI: ref.doi, URL: ref.url
+      };
+    }
+
+    var formats = [
+      { name: 'RIS', ext: 'ris', hint: 'Zotero, Mendeley, Citavi', type: 'application/x-research-info-systems',
+        write: function (refs) { return refs.map(toRis).join('\r\n'); } },
+      { name: 'BibTeX', ext: 'bib', hint: 'LaTeX, JabRef', type: 'application/x-bibtex',
+        write: function (refs) { return refs.map(toBibtex).join('\n'); } },
+      { name: 'EndNote', ext: 'enw', hint: 'EndNote', type: 'application/x-endnote-refer',
+        write: function (refs) { return refs.map(toEndNote).join('\r\n'); } },
+      { name: 'CSL JSON', ext: 'json', hint: 'Quarto, Pandoc', type: 'application/json',
+        write: function (refs) { return JSON.stringify(refs.map(toCsl), null, 2) + '\n'; } }
+    ];
+
+    var holder = document.createElement('div');
+    holder.className = 'citation-files';
+    holder.dataset.html2canvasIgnore = ''; // not in the PDF export
+    holder.innerHTML = '<button type="button" class="citation-copy-btn" title="Download citation" aria-label="Download citation" aria-expanded="false" aria-controls="citation-formats"><i class="ti-download" aria-hidden="true"></i></button>' +
+      '<div id="citation-formats" role="group" aria-label="Citation format" hidden></div>';
+    var toggle = holder.firstChild;
+    var list = holder.lastChild;
+    function setOpen(open) {
+      list.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    formats.forEach(function (format) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.innerHTML = '<span>' + format.name + ' <small>.' + format.ext + '</small></span><small>' + format.hint + '</small>';
+      button.addEventListener('click', function () {
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([format.write(references())], { type: format.type + ';charset=utf-8' }));
+        link.download = 'metapsy-' + data.slug + '.' + format.ext;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(URL.revokeObjectURL, 10000, link.href);
+        setOpen(false);
+        toggle.focus();
+      });
+      list.appendChild(button);
+    });
+    toggle.addEventListener('click', function () { setOpen(list.hidden); });
+    document.addEventListener('click', function (event) { if (!holder.contains(event.target)) setOpen(false); });
+    holder.addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !holder.contains(event.relatedTarget)) setOpen(false);
+    });
+    holder.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || list.hidden) return;
+      setOpen(false);
+      toggle.focus();
+    });
+    box.querySelector('.citation-copy-btn').after(holder);
+  }
+
   // Slide the exclusion reasons open and closed. <details> hides its content at
   // once on closing, so "open" is only removed when the animation has finished.
   var reasons = document.getElementById('flowchart-excluded-reasons-box');

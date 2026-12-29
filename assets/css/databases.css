@@ -371,6 +371,41 @@ body.immersive-reader-active .db-tiles { display: none; }
 #content .citation .citation-copy-btn { border-radius: var(--r-sm); }
 #content .citation .citation-copy-btn i { display: block; margin: 0; line-height: 1; }
 #content .citation .citation-copy-btn i::before { display: block; }
+#content .citation-files { position: absolute; top: calc(8px + 32px + 6px); right: 8px; z-index: 4; }
+#content .citation-files .citation-copy-btn { position: static !important; }
+#content #citation-formats {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 15.5rem;
+  padding: 0.3rem;
+  border: 1px solid var(--db-line);
+  border-radius: var(--r-md);
+  background: var(--body-color);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.14);
+}
+#content #citation-formats[hidden] { display: none; }
+#content #citation-formats button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-color-dark);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+#content #citation-formats small { color: var(--text-color); font-size: 0.75rem; }
+#content #citation-formats button:focus-visible { background: var(--db-soft); }
+#content #citation-formats button:hover, #content #citation-formats button:hover small { color: #fff; } /* on the global blue button:hover */
+@media print { #content .citation :is(.citation-files, .citation-copy-btn) { display: none !important; } }
 
 /* Versions */
 #content .db-versions { padding: 0; list-style: none; font-size: 0.9375rem !important; }
