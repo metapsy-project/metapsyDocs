@@ -1617,7 +1617,7 @@ body:is(.mobile-toc-open, .dnav-menu-open) :is(.site-header, .dnav-header)::befo
     font-size: 0.875rem;
   }
   .dnav #dnav-search-open:is(:hover, :focus-visible) {
-    border-color: var(--bs-info);
+    border-color: var(--bs-primary);
     background: var(--body-color) !important;
   }
   #dnav-search-open .dnav-action-ico i { font-size: 0.875rem; }
