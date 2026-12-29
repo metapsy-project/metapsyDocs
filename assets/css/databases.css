@@ -403,8 +403,9 @@ body.immersive-reader-active .db-tiles { display: none; }
   cursor: pointer;
 }
 #content #citation-formats small { color: var(--text-color); font-size: 0.75rem; }
-#content #citation-formats button:focus-visible { background: var(--db-soft); }
-#content #citation-formats button:hover, #content #citation-formats button:hover small { color: #fff; } /* on the global blue button:hover */
+/* As in the navbar dropdown; !important beats the global blue button:hover */
+#content #citation-formats button:is(:hover, :focus-visible) { background: #eff7fb !important; color: #076894; }
+.theme-dark #content #citation-formats button:is(:hover, :focus-visible) { background: var(--dm-raised) !important; color: var(--dm-link-hover); }
 @media print { #content .citation :is(.citation-files, .citation-copy-btn) { display: none !important; } }
 
 /* Versions */
