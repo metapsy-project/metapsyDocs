@@ -267,6 +267,7 @@ body.immersive-reader-active .db-tiles { display: none; }
 #content .db-references li { margin-bottom: 0.55rem; padding-left: 0; }
 #content .db-references li::before { content: none; }
 #content .db-note { font-size: 0.9375rem !important; }
+#content .content .db-fineprint { margin: -0.5rem 0 2rem; color: var(--article-muted) !important; font-size: 0.8125rem !important; line-height: 1.5; }
 
 /* Study flowchart: two columns of boxes; the lines are drawn in the gaps. */
 .db-flow {

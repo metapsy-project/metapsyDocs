@@ -63,6 +63,10 @@ All GitHub releases are automatically indexed in [Zenodo](https://zenodo.org/), 
 
 <img loading="lazy" decoding="async" src="/uploads/release-flow.webp" alt="A database is released on GitHub, indexed in Zenodo, and passed on to the other components of the Metapsy infrastructure." width="2000" height="1065" style="border-radius: 5px; border: 3px solid white; margin-top: 30px; margin-bottom: 30px;">
 
+{{< notice info >}}
+Zenodo archives the releases and issues the DOIs, but its records are not the version of record. The information, metadata, and license shown in the [database entries](/databases/) on this website always take precedence ([learn more](/databases/#version-of-record)).
+{{</notice>}}
+
 <br>
 
 #### After the Release {#propagation}

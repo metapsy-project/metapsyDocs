@@ -40,6 +40,14 @@ Previous versions are available in the "Download" section of each entry. Every v
 
 <br>
 
+## Version of Record {#version-of-record}
+
+- - -
+
+For all Metapsy databases, the information, metadata, and license shown on [docs.metapsy.org](https://docs.metapsy.org) always constitute the version of record. Please consult the database entries on this website instead of the information on other platforms, such as [Zenodo](https://zenodo.org). The records there may differ, for example in the license or the description of a database.
+
+<br>
+
 ## Shorthand
 
 - - -

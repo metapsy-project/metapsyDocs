@@ -256,7 +256,9 @@ body.page-home .dnav-brand-sub {
     line-height: 1.5;
     white-space: nowrap;
   }
-  .dnav-crumbs li { display: flex; flex: none; color: var(--text-color); }
+  /* Only the links can be selected, not the slashes and the current page */
+  .dnav-crumbs li { display: flex; flex: none; color: var(--text-color); cursor: default; -webkit-user-select: none; user-select: none; }
+  .dnav-crumbs a { -webkit-user-select: text; user-select: text; }
   .dnav-crumbs li:last-child { flex: 0 1 auto; min-width: 0; }
   .dnav-crumbs li::before { content: "/"; margin-inline: 0.5rem; opacity: 0.45; }
   .dnav-crumbs li:first-child::before { margin-left: 0; }

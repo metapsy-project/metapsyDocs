@@ -50,7 +50,7 @@
 
 # Databases
 /databases/: >-
-  All publicly released Metapsy databases, which you can search or browse by topic. Each entry describes the scope, variables, and included studies, and how to cite and download the data. The page also explains the shorthand you need to load a database in R or through the API, and why you should report the exact version you used.
+  All publicly released Metapsy databases, which you can search or browse by topic. Each entry describes the scope, variables, and included studies, and how to cite and download the data. The page also explains the shorthand you need to load a database in R or through the API, and why you should report the exact version you used. The information, metadata, and license on this website are the version of record, not those on platforms such as Zenodo.
 /databases/adhd-psyctr/: >-
   Randomized trials on behavioral parent or teacher training for children and adolescents with ADHD, compared with active controls, usual treatment, or no treatment or a waitlist. Outcomes include ADHD symptoms and behavioral problems.
 /databases/bodily-distress-psyctr/: >-
