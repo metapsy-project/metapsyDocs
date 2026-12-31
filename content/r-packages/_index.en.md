@@ -13,7 +13,7 @@ weight: "5"
 
 <br>
 
-All released versions of the Metapsy databases can be retrieved and analyzed using two R packages, `metapsyData` and `metapsyTools`. We also provide a lightweight API, which exports released databases and their metadata as [JSON](https://www.json.org/json-en.html) objects.
+All released versions of the Metapsy databases can be retrieved and analyzed using two R packages, `metapsyData` and `metapsyTools`. We also provide a lightweight API, which exports released databases and their metadata as [JSON](https://www.json.org/json-en.html) or CSV.
 
 | If you want to... | Use |
 | --- | --- |
