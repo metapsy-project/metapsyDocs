@@ -1,5 +1,120 @@
 [
   {
+    "created": "2026-12-22T18:24:06.381209+00:00",
+    "modified": "2026-12-23T09:56:40.602225+00:00",
+    "id": 25539003,
+    "conceptrecid": "25539002",
+    "doi": "10.5281/zenodo.25539003",
+    "conceptdoi": "10.5281/zenodo.25539002",
+    "doi_url": "https://doi.org/10.5281/zenodo.25539003",
+    "metadata": {
+      "title": "[Protocol] Study protocol for a living Meta-Analytic Research Domain (MARD) of randomised controlled trials of psychological interventions for chronic pain",
+      "doi": "10.5281/zenodo.25539003",
+      "publication_date": "2026-12-22",
+      "description": "<p><strong>Background.</strong> Decades of research have generated substantial evidence on psychological interventions for chronic pain. However, important questions remain about which interventions are most effective, for whom and under what conditions. A Meta-Analytic Research Domain (MARD) can help address these uncertainties through a living systematic review of a research field encompassing multiple populations, interventions, comparators and outcomes (PICOs).</p>\n<p><strong>Aims.</strong> This protocol outlines the development and maintenance of a MARD within the Metapsy Collaborative, based on randomised controlled trials (RCTs) of psychological interventions for adults with chronic pain. It aims to establish a shared, regularly updated evidence base to support research into treatment effects and their potential moderators. The protocol has been deposited in the Metapsy community on Zenodo.</p>\n<p><strong>Method.</strong> Five databases (PubMed, Embase, PsycINFO, Web of Science and the Cochrane Central Register of Controlled Trials) and two trial registries (ClinicalTrials.gov and the World Health Organization International Clinical Trials Registry Platform) will be searched from inception, with searches updated every six months. RCTs will be eligible regardless of chronic pain condition, psychological treatment approach, delivery format, comparator type or outcomes reported. Study identification, selection and data extraction will follow standardised procedures adapted from the Metapsy framework. Eligible treatment comparisons will inform PICO-specific databases. Prespecified analysis plans will guide quantitative data extraction, risk-of-bias and certainty-of-evidence assessments and meta-analyses.</p>\n<p><strong>Conclusions.</strong> This MARD will support new systematic reviews and updates of existing meta-analyses. It may facilitate more efficient, consistent and reproducible evidence synthesis, clarify treatment effects across populations and intervention characteristics and identify evidence gaps.</p>",
+      "access_right": "open",
+      "creators": [
+        {
+          "name": "Sanabria-Mazo, Juan P.",
+          "affiliation": "Unit for the Study and Treatment of Pain—ALGOS, Department of Psychology, Research Center for Behavior Assessment (CRAMC), Universitat Rovira i Virgili, Tarragona, Spain",
+          "orcid": "0000-0003-1688-435X"
+        },
+        {
+          "name": "Sprenger, Antonia A.",
+          "affiliation": "Department of Clinical, Neuro-, and Developmental Psychology, Vrije Universiteit Amsterdam, Amsterdam, the Netherlands",
+          "orcid": "0000-0002-1180-7702"
+        },
+        {
+          "name": "van Straten, Annemieke",
+          "affiliation": "Department of Clinical, Neuro-, and Developmental Psychology, Vrije Universiteit Amsterdam, Amsterdam, the Netherlands",
+          "orcid": "0000-0001-6875-2215"
+        },
+        {
+          "name": "Harrer, Mathias",
+          "affiliation": "Department of Clinical, Neuro-, and Developmental Psychology, Vrije Universiteit Amsterdam, Amsterdam, the Netherlands",
+          "orcid": "0000-0001-7016-2687"
+        },
+        {
+          "name": "Cuijpers, Pim",
+          "affiliation": "Department of Clinical, Neuro-, and Developmental Psychology, Vrije Universiteit Amsterdam, Amsterdam, the Netherlands",
+          "orcid": "0000-0001-5497-2743"
+        },
+        {
+          "name": "Gallego, Ana",
+          "affiliation": "Department of Psychology, Faculty of Education and Psychology, University of Girona, Girona, Spain",
+          "orcid": "0000-0002-8060-2495"
+        }
+      ],
+      "imprint_publisher": "Zenodo",
+      "communities": [
+        {
+          "identifier": "metapsy"
+        }
+      ],
+      "upload_type": "publication",
+      "publication_type": "report",
+      "prereserve_doi": {
+        "doi": "10.5281/zenodo.25539003",
+        "recid": 25539003
+      }
+    },
+    "title": "[Protocol] Study protocol for a living Meta-Analytic Research Domain (MARD) of randomised controlled trials of psychological interventions for chronic pain",
+    "links": {
+      "self": "https://zenodo.org/api/records/25539003",
+      "html": "https://zenodo.org/records/25539003",
+      "doi": "https://doi.org/10.5281/zenodo.25539003",
+      "parent_doi": "https://doi.org/10.5281/zenodo.25539002",
+      "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.25539003.svg",
+      "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.25539002.svg",
+      "files": "https://zenodo.org/api/records/25539003/files",
+      "thumb250": "https://zenodo.org/record/25539003/thumb250",
+      "thumbs": {
+        "10": "https://zenodo.org/record/25539003/thumb10",
+        "50": "https://zenodo.org/record/25539003/thumb50",
+        "100": "https://zenodo.org/record/25539003/thumb100",
+        "250": "https://zenodo.org/record/25539003/thumb250",
+        "750": "https://zenodo.org/record/25539003/thumb750",
+        "1200": "https://zenodo.org/record/25539003/thumb1200"
+      },
+      "latest_draft": "https://zenodo.org/api/deposit/depositions/25539003",
+      "latest_draft_html": "https://zenodo.org/deposit/25539003",
+      "publish": "https://zenodo.org/api/deposit/depositions/25539003/actions/publish",
+      "edit": "https://zenodo.org/api/deposit/depositions/25539003/actions/edit",
+      "discard": "https://zenodo.org/api/deposit/depositions/25539003/actions/discard",
+      "newversion": "https://zenodo.org/api/deposit/depositions/25539003/actions/newversion",
+      "record": "https://zenodo.org/api/records/25539003",
+      "record_html": "https://zenodo.org/record/25539003",
+      "latest": "https://zenodo.org/api/records/25539003/versions/latest",
+      "latest_html": "https://zenodo.org/records/25539003/latest"
+    },
+    "record_id": 25539003,
+    "owner": 1412864,
+    "files": [
+      {
+        "id": "6c316dbe-7f03-47ab-869a-a5929ce0a8de",
+        "filename": "manuscript.pdf",
+        "filesize": 449523,
+        "checksum": "2c4ad1b5d1d3d8ac053d311970932bd0",
+        "links": {
+          "self": "https://zenodo.org/api/records/25539003/files/6c316dbe-7f03-47ab-869a-a5929ce0a8de",
+          "download": "https://zenodo.org/api/records/25539003/draft/files/manuscript.pdf/content"
+        }
+      },
+      {
+        "id": "194e20b9-c13b-49ea-bffd-db9928e10983",
+        "filename": "supplement.pdf",
+        "filesize": 411143,
+        "checksum": "f3ea1cb3e9d79436a3db3e4bae777dad",
+        "links": {
+          "self": "https://zenodo.org/api/records/25539003/files/194e20b9-c13b-49ea-bffd-db9928e10983",
+          "download": "https://zenodo.org/api/records/25539003/draft/files/supplement.pdf/content"
+        }
+      }
+    ],
+    "state": "done",
+    "submitted": true
+  },
+  {
     "created": "2026-12-05T16:20:52.287952+00:00",
     "modified": "2026-12-05T16:20:52.533245+00:00",
     "id": 24867520,
