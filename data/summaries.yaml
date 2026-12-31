@@ -28,11 +28,11 @@
 
 # R Packages & API
 /r-packages/: >-
-  The ways to work with Metapsy data in code. In R, metapsyData loads the databases and metapsyTools runs the meta-analyses. For other programming languages, there is an API that returns the data as JSON. The table shows which option fits your purpose.
+  The ways to work with Metapsy data in code. In R, metapsyData loads the databases and metapsyTools runs the meta-analyses. For other programming languages, there is an API that returns the data as JSON or CSV. The table shows which option fits your purpose.
 /r-packages/r-packages/: >-
   How to use the two Metapsy packages in R. With metapsyData, you list and download databases; with metapsyTools, you select comparisons, pool effects, and run subgroup analyses. The page includes a worked example on depression in inpatients. A web-based data validator checks and formats your own dataset without programming.
 /r-packages/api/: >-
-  How to retrieve released databases as JSON, without authentication. There are two requests: list_data returns all available databases, and get_data returns the data and metadata of one database in the version you choose. The page includes an example in Python. In R, the metapsyData package is recommended instead.
+  How to retrieve released databases as JSON or CSV, without authentication. There are two requests: list_data returns all available databases, and get_data returns the data and metadata of one database in the version you choose. You can also filter the rows and select columns. The page includes an example in Python. In R, the metapsyData package is recommended instead.
 
 # Meta-Analysis Tool
 /meta-analysis-tool/: >-

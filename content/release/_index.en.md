@@ -73,9 +73,9 @@ Zenodo archives the releases and issues the DOIs, but its records are not the ve
 
 ***
 
-Once a release has been indexed in Zenodo, it is available to the entire research community through [`metapsyData`](https://data.metapsy.org) and the [Metapsy API](/r-packages/api/).
+Once a release has been indexed in Zenodo, it is available to the entire research community through [`metapsyData`](https://data.metapsy.org).
 
-The [documentation entries](/databases/) on this website are based on a snapshot of the Zenodo metadata. The maintenance team refreshes this snapshot after new releases. The version, metadata, download links, and preferred citation of the database are then updated.
+The [documentation entries](/databases/) on this website are based on a snapshot of the Zenodo metadata. The maintenance team refreshes this snapshot after new releases. The version, metadata, download links, and preferred citation of the database are then updated. The [Metapsy API](/r-packages/api/) reads the same snapshot every night, and provides new versions from the next day.
 
 New databases also need their own documentation entry, which is created by the maintenance team. The process uses the [Zenodo REST API](https://developers.zenodo.org/).
 
