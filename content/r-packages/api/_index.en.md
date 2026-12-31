@@ -100,7 +100,7 @@ If a request cannot be answered, the response contains an `error` that explains 
 
 ***
 
-The first version of the API is available at `https://api.metapsy.dev/v1/`. Existing scripts that use its previous address, `http://api.metapsy.org/v1/`, continue to work. Version 1 has the same two requests, but only the parameters `shorthand` and `version`. Numbers with a decimal comma are returned as text (e.g. `"0,53"`), and missing values are left out. We recommend version 2 for new projects.
+The first version of the API is available at `https://api.metapsy.dev/v1/`. Its previous address, `http://api.metapsy.org/v1/`, no longer returns data. In existing scripts, replace it with the new address. Version 1 has the same two requests, but only the parameters `shorthand` and `version`. Numbers with a decimal comma are returned as text (e.g. `"0,53"`), and missing values are left out. We recommend version 2 for new projects.
 
 <br>
 
